@@ -553,7 +553,7 @@ All buttons use `--font-sans` at weight 600. Icon + text buttons have a `--space
 #### Modals
 | Property | Value |
 |---|---|
-| Overlay | Black at 50% |
+| Overlay | `--overlay` (black at 50%; 70% in dark mode) |
 | Panel | `--bg-elevated`, `--radius-xl`, `--space-6` padding, `--shadow-2xl` |
 | Max widths | 480px (sm) / 640px (md) / 800px (lg) |
 | Header | `--text-xl` Barlow 600, `--text-brand`, bottom 1px `--border`, `--space-4` `--space-6` padding |
@@ -622,6 +622,7 @@ Set it before first paint (an inline script in `<head>` or server-rendered) so t
 | Brand status | `--brand-surface`, `--brand-mark` | Navy 700 at 8%, Red 700 | White at 8%, Red 300 |
 | Neutral surface | `--neutral-surface` | `#F3F4F6` | `rgba(255,255,255,0.08)` |
 | Hover overlay | `--bg-hover` | `#F3F4F6` | `rgba(255,255,255,0.08)` |
+| Modal / drawer backdrop | `--overlay` | `rgba(0,0,0,0.5)` black at 50% | `rgba(0,0,0,0.7)` black at 70%: deepens like the shadows |
 | Disabled button / input | `--bg-disabled` / `--bg-input-disabled` | `#E5E7EB` / `#F3F4F6` | white at 8% / 5% |
 | Disabled text | `--text-disabled` | `#9CA3AF` | `#6B7280` |
 | Shadows | `--shadow-sm` … `-2xl` | 5–20% black | 30–50% black |
@@ -667,7 +668,7 @@ One rule; `--focus-ring` and `--focus-ring-shadow` flip in dark mode.
 | 1280px | Large | 1280px | 12 | 24px | auto |
 | 1536px | Wide | 1280px (`--content-max-width`) | 12 | 32px | auto |
 
-Below 1024px, the sidebar collapses to an off-canvas drawer.
+Below 1024px, the sidebar collapses to an off-canvas drawer. While it is open, `--overlay` covers the page behind it, as behind a modal (§9.2).
 
 ---
 

@@ -180,6 +180,7 @@
   --bg-disabled:         var(--gray-200);  /* disabled button */
   --bg-input-disabled:   var(--gray-100);
   --text-disabled:       var(--gray-400);
+  --overlay:             rgba(0, 0, 0, 0.5);   /* modal and drawer backdrop: black at 50% */
 
   /* Mode-aware semantic status text (lifts in dark mode). Light mode uses the
      dark text tones so status text passes AA on its surface and on white. */
@@ -248,6 +249,7 @@
   --bg-disabled:         rgba(255, 255, 255, 0.08);
   --bg-input-disabled:   rgba(255, 255, 255, 0.05);
   --text-disabled:       var(--gray-600);
+  --overlay:             rgba(0, 0, 0, 0.7);   /* deepens like the shadows: 50% barely dims a navy page */
 
   /* Lifted semantic status */
   --success-fg: var(--success-light);
@@ -321,6 +323,7 @@
     --bg-disabled:         rgba(255, 255, 255, 0.08);
     --bg-input-disabled:   rgba(255, 255, 255, 0.05);
     --text-disabled:       var(--gray-600);
+    --overlay:             rgba(0, 0, 0, 0.7);   /* deepens like the shadows: 50% barely dims a navy page */
 
     /* Lifted semantic status */
     --success-fg: var(--success-light);
