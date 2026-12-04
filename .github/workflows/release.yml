@@ -1,0 +1,80 @@
+name: Release
+
+# Tags the version in package.json (vX.Y.Z) and publishes a GitHub release
+# with generated notes, whenever main holds a version that has no tag yet.
+# Bump the version in the PR; merging it releases. A push that leaves the
+# version alone finds the tag already there and stops. Run it by hand
+# (workflow_dispatch) to retry a failed release.
+# Apps pin the tag's tarball: codeload.github.com/.../tar.gz/refs/tags/vX.Y.Z.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Require main
+        if: github.ref != 'refs/heads/main'
+        env:
+          REF: ${{ github.ref }}
+        run: |
+          echo "::error::Releases can only be cut from main (this run is on $REF)."
+          exit 1
+
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Read version
+        id: version
+        run: |
+          tag="v$(node -p "require('./package.json').version")"
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            echo "$tag is already tagged; nothing to release."
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v7
+        if: steps.version.outputs.release == 'true'
+        with:
+          node-version: 22
+
+      # No lockfile is committed, so npm ci can't run.
+      - name: Install
+        if: steps.version.outputs.release == 'true'
+        run: npm install --no-audit --no-fund --no-package-lock --legacy-peer-deps
+
+      - name: Check before tagging
+        if: steps.version.outputs.release == 'true'
+        run: npm run check
+
+      - name: Create and push tag
+        if: steps.version.outputs.release == 'true'
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$TAG" "$GITHUB_SHA" -m "Release $TAG (cut by @$ACTOR)"
+          git push origin "refs/tags/$TAG"
+
+      - name: Create GitHub release
+        if: steps.version.outputs.release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: gh release create "$TAG" --verify-tag --title "$TAG" --generate-notes --latest
