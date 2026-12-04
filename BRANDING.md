@@ -668,7 +668,7 @@ One rule; `--focus-ring` and `--focus-ring-shadow` flip in dark mode.
 | 1280px | Large | 1280px | 12 | 24px | auto |
 | 1536px | Wide | 1280px (`--content-max-width`) | 12 | 32px | auto |
 
-Below 1024px, the sidebar collapses to an off-canvas drawer.
+Below 1024px, the sidebar collapses to an off-canvas drawer. While it is open, `--overlay` covers the page behind it, as behind a modal (§9.2).
 
 ---
 
