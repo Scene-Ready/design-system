@@ -116,6 +116,7 @@
   --color-input-disabled: var(--bg-input-disabled);
   --color-secondary-fill: var(--bg-secondary);
   --color-secondary-fill-hover: var(--bg-secondary-hover);
+  --color-overlay: var(--overlay);   /* bg-overlay, backdrop:bg-overlay: modal and drawer backdrops */
 
   /* Text: text-primary, text-secondary … Disabled text is text-disabled-fg;
      text-disabled is the disabled background colour. */
