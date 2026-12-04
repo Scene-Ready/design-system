@@ -17,7 +17,7 @@ This is the **`@scene-ready/design-system` package** for Scene Ready (sceneready
 
 Consumers install from git (a `codeload.github.com` tarball URL pinned to a tag; see README). There is no build system for consumers; `npm run check` is the test suite (it includes `vitest run`). `tokens.css` is the artifact; the only runtime JavaScript is the email wrappers and `bin/scene-ready-brand-assets.js`, which copies the nine parent-brand files into an app's static root (keep its file list in sync with `assets/`) and replaces `<root>/fonts/` with `fonts/`. Common tasks are editing `BRANDING.md`, adding/updating assets, or bumping a token value.
 
-**When you change a token value, you must also bump `version` in `package.json` and tag the commit (`git tag vX.Y.Z`)** so consumers can pin to the new release.
+**When you change a token value, you must also bump `version` in `package.json`** so consumers can pin to the new release. Don't tag by hand: when the bump reaches `main`, `.github/workflows/release.yml` runs `npm run check`, tags `vX.Y.Z` and publishes a GitHub release with generated notes.
 
 ## Working in this repo
 
