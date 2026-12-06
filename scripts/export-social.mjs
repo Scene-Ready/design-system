@@ -29,7 +29,25 @@ const inner = (svg) =>
 // The reversed lockup (chevrons, wordmark, divider, tagline) and its ink box.
 const lockupSvg = readFileSync(join(assets, "scene-ready-brandmark-reversed.svg"), "utf8");
 const lockup = inner(lockupSvg);
-const box = new Resvg(lockupSvg).innerBBox();
+const box = inkBox(lockupSvg);
+
+// Resvg's innerBBox() misses the transformed chevron group, so measure the
+// painted pixels instead, at 4× for quarter-unit precision.
+function inkBox(svg) {
+  const k = 4;
+  const img = new Resvg(svg, { fitTo: { mode: "zoom", value: k } }).render();
+  const { width, height, pixels } = img;
+  let x0 = width, y0 = height, x1 = -1, y1 = -1;
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++)
+      if (pixels[(y * width + x) * 4 + 3] > 0) {
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+  return { x: x0 / k, y: y0 / k, width: (x1 + 1 - x0) / k, height: (y1 + 1 - y0) / k };
+}
 
 // Chevron pair from the favicon (512 viewBox), reused for the avatar and the
 // banner watermark.
@@ -67,13 +85,16 @@ const BANNERS = [
   { name: "banner-linkedin-profile", w: 1584, h: 396, safe: [1584, 300], fill: 0.4 },
   { name: "banner-facebook", w: 1640, h: 624, safe: [1094, 360], fill: 0.6 },
   { name: "banner-youtube", w: 2560, h: 1440, safe: [1546, 423], fill: 0.6 },
+  // Discord shows the whole banner about 240px wide under the server name,
+  // so the lockup is large and sits below centre.
+  { name: "banner-discord", w: 960, h: 540, safe: [960, 540], fill: 0.66, dy: 0.08 },
   { name: "og-default", w: 1200, h: 630, safe: [1200, 630], fill: 0.62 },
 ];
 
-for (const { name, w, h, safe, fill } of BANNERS) {
+for (const { name, w, h, safe, fill, dy = 0 } of BANNERS) {
   const scale = Math.min((safe[0] * fill) / box.width, (safe[1] * 0.45) / box.height);
   const lx = w / 2 - (box.x + box.width / 2) * scale;
-  const ly = h / 2 - (box.y + box.height / 2) * scale;
+  const ly = h * (0.5 + dy) - (box.y + box.height / 2) * scale;
 
   // Watermark: an oversized chevron pair in Navy 700, bleeding off the right
   // edge, kept at least 6% of the width clear of the lockup.

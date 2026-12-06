@@ -802,7 +802,7 @@ Heading 1: 20pt bold Navy `#1B2A4A`, 18pt space before. Heading 2: 14pt bold Nav
 |---|---|
 | Profile avatar | `social/avatar-400.png` (or `-1080` where a platform takes larger): the favicon's chevrons on a full Navy 700 square, so a circle crop matches the disc and a square or rounded crop shows no corners |
 | App store / PWA icon | `scene-ready-appicon.svg` at 512, 192, 180, 128 |
-| Cover / banner | Navy 900 background or dark-overlay photo, reversed lockup, tagline. Keep key content inside the platform's safe area (centered ~60%). Ready-made: `social/banner-x.png` 1500×500, `banner-linkedin-company.png` 1128×191, `banner-linkedin-profile.png` 1584×396, `banner-facebook.png` 1640×624, `banner-youtube.png` 2560×1440 (lockup inside the 1546×423 safe area) |
+| Cover / banner | Navy 900 background or dark-overlay photo, reversed lockup, tagline. Keep key content inside the platform's safe area (centered ~60%). Ready-made: `social/banner-x.png` 1500×500, `banner-linkedin-company.png` 1128×191, `banner-linkedin-profile.png` 1584×396, `banner-facebook.png` 1640×624, `banner-youtube.png` 2560×1440 (lockup inside the 1546×423 safe area), `banner-discord.png` 960×540 (large lockup below centre: Discord shows the banner about 240px wide, under the server name) |
 | Post graphics | 1080×1080 or 1080×1350. White or navy background, one headline in Barlow 700, one red accent, icon mark in a bottom corner at ≥ 48px |
 | Link previews (OG) | 1200×630. Navy 900 background, reversed lockup or icon left, page title 56–64px white. `social/og-default.png` is the lockup alone, for pages with no title image of their own |
 | Copy | Voice rules from §2. Tag agencies only with permission. No real-incident imagery without consent |
