@@ -5,7 +5,7 @@ The Scene Ready design system — canonical CSS tokens, brand assets, and usage 
 This package ships:
 
 - **`tokens.css`** — design tokens as CSS custom properties (primitives + semantic aliases, with built-in dark mode that follows the OS, or `data-theme` when set).
-- **`tailwind.css`** — a Tailwind CSS v4 theme that maps Tailwind's colours, fonts, sizes, radii, shadows and easing onto the tokens, so an app's utilities read `tokens.css` instead of copied values.
+- **`tailwind.css`** — a Tailwind CSS v4 theme that maps Tailwind's colours, fonts, sizes, radii, shadows and easing onto the tokens, so an app's utilities read `tokens.css` instead of copied values, plus the §9.2 component classes (`btn-primary`, `field-input`, `modal-panel` …).
 - **`fonts/` — Barlow, Barlow Condensed and JetBrains Mono as self-hosted woff2 files with `fonts.css`. No app loads fonts from Google.
 - **`assets/`** — official logo SVGs (standard + reversed for dark backgrounds), app icon, and favicon.
 - **`BRANDING.md`** — the full design system specification (color, typography, spacing, components, accessibility).
@@ -20,7 +20,7 @@ Pin a release tag through GitHub's tarball URL. It needs no git, SSH key or `ins
 ```json
 {
   "dependencies": {
-    "@scene-ready/design-system": "https://codeload.github.com/Scene-Ready/design-system/tar.gz/refs/tags/v0.14.0"
+    "@scene-ready/design-system": "https://codeload.github.com/Scene-Ready/design-system/tar.gz/refs/tags/v0.16.0"
   }
 }
 ```
@@ -89,6 +89,47 @@ The semantic utilities in the middle rows switch with the theme (see [Dark mode]
 The red and gray scales replace Tailwind's: only the brand steps compile, so `bg-red-600` produces no CSS. The brand grays differ from Tailwind's at 500 (`#8B95A5`, the input-border gray) and 600 (`#6B7280`), and add 650 (`#4B5563`, neutral status text). Tailwind's other palettes stay available; to switch them off as well, add `@theme { --color-*: initial; }` before the import.
 
 Spacing needs no mapping: Tailwind's `0.25rem` step equals `--space-1`, so `p-4` is `--space-4`. Durations and layout sizes have no Tailwind namespace; use them as arbitrary values: `duration-(--duration-fast)`, `w-(--sidebar-width)`.
+
+### Components
+
+`tailwind.css` also defines the [BRANDING.md §9.2](./BRANDING.md#92-components) components as Tailwind utilities, so every app shares one implementation of the specs. They compile only when an app uses them, and need no import beyond the one above.
+
+| Classes | Element |
+|---|---|
+| `btn-primary`, `btn-secondary`, `btn-outline`, `btn-ghost`, `btn-danger` | a button (or a link styled as one). A variant alone is md |
+| `btn-sm`, `btn-md`, `btn-lg` | the button size, next to a variant: `btn-outline btn-sm` |
+| `field-label` | an input's label (switches to primary text inside a `modal-panel`) |
+| `field-input` (+ `field-lg` for 48px) | `<input>`, `<select>` or `<textarea>`. Set `aria-invalid="true"` for the error state |
+| `field-error` | the error message below an input, with its icon |
+| `modal-backdrop` | the fixed overlay; it centers the panel inside it |
+| `modal-panel` (+ `modal-sm`, `modal-md`, `modal-lg`) | the panel; md alone. On a `<dialog>` opened with `showModal()`, its `::backdrop` takes the overlay, so no `modal-backdrop` is needed |
+| `modal-header`, `modal-footer` | the panel's first and last children; they run edge to edge |
+| `card`, `card-header`, `card-footer` | a card and its optional header and footer |
+
+```html
+<div class="modal-backdrop">
+  <div class="modal-panel modal-sm" role="dialog" aria-modal="true" aria-labelledby="remove-title">
+    <div class="modal-header">
+      <h2 id="remove-title">Remove crew member</h2>
+      <button class="btn-ghost btn-sm" aria-label="Close"><svg class="size-5">…</svg></button>
+    </div>
+    <label class="field-label" for="reason">Reason</label>
+    <input id="reason" class="field-input" aria-invalid="true" aria-describedby="reason-error" />
+    <p id="reason-error" class="field-error"><svg>…</svg>Enter a reason for the crew record.</p>
+    <div class="modal-footer">
+      <button class="btn-outline">Cancel</button>
+      <button class="btn-danger">Remove</button>
+    </div>
+  </div>
+</div>
+```
+
+- **Theme**: each class reads semantic tokens only, so it follows light and dark with no `dark:` utilities.
+- **States**: interactive classes carry the §9.5 focus ring on `:focus-visible`, a disabled state (`disabled`, or `aria-disabled="true"` on a button-styled link), and no transitions under `prefers-reduced-motion`. A modal enters with fade and scale, and appears at once under reduced motion.
+- **Touch targets**: on touch screens (`pointer: coarse`) a button's hit area grows to 44×44px around it; its visible size stays as §9.2 sets it (§6). An input can't carry that hit area, so always give it a visible `field-label` tied to it (`for`, or wrapping it): tapping the label focuses the input.
+- **Icons**: icons in a button or `field-error` are 16px (§6); a utility on the icon overrides it, as for the modal's 20px close X (`size-5`).
+- **Adding to them**: utilities and variants still apply on top, and win over a variant or panel class: `btn-primary w-full`, `modal-panel max-w-(--modal-width-lg)`, `md:btn-lg`. Don't pair a size class with a utility for the same property (`modal-sm max-w-lg`): pick one.
+- **Not here**: behaviour. Focus trapping, Escape to close and scroll locking stay in the app (a `<dialog>` with `showModal()` gives you the first two). The design system ships no React components ([ADR 0002](./docs/adr/0002-component-classes-in-tailwind-css.md)).
 
 ### Dark mode
 
@@ -204,7 +245,7 @@ Three wrappers are available — `wrapSimpleMessage`, `wrapIncidentAlert`, `wrap
 
 ## Versioning
 
-This package is consumed via git, not the npm registry. Versions are tracked as git tags (`v0.1.0`, …, `v0.14.0`) on this repo. Merging a version bump to `main` cuts the release: the Release workflow tags `vX.Y.Z` and publishes a GitHub release. Then bump each app's pin by hand.
+This package is consumed via git, not the npm registry. Versions are tracked as git tags (`v0.1.0`, …, `v0.16.0`) on this repo. Merging a version bump to `main` cuts the release: the Release workflow tags `vX.Y.Z` and publishes a GitHub release. Then bump each app's pin by hand.
 
 Always pin to a tag in your `package.json` rather than tracking `main` — token changes can be visually breaking even when they're technically backwards-compatible CSS.
 
@@ -218,6 +259,6 @@ When changing a token value:
 
 1. Update `tokens.css` (the canonical source). Edit dark values in `[data-theme='dark']` only, then run `npm run sync-dark` to regenerate the `prefers-color-scheme` block.
 2. Update any per-section table in `BRANDING.md` that quotes the value inline (the doc and the file must agree).
-3. When adding, renaming or removing a token, update `tailwind.css` to match, and `emails/tokens.js` (email clients can't read CSS variables). After changing `emails/tokens.js`, run `npm run build:emails` to recompile the email pieces. Then run `npm run check`. It fails if `tailwind.css` points at a token `tokens.css` doesn't define, if a token pairing falls below its WCAG contrast minimum in either mode, or if a ratio in `BRANDING.md`'s contrast table doesn't match its colors, or if `emails/compiled.js` is out of date.
+3. When adding, renaming or removing a token, update `tailwind.css` to match, and `emails/tokens.js` (email clients can't read CSS variables). After changing `emails/tokens.js`, run `npm run build:emails` to recompile the email pieces. Then run `npm run check`. It fails if `tailwind.css` (theme or component classes) points at a token `tokens.css` doesn't define, if a component class compiles to anything but tokens, if a token pairing falls below its WCAG contrast minimum in either mode, or if a ratio in `BRANDING.md`'s contrast table doesn't match its colors, or if `emails/compiled.js` is out of date.
 4. If you touch a logo SVG, update the matching file in `assets/` and the inline SVG block in `BRANDING.md` together.
 5. Bump `version` in `package.json`. Merging to `main` tags and releases it, so consumers can pin to it.

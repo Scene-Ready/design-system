@@ -1,0 +1,220 @@
+// The §9.2 component classes, as an app on Tailwind v4 gets them: a fixture imports
+// tailwindcss and tailwind.css, uses a class, and we read the CSS Tailwind emits.
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { compile, optimize } from "@tailwindcss/node";
+import { describe, expect, it } from "vitest";
+
+const root = fileURLToPath(new URL("..", import.meta.url));
+const FIXTURE = `@import "tailwindcss";\n@import "./tailwind.css";\n`;
+
+async function build(candidates) {
+  const compiler = await compile(FIXTURE, { base: root, onDependency() {} });
+  return optimize(compiler.build(candidates), { minify: false }).code;
+}
+
+// A flat list of style rules: { selector, media (enclosing at-rule preludes), decls }.
+function rules(css) {
+  const out = [];
+  const src = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  let i = 0;
+  function block(media) {
+    while (i < src.length) {
+      const open = src.indexOf("{", i);
+      const close = src.indexOf("}", i);
+      if (close !== -1 && (open === -1 || close < open)) {
+        i = close + 1;
+        return;
+      }
+      if (open === -1) return;
+      const prelude = src.slice(i, open).trim();
+      i = open + 1;
+      if (prelude.startsWith("@")) {
+        block([...media, prelude]);
+      } else {
+        const end = src.indexOf("}", i);
+        const body = src.slice(i, end);
+        // Leaf rules only; lightningcss leaves no nesting.
+        const decls = body
+          .split(";")
+          .map((d) => d.trim())
+          .filter(Boolean)
+          .map((d) => {
+            const at = d.indexOf(":");
+            // lightningcss writes the transparent keyword as #0000.
+            const value = d.slice(at + 1).trim().replace(/#0000\b/g, "transparent");
+            return { prop: d.slice(0, at).trim(), value };
+          });
+        out.push({ selector: prelude, media, decls });
+        i = end + 1;
+      }
+    }
+  }
+  block([]);
+  return out;
+}
+
+const tokens = new Set(
+  [...readFileSync(join(root, "tokens.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/(--[\w-]+)\s*:/g)].map(
+    (m) => m[1],
+  ),
+);
+
+const BUTTONS = ["btn-primary", "btn-secondary", "btn-outline", "btn-ghost", "btn-danger"];
+const SIZES = ["btn-sm", "btn-md", "btn-lg"];
+const FIELDS = ["field-label", "field-input", "field-lg", "field-error"];
+const MODALS = ["modal-backdrop", "modal-panel", "modal-sm", "modal-md", "modal-lg", "modal-header", "modal-footer"];
+const CARDS = ["card", "card-header", "card-footer"];
+const ALL = [...BUTTONS, ...SIZES, ...FIELDS, ...MODALS, ...CARDS];
+const INTERACTIVE = [...BUTTONS, "field-input"];
+
+// Stroke widths are literals, as §9.5 writes them: 1px borders, 2px outlines and their
+// offset, the 3px error and 4px focus glows. 44px is the touch target. Everything else
+// that has a size reads a token.
+const STROKE = /^(border(-\w+)*|outline(-\w+)*|box-shadow)$/;
+const allowedPx = (prop, px) =>
+  (STROKE.test(prop) && ["1px", "2px", "3px", "4px"].includes(px)) ||
+  (["min-height", "min-width"].includes(prop) && px === "44px");
+
+// Rules for the class itself (.card, .card:hover), not for a longer name (.card-header).
+const own = (all, cls) =>
+  all.filter((r) => r.selector.split(",").some((s) => new RegExp(`^\\.${cls}(?![\\w-])`).test(s.trim())));
+
+describe("component classes", () => {
+  it.each(ALL)("%s compiles to token values only", async (cls) => {
+    const mine = own(rules(await build([cls])), cls);
+    expect(mine.length, `${cls} emits no CSS`).toBeGreaterThan(0);
+    for (const { decls } of mine) {
+      for (const { prop, value } of decls) {
+        expect(value, `${cls} ${prop}`).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i);
+        for (const [px] of value.matchAll(/(?<![\w-])\d*\.?\d+px\b/g)) {
+          expect(allowedPx(prop, px), `${cls} ${prop}: ${value}`).toBe(true);
+        }
+        for (const [, name] of value.matchAll(/var\((--[\w-]+)/g)) {
+          expect(tokens.has(name), `${cls} ${prop} reads ${name}, not in tokens.css`).toBe(true);
+        }
+      }
+    }
+  });
+
+  it.each(INTERACTIVE)("%s has the §9.5 focus ring, a disabled state and reduced motion", async (cls) => {
+    const mine = own(rules(await build([cls])), cls);
+    const decl = (pred, prop) =>
+      mine.filter(pred).flatMap((r) => r.decls).find((d) => d.prop === prop)?.value;
+
+    const focus = (r) => r.selector.includes(":focus-visible");
+    expect(decl(focus, "outline")).toBe("2px solid var(--focus-ring)");
+    expect(decl(focus, "outline-offset")).toBe("2px");
+    expect(decl(focus, "box-shadow")).toBe("0 0 0 4px var(--focus-ring-shadow)");
+
+    const disabled = (r) => r.selector.includes(":disabled");
+    expect(decl(disabled, "background-color")).toMatch(/^var\(--bg(-input)?-disabled\)$/);
+    expect(decl(disabled, "color")).toBe("var(--text-disabled)");
+
+    const reduced = (r) => r.media.some((m) => m.includes("prefers-reduced-motion: reduce"));
+    expect(decl(reduced, "transition-duration")).toBe("0s");
+  });
+
+  // §6: a smaller control extends its hit area to 44px on touch screens, not its visible size.
+  it.each(BUTTONS)("%s has a 44px hit area on touch screens, at its §9.2 size", async (cls) => {
+    const coarse = own(rules(await build([cls])), cls).filter((r) => r.media.some((m) => m.includes("pointer: coarse")));
+    const after = coarse.filter((r) => /:?:after$/.test(r.selector)).flatMap((r) => r.decls);
+    expect(after).toContainEqual({ prop: "min-height", value: "44px" });
+    expect(after).toContainEqual({ prop: "min-width", value: "44px" });
+    const box = coarse.filter((r) => !r.selector.includes(":after")).flatMap((r) => r.decls);
+    expect(box.map((d) => d.prop)).not.toContain("min-height");
+  });
+
+  it("keeps the error border on a focused invalid input", async () => {
+    const both = own(rules(await build(["field-input"])), "field-input").filter(
+      (r) => r.selector.includes("[aria-invalid") && r.selector.includes(":focus-visible"),
+    );
+    const shadow = both.flatMap((r) => r.decls).find((d) => d.prop === "box-shadow")?.value;
+    expect(shadow).toContain("inset 0 0 0 1px var(--danger-mark)");
+    expect(shadow).toContain("var(--focus-ring-shadow)");
+  });
+
+  it("stops a disabled link styled as a button from navigating", async () => {
+    const decls = own(rules(await build(["btn-primary"])), "btn-primary")
+      .filter((r) => r.selector.includes("[aria-disabled"))
+      .flatMap((r) => r.decls);
+    expect(decls).toContainEqual({ prop: "pointer-events", value: "none" });
+  });
+
+  it("sizes button icons below any utility on the icon, so a close X can be 20px", async () => {
+    const css = await build(["btn-ghost", "size-5"]);
+    const icon = rules(css).find((r) => r.selector.endsWith("> svg") && r.selector.includes("btn-ghost"));
+    // :where() drops the class from the specificity, leaving the svg's own class to win.
+    expect(icon.selector).toMatch(/^:where\(\.btn-ghost\)\s*>\s*svg$/);
+  });
+
+  it("leaves a modal-panel <dialog> in the viewport", async () => {
+    // The UA's dialog:modal is position: fixed; overriding it lets the dialog scroll away.
+    const decls = own(rules(await build(["modal-panel"])), "modal-panel").flatMap((r) => r.decls);
+    expect(decls.map((d) => d.prop)).not.toContain("position");
+  });
+
+  it("gives each button variant its §9.2 colors", async () => {
+    const all = rules(await build(BUTTONS));
+    const value = (cls, prop, pseudo = "") =>
+      all
+        .filter((r) => r.selector.startsWith(`.${cls}${pseudo}`) && (pseudo || !r.selector.includes(":")))
+        .flatMap((r) => r.decls)
+        .find((d) => d.prop === prop)?.value;
+    expect(value("btn-primary", "background-color")).toBe("var(--accent)");
+    expect(value("btn-primary", "color")).toBe("var(--text-inverse)");
+    expect(value("btn-primary", "background-color", ":hover")).toBe("var(--accent-hover)");
+    expect(value("btn-secondary", "background-color")).toBe("var(--bg-secondary)");
+    expect(value("btn-secondary", "background-color", ":hover")).toBe("var(--bg-secondary-hover)");
+    expect(value("btn-outline", "border-color")).toBe("var(--text-brand)");
+    expect(value("btn-outline", "color")).toBe("var(--text-brand)");
+    expect(value("btn-outline", "color", ":hover")).toBe("var(--text-inverse)");
+    expect(value("btn-ghost", "color")).toBe("var(--text-brand)");
+    expect(value("btn-ghost", "background-color", ":hover")).toBe("var(--bg-hover)");
+    expect(value("btn-danger", "background-color")).toBe("var(--danger)");
+    expect(value("btn-danger", "background-color", ":hover")).toBe("var(--danger-hover)");
+  });
+
+  it("lets a size class and app utilities override a variant's defaults", async () => {
+    const css = await build(["btn-primary", "btn-sm", "w-full", "modal-panel", "modal-lg"]);
+    const at = (cls) => css.indexOf(`.${cls} {`);
+    // A variant alone is md; later rules win, so sizes and utilities must come after it.
+    expect(own(rules(css), "btn-primary").flatMap((r) => r.decls)).toContainEqual({
+      prop: "height",
+      value: "var(--space-10)",
+    });
+    expect(at("btn-sm")).toBeGreaterThan(at("btn-primary"));
+    expect(at("w-full")).toBeGreaterThan(at("btn-primary"));
+    expect(at("modal-lg")).toBeGreaterThan(at("modal-panel"));
+  });
+
+  it("enters a modal with fade and scale, and not under reduced motion", async () => {
+    const mine = own(rules(await build(["modal-panel"])), "modal-panel");
+    const plain = mine.filter((r) => !r.media.some((m) => m.startsWith("@media"))).flatMap((r) => r.decls);
+    const animation = plain.find((d) => d.prop === "animation")?.value;
+    expect(animation).toContain("var(--duration-normal)");
+    expect(animation).toContain("var(--ease-out)");
+    const reduced = mine.filter((r) => r.media.some((m) => m.includes("prefers-reduced-motion: reduce")));
+    expect(reduced.flatMap((r) => r.decls)).toContainEqual({ prop: "animation", value: "none" });
+  });
+});
+
+describe("check-tailwind", () => {
+  it("fails when tailwind.css reads a token tokens.css doesn't define", () => {
+    const dir = mkdtempSync(join(tmpdir(), "check-tailwind-"));
+    const bad = join(dir, "tailwind.css");
+    writeFileSync(bad, "@utility btn-x { color: var(--text-nonexistent); }\n");
+    const run = () =>
+      execFileSync("node", [join(root, "scripts/check-tailwind.mjs"), join(root, "tokens.css"), bad], {
+        stdio: "pipe",
+      });
+    try {
+      expect(run).toThrow(/--text-nonexistent/);
+    } finally {
+      rmSync(dir, { recursive: true });
+    }
+  });
+});

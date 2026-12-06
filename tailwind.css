@@ -214,3 +214,340 @@
   --ease-out: var(--ease-out);
   --ease-in-out: var(--ease-in-out);
 }
+
+/* ---------- Components (BRANDING.md §9.2) ----------
+ *
+ * One implementation of the §9.2 specs, as utilities: btn-primary btn-sm,
+ * field-input, modal-panel modal-md … Each reads semantic tokens only, so it
+ * follows the theme with no dark: variant, and apps add utilities and variants
+ * on top (btn-primary w-full). A variant alone is md; a size class, and any
+ * utility, comes later in the CSS and wins. Decided in ADR 0002.
+ *
+ * Interactive classes carry the §9.5 focus ring, a disabled state (:disabled or
+ * aria-disabled="true"), and no transitions under prefers-reduced-motion. On
+ * touch screens a button's hit area grows to 44px; its visible size doesn't (§6). Sizes are tokens; the only
+ * literals are stroke widths (as §9.5 writes them) and the 44px target.
+ */
+
+/* Buttons. btn is the base every variant includes; use a variant, not btn alone. */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition-property: background-color, color, border-color;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-in-out);
+
+  /* :where() keeps the class out of the specificity, so a utility on the icon
+     (size-5 for the modal's 20px close X) wins. */
+  :where(&) > svg {
+    width: var(--space-4);
+    height: var(--space-4);
+    flex-shrink: 0;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--focus-ring-shadow);
+  }
+  &:disabled,
+  &[aria-disabled='true'] {
+    background-color: var(--bg-disabled);
+    border-color: transparent;
+    color: var(--text-disabled);
+    cursor: default;
+  }
+  /* A link styled as a button has no disabled attribute; stop it navigating. */
+  &[aria-disabled='true'] {
+    pointer-events: none;
+  }
+  /* §6: on touch screens, a centred 44px hit area around the visible button. */
+  @media (pointer: coarse) {
+    position: relative;
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      min-width: 44px;
+      min-height: 44px;
+      transform: translate(-50%, -50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 0s;
+  }
+}
+
+@utility btn-sm {
+  height: var(--space-8);
+  padding-inline: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  border-radius: var(--radius-md);
+}
+@utility btn-md {
+  height: var(--space-10);
+  padding-inline: var(--space-4);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  border-radius: var(--radius-md);
+}
+@utility btn-lg {
+  height: var(--space-12);
+  padding-inline: var(--space-6);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+  border-radius: var(--radius-lg);
+}
+
+/* Hover applies only to an enabled button, so a disabled one shows no change. */
+@utility btn-primary {
+  @apply btn btn-md;
+  background-color: var(--accent);
+  color: var(--text-inverse);
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    background-color: var(--accent-hover);
+  }
+}
+@utility btn-secondary {
+  @apply btn btn-md;
+  background-color: var(--bg-secondary);
+  color: var(--text-inverse);
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    background-color: var(--bg-secondary-hover);
+  }
+}
+@utility btn-outline {
+  @apply btn btn-md;
+  background-color: transparent;
+  border-color: var(--text-brand);
+  color: var(--text-brand);
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    background-color: var(--bg-secondary);
+    border-color: var(--bg-secondary);
+    color: var(--text-inverse);
+  }
+}
+@utility btn-ghost {
+  @apply btn btn-md;
+  background-color: transparent;
+  color: var(--text-brand);
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    background-color: var(--bg-hover);
+  }
+}
+@utility btn-danger {
+  @apply btn btn-md;
+  background-color: var(--danger);
+  color: var(--text-inverse);
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    background-color: var(--danger-hover);
+  }
+}
+
+/* Form inputs. field-input is md (40px); add field-lg for 48px. Mark an invalid
+   input aria-invalid="true" and put its message in a field-error below it. An
+   input can't carry a pseudo-element, so its field-label, which §9.2 requires and
+   which focuses the input when tapped, extends its touch target (§6). */
+@utility field-label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+  /* Elevated surfaces take primary text only (§5.4). */
+  :where(.modal-panel) & {
+    color: var(--text-primary);
+  }
+}
+@utility field-input {
+  display: block;
+  width: 100%;
+  height: var(--space-10);
+  padding: 0 var(--space-3);
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 400;
+  color: var(--text-primary);
+  transition-property: border-color;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-in-out);
+
+  &::placeholder {
+    color: var(--text-tertiary);
+    opacity: 1;
+  }
+  /* A textarea grows with its rows instead of keeping the input height. */
+  &:is(textarea) {
+    height: auto;
+    min-height: var(--space-24);
+    padding-block: var(--space-2);
+    line-height: var(--leading-base);
+  }
+  /* The 2px error border is drawn inset, so the text doesn't move. */
+  &[aria-invalid='true'] {
+    border-color: var(--danger-mark);
+    box-shadow: inset 0 0 0 1px var(--danger-mark), 0 0 0 3px var(--danger-ring-shadow);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--focus-ring-shadow);
+  }
+  &[aria-invalid='true']:focus-visible {
+    box-shadow: inset 0 0 0 1px var(--danger-mark), 0 0 0 4px var(--focus-ring-shadow);
+  }
+  &:disabled {
+    background-color: var(--bg-input-disabled);
+    color: var(--text-disabled);
+    cursor: default;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 0s;
+  }
+}
+@utility field-lg {
+  height: var(--space-12);
+}
+@utility field-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--danger-fg);
+  /* :where() keeps the class out of the specificity, so a utility on the icon
+     (size-5 for the modal's 20px close X) wins. */
+  :where(&) > svg {
+    width: var(--space-4);
+    height: var(--space-4);
+    flex-shrink: 0;
+  }
+}
+
+/* Modals. A modal-backdrop wraps a modal-panel; or put modal-panel on a <dialog>
+   opened with showModal(), and its ::backdrop takes the overlay. A panel alone is
+   md; header and footer run edge to edge inside the panel's padding. */
+@utility modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background-color: var(--overlay);
+  animation: sr-fade-in var(--duration-normal) var(--ease-out);
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+@utility modal-panel {
+  width: 100%;
+  max-width: var(--modal-width-md);
+  max-height: calc(100dvh - var(--space-8));
+  overflow-y: auto;
+  padding: var(--space-6);
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 0;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-2xl);
+  animation: sr-modal-in var(--duration-normal) var(--ease-out);
+
+  &::backdrop {
+    background-color: var(--overlay);
+    animation: sr-fade-in var(--duration-normal) var(--ease-out);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    &::backdrop {
+      animation: none;
+    }
+  }
+}
+@utility modal-sm {
+  max-width: var(--modal-width-sm);
+}
+@utility modal-md {
+  max-width: var(--modal-width-md);
+}
+@utility modal-lg {
+  max-width: var(--modal-width-lg);
+}
+@utility modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) var(--space-6);
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-sans);
+  font-size: var(--text-xl);
+  line-height: var(--leading-xl);
+  font-weight: 600;
+  color: var(--text-brand);
+}
+@utility modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin: var(--space-6) calc(-1 * var(--space-6)) calc(-1 * var(--space-6));
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--border);
+}
+
+/* Cards. Header and footer run edge to edge, like the modal's. */
+@utility card {
+  padding: var(--space-6);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+@utility card-header {
+  margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) var(--space-6);
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+  font-weight: 600;
+  color: var(--text-brand);
+}
+@utility card-footer {
+  margin: var(--space-6) calc(-1 * var(--space-6)) calc(-1 * var(--space-6));
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--border);
+}
+
+/* Modal enter (§9.6): fade and scale 95% → 100%; the backdrop only fades. */
+@keyframes sr-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+@keyframes sr-fade-in {
+  from {
+    opacity: 0;
+  }
+}
