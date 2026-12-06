@@ -65,11 +65,11 @@ const tokens = new Set(
 
 const BUTTONS = ["btn-primary", "btn-secondary", "btn-outline", "btn-ghost", "btn-danger"];
 const SIZES = ["btn-sm", "btn-md", "btn-lg"];
-const FIELDS = ["field-label", "field-input", "field-lg", "field-error"];
+const FIELDS = ["field-label", "field-input", "field-lg", "field-file", "field-error"];
 const MODALS = ["modal-backdrop", "modal-panel", "modal-sm", "modal-md", "modal-lg", "modal-header", "modal-footer"];
 const CARDS = ["card", "card-header", "card-footer"];
 const ALL = [...BUTTONS, ...SIZES, ...FIELDS, ...MODALS, ...CARDS];
-const INTERACTIVE = [...BUTTONS, "field-input"];
+const INTERACTIVE = [...BUTTONS, "field-input", "field-file"];
 
 // Stroke widths are literals, as §9.5 writes them: 1px borders, 2px outlines and their
 // offset, the 3px error and 4px focus glows. 44px is the touch target. Everything else
@@ -155,6 +155,40 @@ describe("component classes", () => {
     // The UA's dialog:modal is position: fixed; overriding it lets the dialog scroll away.
     const decls = own(rules(await build(["modal-panel"])), "modal-panel").flatMap((r) => r.decls);
     expect(decls.map((d) => d.prop)).not.toContain("position");
+  });
+
+  it("centres a modal-panel <dialog>, whose UA margin: auto preflight removes", async () => {
+    const decls = own(rules(await build(["modal-panel"])), "modal-panel").flatMap((r) => r.decls);
+    expect(decls).toContainEqual({ prop: "margin", value: "auto" });
+  });
+
+  // file:btn-outline loses its hover and disabled rules (a pseudo-element can't take
+  // :not() or :disabled) and emits a bare :where() > svg; field-file is the supported way.
+  it("draws a file input's picker as btn-outline, with its states read from the input", async () => {
+    const all = rules(await build(["field-file"]));
+    const button = (state) =>
+      Object.fromEntries(
+        own(all, "field-file")
+          .filter((r) => !r.media.some((m) => m.startsWith("@media")))
+          .filter((r) => r.selector === `.field-file${state}::file-selector-button`)
+          .flatMap((r) => r.decls)
+          .map((d) => [d.prop, d.value]),
+      );
+    expect(button("")).toMatchObject({
+      height: "var(--space-10)",
+      border: "1px solid var(--text-brand)",
+      color: "var(--text-brand)",
+      "background-color": "transparent",
+    });
+    expect(button(":enabled:hover")).toMatchObject({
+      "background-color": "var(--bg-secondary)",
+      color: "var(--text-inverse)",
+    });
+    expect(button(":disabled")).toMatchObject({
+      "background-color": "var(--bg-disabled)",
+      color: "var(--text-disabled)",
+    });
+    expect(all.filter((r) => r.selector.includes(":where()"))).toEqual([]);
   });
 
   it("gives each button variant its §9.2 colors", async () => {

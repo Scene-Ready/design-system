@@ -100,9 +100,10 @@ Spacing needs no mapping: Tailwind's `0.25rem` step equals `--space-1`, so `p-4`
 | `btn-sm`, `btn-md`, `btn-lg` | the button size, next to a variant: `btn-outline btn-sm` |
 | `field-label` | an input's label (switches to primary text inside a `modal-panel`) |
 | `field-input` (+ `field-lg` for 48px) | `<input>`, `<select>` or `<textarea>`. Set `aria-invalid="true"` for the error state |
+| `field-file` | `<input type="file">`; its picker button is an md `btn-outline`. Use it instead of `file:btn-outline`, which compiles without its hover and disabled rules |
 | `field-error` | the error message below an input, with its icon |
 | `modal-backdrop` | the fixed overlay; it centers the panel inside it |
-| `modal-panel` (+ `modal-sm`, `modal-md`, `modal-lg`) | the panel; md alone. On a `<dialog>` opened with `showModal()`, its `::backdrop` takes the overlay, so no `modal-backdrop` is needed |
+| `modal-panel` (+ `modal-sm`, `modal-md`, `modal-lg`) | the panel; md alone. On a `<dialog>` opened with `showModal()`, its `::backdrop` takes the overlay, so no `modal-backdrop` is needed, and its `margin: auto` keeps the dialog centred (preflight removes the browser's), so no `m-auto` is needed |
 | `modal-header`, `modal-footer` | the panel's first and last children; they run edge to edge |
 | `card`, `card-header`, `card-footer` | a card and its optional header and footer |
 

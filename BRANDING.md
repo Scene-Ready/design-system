@@ -520,7 +520,9 @@ Classes: `btn-primary`, `btn-secondary`, `btn-outline`, `btn-ghost`, `btn-danger
 All buttons use `--font-sans` at weight 600. Icon + text buttons have a `--space-2` gap; icons in buttons are 16px.
 
 #### Form inputs
-Classes: `field-label`, `field-input` (md; add `field-lg` for lg), `field-error`. The error state is `aria-invalid="true"` on the input. The label, tied to the input, extends its touch target (§6).
+Classes: `field-label`, `field-input` (md; add `field-lg` for lg), `field-file`, `field-error`. The error state is `aria-invalid="true"` on the input. The label, tied to the input, extends its touch target (§6).
+
+A file input (`<input type="file">`) takes `field-file`, which draws its picker button as an md outline button, with `--text-secondary` file name beside it; the focus ring and the disabled state are the input's. The button classes don't work on `file:` (`::file-selector-button`): a pseudo-element can't carry their hover and disabled rules.
 
 | Property | Value |
 |---|---|
@@ -559,7 +561,7 @@ Classes: `card`, `card-header`, `card-footer`.
 | Empty state | Centered, `--text-sm` `--text-secondary`, optional 32px icon above |
 
 #### Modals
-Classes: `modal-backdrop`, `modal-panel` (md; `modal-sm`, `modal-md`, `modal-lg`), `modal-header`, `modal-footer`. On a `<dialog>`, `modal-panel` styles its `::backdrop` as the overlay.
+Classes: `modal-backdrop`, `modal-panel` (md; `modal-sm`, `modal-md`, `modal-lg`), `modal-header`, `modal-footer`. On a `<dialog>`, `modal-panel` styles its `::backdrop` as the overlay and sets `margin: auto`, which Tailwind's preflight removes from `<dialog>`, so the panel stays centred.
 
 | Property | Value |
 |---|---|

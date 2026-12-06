@@ -425,6 +425,68 @@
 @utility field-lg {
   height: var(--space-12);
 }
+/* A file input's picker button can't take the button classes: a pseudo-element
+   can't carry :disabled, :not() or ::after, so file:btn-outline compiles without
+   its hover and disabled rules. field-file styles <input type="file"> and draws
+   its picker as an md btn-outline, with the states read from the input. */
+@utility field-file {
+  display: block;
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+
+  &::file-selector-button {
+    height: var(--space-10);
+    margin-inline-end: var(--space-3);
+    padding-inline: var(--space-4);
+    background-color: transparent;
+    border: 1px solid var(--text-brand);
+    border-radius: var(--radius-md);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    font-weight: 600;
+    color: var(--text-brand);
+    cursor: pointer;
+    transition-property: background-color, color, border-color;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-in-out);
+  }
+  &:enabled:hover::file-selector-button {
+    background-color: var(--bg-secondary);
+    border-color: var(--bg-secondary);
+    color: var(--text-inverse);
+  }
+  /* The ring goes on the input, which takes the focus, around button and file name. */
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--focus-ring-shadow);
+  }
+  &:disabled {
+    color: var(--text-disabled);
+    cursor: default;
+  }
+  &:disabled::file-selector-button {
+    background-color: var(--bg-disabled);
+    border-color: transparent;
+    color: var(--text-disabled);
+    cursor: default;
+  }
+  /* §6: the whole input opens the picker, so it carries the 44px hit area. */
+  @media (pointer: coarse) {
+    min-height: 44px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &::file-selector-button {
+      transition-duration: 0s;
+    }
+  }
+}
 @utility field-error {
   display: flex;
   align-items: center;
@@ -443,7 +505,9 @@
 }
 
 /* Modals. A modal-backdrop wraps a modal-panel; or put modal-panel on a <dialog>
-   opened with showModal(), and its ::backdrop takes the overlay. A panel alone is
+   opened with showModal(), and its ::backdrop takes the overlay. Preflight zeroes
+   the UA's margin: auto on <dialog>, so the panel sets it back to stay centred;
+   inside a modal-backdrop's flex centring it changes nothing. A panel alone is
    md; header and footer run edge to edge inside the panel's padding. */
 @utility modal-backdrop {
   position: fixed;
@@ -462,6 +526,7 @@
   width: 100%;
   max-width: var(--modal-width-md);
   max-height: calc(100dvh - var(--space-8));
+  margin: auto;
   overflow-y: auto;
   padding: var(--space-6);
   background-color: var(--bg-elevated);
