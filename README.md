@@ -111,7 +111,7 @@ Spacing needs no mapping: Tailwind's `0.25rem` step equals `--space-1`, so `p-4`
   <div class="modal-panel modal-sm" role="dialog" aria-modal="true" aria-labelledby="remove-title">
     <div class="modal-header">
       <h2 id="remove-title">Remove crew member</h2>
-      <button class="btn-ghost btn-sm" aria-label="Close"><svg>…</svg></button>
+      <button class="btn-ghost btn-sm" aria-label="Close"><svg class="size-5">…</svg></button>
     </div>
     <label class="field-label" for="reason">Reason</label>
     <input id="reason" class="field-input" aria-invalid="true" aria-describedby="reason-error" />
@@ -127,6 +127,7 @@ Spacing needs no mapping: Tailwind's `0.25rem` step equals `--space-1`, so `p-4`
 - **Theme**: each class reads semantic tokens only, so it follows light and dark with no `dark:` utilities.
 - **States**: interactive classes carry the §9.5 focus ring on `:focus-visible`, a disabled state (`disabled`, or `aria-disabled="true"` on a button-styled link), and no transitions under `prefers-reduced-motion`. A modal enters with fade and scale, and appears at once under reduced motion.
 - **Touch targets**: on touch screens (`pointer: coarse`) a button's hit area grows to 44×44px around it; its visible size stays as §9.2 sets it (§6). An input can't carry that hit area, so always give it a visible `field-label` tied to it (`for`, or wrapping it): tapping the label focuses the input.
+- **Icons**: icons in a button or `field-error` are 16px (§6); a utility on the icon overrides it, as for the modal's 20px close X (`size-5`).
 - **Adding to them**: utilities and variants still apply on top, and win over a variant or panel class: `btn-primary w-full`, `modal-panel max-w-(--modal-width-lg)`, `md:btn-lg`. Don't pair a size class with a utility for the same property (`modal-sm max-w-lg`): pick one.
 - **Not here**: behaviour. Focus trapping, Escape to close and scroll locking stay in the app (a `<dialog>` with `showModal()` gives you the first two). The design system ships no React components ([ADR 0002](./docs/adr/0002-component-classes-in-tailwind-css.md)).
 

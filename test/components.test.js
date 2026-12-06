@@ -1,7 +1,7 @@
 // The §9.2 component classes, as an app on Tailwind v4 gets them: a fixture imports
 // tailwindcss and tailwind.css, uses a class, and we read the CSS Tailwind emits.
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -79,7 +79,9 @@ const allowedPx = (prop, px) =>
   (STROKE.test(prop) && ["1px", "2px", "3px", "4px"].includes(px)) ||
   (["min-height", "min-width"].includes(prop) && px === "44px");
 
-const own = (all, cls) => all.filter((r) => r.selector.split(",").some((s) => s.trim().startsWith(`.${cls}`)));
+// Rules for the class itself (.card, .card:hover), not for a longer name (.card-header).
+const own = (all, cls) =>
+  all.filter((r) => r.selector.split(",").some((s) => new RegExp(`^\\.${cls}(?![\\w-])`).test(s.trim())));
 
 describe("component classes", () => {
   it.each(ALL)("%s compiles to token values only", async (cls) => {
@@ -124,6 +126,35 @@ describe("component classes", () => {
     expect(after).toContainEqual({ prop: "min-width", value: "44px" });
     const box = coarse.filter((r) => !r.selector.includes(":after")).flatMap((r) => r.decls);
     expect(box.map((d) => d.prop)).not.toContain("min-height");
+  });
+
+  it("keeps the error border on a focused invalid input", async () => {
+    const both = own(rules(await build(["field-input"])), "field-input").filter(
+      (r) => r.selector.includes("[aria-invalid") && r.selector.includes(":focus-visible"),
+    );
+    const shadow = both.flatMap((r) => r.decls).find((d) => d.prop === "box-shadow")?.value;
+    expect(shadow).toContain("inset 0 0 0 1px var(--danger-mark)");
+    expect(shadow).toContain("var(--focus-ring-shadow)");
+  });
+
+  it("stops a disabled link styled as a button from navigating", async () => {
+    const decls = own(rules(await build(["btn-primary"])), "btn-primary")
+      .filter((r) => r.selector.includes("[aria-disabled"))
+      .flatMap((r) => r.decls);
+    expect(decls).toContainEqual({ prop: "pointer-events", value: "none" });
+  });
+
+  it("sizes button icons below any utility on the icon, so a close X can be 20px", async () => {
+    const css = await build(["btn-ghost", "size-5"]);
+    const icon = rules(css).find((r) => r.selector.endsWith("> svg") && r.selector.includes("btn-ghost"));
+    // :where() drops the class from the specificity, leaving the svg's own class to win.
+    expect(icon.selector).toMatch(/^:where\(\.btn-ghost\)\s*>\s*svg$/);
+  });
+
+  it("leaves a modal-panel <dialog> in the viewport", async () => {
+    // The UA's dialog:modal is position: fixed; overriding it lets the dialog scroll away.
+    const decls = own(rules(await build(["modal-panel"])), "modal-panel").flatMap((r) => r.decls);
+    expect(decls.map((d) => d.prop)).not.toContain("position");
   });
 
   it("gives each button variant its §9.2 colors", async () => {
@@ -180,6 +211,10 @@ describe("check-tailwind", () => {
       execFileSync("node", [join(root, "scripts/check-tailwind.mjs"), join(root, "tokens.css"), bad], {
         stdio: "pipe",
       });
-    expect(run).toThrow(/--text-nonexistent/);
+    try {
+      expect(run).toThrow(/--text-nonexistent/);
+    } finally {
+      rmSync(dir, { recursive: true });
+    }
   });
 });

@@ -246,7 +246,9 @@
   transition-duration: var(--duration-fast);
   transition-timing-function: var(--ease-in-out);
 
-  & > svg {
+  /* :where() keeps the class out of the specificity, so a utility on the icon
+     (size-5 for the modal's 20px close X) wins. */
+  :where(&) > svg {
     width: var(--space-4);
     height: var(--space-4);
     flex-shrink: 0;
@@ -262,6 +264,10 @@
     border-color: transparent;
     color: var(--text-disabled);
     cursor: default;
+  }
+  /* A link styled as a button has no disabled attribute; stop it navigating. */
+  &[aria-disabled='true'] {
+    pointer-events: none;
   }
   /* §6: on touch screens, a centred 44px hit area around the visible button. */
   @media (pointer: coarse) {
@@ -404,6 +410,9 @@
     outline-offset: 2px;
     box-shadow: 0 0 0 4px var(--focus-ring-shadow);
   }
+  &[aria-invalid='true']:focus-visible {
+    box-shadow: inset 0 0 0 1px var(--danger-mark), 0 0 0 4px var(--focus-ring-shadow);
+  }
   &:disabled {
     background-color: var(--bg-input-disabled);
     color: var(--text-disabled);
@@ -424,7 +433,9 @@
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
   color: var(--danger-fg);
-  & > svg {
+  /* :where() keeps the class out of the specificity, so a utility on the icon
+     (size-5 for the modal's 20px close X) wins. */
+  :where(&) > svg {
     width: var(--space-4);
     height: var(--space-4);
     flex-shrink: 0;
@@ -448,7 +459,6 @@
   }
 }
 @utility modal-panel {
-  position: relative;
   width: 100%;
   max-width: var(--modal-width-md);
   max-height: calc(100dvh - var(--space-8));
@@ -463,9 +473,13 @@
 
   &::backdrop {
     background-color: var(--overlay);
+    animation: sr-fade-in var(--duration-normal) var(--ease-out);
   }
   @media (prefers-reduced-motion: reduce) {
     animation: none;
+    &::backdrop {
+      animation: none;
+    }
   }
 }
 @utility modal-sm {
