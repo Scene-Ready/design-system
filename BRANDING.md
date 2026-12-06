@@ -497,7 +497,11 @@ Dark-mode status text on its surface (all ≥ 4.5:1) and the dark-mode input bor
 
 ### 9.2 Components
 
+Apps on Tailwind use the component classes in `tailwind.css`, named under each heading below, instead of building these specs from utilities (README, Components; [ADR 0002](./docs/adr/0002-component-classes-in-tailwind-css.md)). Each class carries its focus, disabled, touch-target and reduced-motion states. Apps not on Tailwind follow the tables.
+
 #### Buttons
+Classes: `btn-primary`, `btn-secondary`, `btn-outline`, `btn-ghost`, `btn-danger`, sized with `btn-sm`, `btn-md` (the default), `btn-lg`. On touch screens each button's hit area grows to 44×44px around it, at its visible size (§6).
+
 | Variant | Background | Text | Border | Hover | Use |
 |---|---|---|---|---|---|
 | Primary | `--accent` (Red 700, both modes) | `--text-inverse` | None | `--accent-hover` (Red 900) | Main CTAs: Save, Submit, Confirm. One per view region |
@@ -516,6 +520,8 @@ Dark-mode status text on its surface (all ≥ 4.5:1) and the dark-mode input bor
 All buttons use `--font-sans` at weight 600. Icon + text buttons have a `--space-2` gap; icons in buttons are 16px.
 
 #### Form inputs
+Classes: `field-label`, `field-input` (md; add `field-lg` for lg), `field-error`. The error state is `aria-invalid="true"` on the input. The label, tied to the input, extends its touch target (§6).
+
 | Property | Value |
 |---|---|
 | Height | 40px (md) / 48px (lg) |
@@ -531,6 +537,8 @@ All buttons use `--font-sans` at weight 600. Icon + text buttons have a `--space
 | Label | `--text-sm` Barlow 500, `--text-secondary` (`--text-primary` on elevated surfaces such as modals, §5.4), `--space-1` above the input; always visible, never placeholder-only |
 
 #### Cards
+Classes: `card`, `card-header`, `card-footer`.
+
 | Property | Value |
 |---|---|
 | Background | `--bg-card` |
@@ -551,11 +559,13 @@ All buttons use `--font-sans` at weight 600. Icon + text buttons have a `--space
 | Empty state | Centered, `--text-sm` `--text-secondary`, optional 32px icon above |
 
 #### Modals
+Classes: `modal-backdrop`, `modal-panel` (md; `modal-sm`, `modal-md`, `modal-lg`), `modal-header`, `modal-footer`. On a `<dialog>`, `modal-panel` styles its `::backdrop` as the overlay.
+
 | Property | Value |
 |---|---|
 | Overlay | `--overlay` (black at 50%; 70% in dark mode) |
 | Panel | `--bg-elevated`, `--radius-xl`, `--space-6` padding, `--shadow-2xl` |
-| Max widths | 480px (sm) / 640px (md) / 800px (lg) |
+| Max widths | `--modal-width-sm` 480px / `--modal-width-md` 640px / `--modal-width-lg` 800px |
 | Header | `--text-xl` Barlow 600, `--text-brand`, bottom 1px `--border`, `--space-4` `--space-6` padding |
 | Footer | Top 1px `--border`, `--space-4` `--space-6` padding, right-aligned buttons |
 | Enter | Fade + scale 95% → 100%, `--duration-normal` `--ease-out` |
@@ -835,7 +845,7 @@ Apps on Tailwind import the shared theme after the tokens and keep no brand valu
 @import "@scene-ready/design-system/tailwind.css";
 ```
 
-The theme maps Tailwind's colors (`navy-*`, `red-*`, `gray-*`, status tones and the semantic aliases as `bg-page`, `text-primary`, `text-success-fg`, `bg-danger-surface`, `text-accent-fg` …), fonts, sizes, radii, shadows and easing onto the token variables. The theme also declares the `dark:` variant (§9.4), so apps declare none. The red and gray scales replace Tailwind's. For red text use `text-accent-fg`, not `text-accent` (the fill, Red 700 in both modes). See the [README](./README.md#tailwind) for the full mapping.
+The theme maps Tailwind's colors (`navy-*`, `red-*`, `gray-*`, status tones and the semantic aliases as `bg-page`, `text-primary`, `text-success-fg`, `bg-danger-surface`, `text-accent-fg` …), fonts, sizes, radii, shadows and easing onto the token variables. The theme also declares the `dark:` variant (§9.4), so apps declare none, and defines the §9.2 component classes (`btn-primary`, `field-input`, `modal-panel` …). The red and gray scales replace Tailwind's. For red text use `text-accent-fg`, not `text-accent` (the fill, Red 700 in both modes). See the [README](./README.md#tailwind) for the full mapping.
 
 ### 15.3 Changing a token
 Update `tokens.css` (dark values in `[data-theme='dark']` only, then `npm run sync-dark` to regenerate the OS-following copy), any table here that quotes the value, `tailwind.css` (if a token is added, renamed or removed) and `emails/tokens.js` (email clients can't read CSS variables). Then run `npm run check`, which fails if the two dark copies differ, on a theme reference to a missing token, on a token pairing below its contrast minimum in either mode, or on a ratio in §8 that doesn't match its colors. Bump `version` in `package.json`; merging to `main` tags and releases it. Apps bump their pin by hand.
