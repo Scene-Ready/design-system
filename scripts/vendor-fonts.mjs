@@ -8,6 +8,9 @@
 // latin and latin-ext woff2 files for the weights below, writes fonts/fonts.css
 // with relative URLs, and copies each family's OFL licence. Run it after changing
 // FAMILIES, then commit fonts/.
+//
+// `mapItalics` are vendored for map labels only (geo builds its glyphs from them)
+// and get no @font-face rule: the UI never uses italics (BRANDING.md §2).
 import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -18,7 +21,14 @@ import { fileURLToPath } from "node:url";
 // page renders text in it, so an unused weight costs nothing at runtime.
 // family must match the names in tokens.css (--font-sans, --font-condensed, --font-mono).
 const FAMILIES = [
-  { pkg: "@fontsource/barlow", version: "5.3.0", slug: "barlow", family: "Barlow", weights: [400, 500, 600, 700, 800] },
+  {
+    pkg: "@fontsource/barlow",
+    version: "5.3.0",
+    slug: "barlow",
+    family: "Barlow",
+    weights: [400, 500, 600, 700, 800],
+    mapItalics: [400],
+  },
   {
     pkg: "@fontsource/barlow-condensed",
     version: "5.3.0",
@@ -67,6 +77,12 @@ for (const fam of FAMILIES) {
           "}",
         ].join("\n"),
       );
+    }
+  }
+  for (const weight of fam.mapItalics ?? []) {
+    for (const subset of SUBSETS) {
+      const file = `${fam.slug}-${subset}-${weight}-italic.woff2`;
+      copyFileSync(join(pkgDir, "files", file), join(out, file));
     }
   }
 }

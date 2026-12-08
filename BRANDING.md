@@ -258,7 +258,7 @@ The CMYK values are mechanical conversions, not press-matched builds. For anythi
 ### 5.1 Typefaces
 | Role | Token | Typeface | Weights shipped | Use |
 |---|---|---|---|---|
-| **Primary** | `--font-sans` | **Barlow** | 400, 500, 600, 700, 800 (800 display only) | Headings, body, buttons, inputs, wordmark |
+| **Primary** | `--font-sans` | **Barlow** | 400, 500, 600, 700, 800 (800 display only); 400 italic for map labels only | Headings, body, buttons, inputs, wordmark |
 | **Condensed** | `--font-condensed` | **Barlow Condensed** | 400, 500, 600, 700 | Uppercase labels, table headers, tags, badges, metadata, typeset wordmark |
 | **Mono** | `--font-mono` | **JetBrains Mono** | 400, 500 | Numeric table data, timestamps, IDs, unit numbers, code |
 
@@ -268,7 +268,7 @@ All three are free under the SIL Open Font License. **Apps self-host them**, nev
 <link rel="stylesheet" href="/fonts/fonts.css">
 ```
 
-A bundled app may import `@scene-ready/design-system/fonts.css` instead. Use only the shipped weights; a weight that isn't shipped is faked by the browser. For print or desktop work, install the fonts locally.
+A bundled app may import `@scene-ready/design-system/fonts.css` instead. Use only the shipped weights; a weight that isn't shipped is faked by the browser. Barlow Italic 400 ships for the basemap's water and park labels (geo builds its map glyphs from it); `fonts.css` doesn't declare it, because the UI never uses italics (§2). For print or desktop work, install the fonts locally.
 
 ### 5.2 Fallback stacks by environment
 | Environment | Sans | Condensed | Mono |
