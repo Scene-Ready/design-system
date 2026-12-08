@@ -46,7 +46,7 @@ export function requireCta(cta, name) {
 }
 
 // An http or https URL, escaped for an attribute: a page to open, never a mailto.
-export function requireWebUrl(url, name) {
+function requireWebUrl(url, name) {
   requireString(url, name);
   if (!/^https?:/i.test(url)) throw new TypeError(`${name} must be an http or https URL`);
   return safeUrl(url);

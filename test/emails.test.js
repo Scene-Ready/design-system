@@ -304,9 +304,11 @@ describe.each([
     expect(words).toContain("You're receiving this because you have a Scene Ready account.");
     expect(words).not.toContain("Unsubscribe");
   });
+});
 
+describe("unsubscribe input", () => {
   it("escapes the reason", () => {
-    const html = wrap({ ...fixture, unsubscribe: { ...UNSUBSCRIBE, reason: "<b>Crew</b> & {{support}}" } });
+    const html = wrapSimpleMessage({ ...FIXTURES.simple, unsubscribe: { ...UNSUBSCRIBE, reason: "<b>Crew</b> & {{support}}" } });
     expect(html).toContain("&lt;b&gt;Crew&lt;/b&gt; &amp; {{support}}");
   });
 
@@ -316,6 +318,6 @@ describe.each([
     ["no reason", { reason: "" }, /reason/],
     ["no url", { url: undefined }, /url/],
   ])("rejects %s", (_, change, message) => {
-    expect(() => wrap({ ...fixture, unsubscribe: { ...UNSUBSCRIBE, ...change } })).toThrow(message);
+    expect(() => wrapSimpleMessage({ ...FIXTURES.simple, unsubscribe: { ...UNSUBSCRIBE, ...change } })).toThrow(message);
   });
 });

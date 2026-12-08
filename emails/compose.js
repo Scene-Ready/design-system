@@ -67,11 +67,9 @@ export function composeDocument(pieces, input, body) {
   } = input;
   requireString(subject, "subject");
   const optOut = input.unsubscribe == null ? null : requireUnsubscribe(input.unsubscribe);
-  const unsubscribe = !optOut
-    ? ""
-    : optOut.manageUrl
-      ? fill(pieces.unsubscribeLine.withManage, { url: optOut.url, manageUrl: optOut.manageUrl })
-      : fill(pieces.unsubscribeLine.only, { url: optOut.url });
+  const unsubscribeLine = optOut
+    ? fill(optOut.manageUrl ? pieces.unsubscribeLine.withManage : pieces.unsubscribeLine.only, optOut)
+    : "";
   const support = supportEmail ? fill(pieces.supportLine, { email: escapeHtml(supportEmail) }) : "";
   const html = fill(pieces.document, {
     title: escapeHtml(subject),
@@ -80,9 +78,9 @@ export function composeDocument(pieces, input, body) {
     logoDarkUrl: safeUrl(logoDarkUrl),
     reason: optOut ? optOut.reason : ACCOUNT_REASON,
     body,
-    unsubscribe,
+    unsubscribe: unsubscribeLine,
     support,
-    fonts: fontTags(pieces.document + body + unsubscribe + support),
+    fonts: fontTags(pieces.document + body + unsubscribeLine + support),
   });
   return mergeOutlookConditionals(html);
 }
