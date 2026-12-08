@@ -21,3 +21,11 @@ describe("the email entry point", () => {
     expect(bare).toEqual([]);
   });
 });
+
+describe("the email types", () => {
+  it("declare exactly the functions the entry point exports", async () => {
+    const declared = [...readFileSync(new URL("../emails/index.d.ts", import.meta.url), "utf8").matchAll(/^export function (\w+)/gm)].map((m) => m[1]);
+    const exported = Object.keys(await import("../emails/index.js"));
+    expect(declared.sort()).toEqual(exported.sort());
+  });
+});
