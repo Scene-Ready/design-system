@@ -205,6 +205,8 @@ import "@scene-ready/design-system/fonts.css";
 
 Don't load these families from Google Fonts or another CDN: it adds a third-party request and breaks the app offline. With fonts served from the app's own origin, a Content Security Policy needs only `font-src 'self'`. An app that works offline should add `/fonts/*.woff2` to its service worker's precache.
 
+`fonts/` also holds Barlow Italic 400 (`barlow-*-400-italic.woff2`), which `fonts.css` doesn't declare: geo builds the basemap's italic label glyphs from it, and the UI never uses italics.
+
 The files come from the pinned Fontsource packages (SIL OFL 1.1; licences in `fonts/*-OFL.txt`). To add a weight, edit `FAMILIES` in `scripts/vendor-fonts.mjs`, run `npm run vendor-fonts`, and commit `fonts/`.
 
 Transactional emails are the exception: email clients fetch fonts over the network anyway, so the email wrappers still name Google Fonts.
