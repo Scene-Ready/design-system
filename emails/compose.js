@@ -2,7 +2,7 @@
 // whole-document clean-up. `pieces` is emails/compiled.js at runtime; the parity test
 // passes the MJML source, to check the two render alike.
 
-import { escapeHtml, requireString, safeUrl } from "./input.js";
+import { escapeHtml, requireString, requireUnsubscribe, safeUrl } from "./input.js";
 
 // A released tag that has these files: the email links them, so they must stay reachable.
 const PINNED_TAG = "v0.8.0";
@@ -11,6 +11,9 @@ const ASSET_BASE = `https://raw.githubusercontent.com/Scene-Ready/design-system/
 export const DEFAULT_LOGO_LIGHT_URL = `${ASSET_BASE}/scene-ready-brandmark.svg`;
 export const DEFAULT_LOGO_DARK_URL = `${ASSET_BASE}/scene-ready-brandmark-reversed.svg`;
 export const DEFAULT_SUPPORT_EMAIL = "support@sceneready.tech";
+
+// The footer's why-you-got-this line for Transactional email; Policy email gives its own.
+const ACCOUNT_REASON = "You're receiving this because you have a Scene Ready account.";
 
 // Web fonts the email loads, by family name, in the weights it uses (§5.5: 400 and 600).
 // mjml links a family only when the email uses it; its own defaults (Roboto, Lato…) never
@@ -53,7 +56,7 @@ function mergeOutlookConditionals(html) {
 
 // The whole email: logo header, `body` (the composed sections), footer. Reads the fields
 // every wrapper shares from its input: subject, previewText, logoUrl, logoDarkUrl,
-// supportEmail.
+// supportEmail, unsubscribe.
 export function composeDocument(pieces, input, body) {
   const {
     subject,
@@ -63,15 +66,23 @@ export function composeDocument(pieces, input, body) {
     supportEmail = DEFAULT_SUPPORT_EMAIL,
   } = input;
   requireString(subject, "subject");
+  const optOut = input.unsubscribe == null ? null : requireUnsubscribe(input.unsubscribe);
+  const unsubscribe = !optOut
+    ? ""
+    : optOut.manageUrl
+      ? fill(pieces.unsubscribeLine.withManage, { url: optOut.url, manageUrl: optOut.manageUrl })
+      : fill(pieces.unsubscribeLine.only, { url: optOut.url });
   const support = supportEmail ? fill(pieces.supportLine, { email: escapeHtml(supportEmail) }) : "";
   const html = fill(pieces.document, {
     title: escapeHtml(subject),
     preview: escapeHtml(previewText ?? subject),
     logoUrl: safeUrl(logoUrl),
     logoDarkUrl: safeUrl(logoDarkUrl),
+    reason: optOut ? optOut.reason : ACCOUNT_REASON,
     body,
+    unsubscribe,
     support,
-    fonts: fontTags(pieces.document + body + support),
+    fonts: fontTags(pieces.document + body + unsubscribe + support),
   });
   return mergeOutlookConditionals(html);
 }

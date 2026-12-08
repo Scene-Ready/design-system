@@ -106,6 +106,12 @@ export const FIXTURES = {
       label: "Open Dashboard",
       url: "https://platform.sceneready.app",
     },
+    // A digest is Policy email, so it carries the unsubscribe footer.
+    unsubscribe: {
+      url: "https://notifications.sceneready.app/unsubscribe?t=8c1e-44d0-a93b",
+      reason: "You get this because you follow the Daily digest in Platform.",
+      manageUrl: "https://platform.sceneready.app/settings/notifications",
+    },
     supportEmail: "support@sceneready.tech",
   },
 };

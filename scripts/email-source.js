@@ -101,8 +101,9 @@ ${Object.entries(WEB_FONTS)
       <mj-column>
         <mj-text css-class="t-text-2" align="center" color="${TOKENS.light.textSecondary}" font-size="${TOKENS.fontSize.xs}" line-height="1.5" padding="0">
           Scene Ready &middot; sceneready.tech<br/>
-          You're receiving this because you have a Scene Ready account.
+          {{reason}}
         </mj-text>
+        [[unsubscribe]]
         [[support]]
       </mj-column>
     </mj-section>
@@ -127,6 +128,14 @@ const severityStrip = (severity) => {
       </mj-column>
     </mj-section>`;
 };
+
+// Footer lines under the reason: 12px secondary text, links in the support link's style.
+const footerLink = (href, label) =>
+  `<a href="${href}" class="t-link" style="color:${TOKENS.light.accent};text-decoration:underline;">${label}</a>`;
+const footerLinks = (content) => `
+        <mj-text css-class="t-text-2" align="center" color="${TOKENS.light.textSecondary}" font-size="${TOKENS.fontSize.xs}" line-height="1.5" padding="${TOKENS.space[1]} 0 0 0">
+          ${content}
+        </mj-text>`;
 
 const headline = `
         <mj-text css-class="t-text-brand" color="${TOKENS.light.textBrand}" font-size="${TOKENS.fontSize["2xl"]}" line-height="1.3" font-weight="600" padding="0 0 ${TOKENS.space[3]} 0">
@@ -165,10 +174,15 @@ export const SOURCE = {
   severityStrip: Object.fromEntries(SEVERITIES.map((s) => [s, { level: "section", mjml: severityStrip(s) }])),
   supportLine: {
     level: "column",
-    mjml: `
-        <mj-text css-class="t-text-2" align="center" color="${TOKENS.light.textSecondary}" font-size="${TOKENS.fontSize.xs}" line-height="1.5" padding="${TOKENS.space[1]} 0 0 0">
-          Need help? <a href="mailto:{{email}}" class="t-link" style="color:${TOKENS.light.accent};text-decoration:underline;">{{email}}</a>
-        </mj-text>`,
+    mjml: footerLinks(`Need help? ${footerLink("mailto:{{email}}", "{{email}}")}`),
+  },
+  // Policy email only: one-click unsubscribe, then the recipient's notification settings.
+  unsubscribeLine: {
+    only: { level: "column", mjml: footerLinks(footerLink("{{url}}", "Unsubscribe")) },
+    withManage: {
+      level: "column",
+      mjml: footerLinks(`${footerLink("{{url}}", "Unsubscribe")} &middot; ${footerLink("{{manageUrl}}", "Manage notifications")}`),
+    },
   },
   headline: { level: "column", mjml: headline },
   greeting: {

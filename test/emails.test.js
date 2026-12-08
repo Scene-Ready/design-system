@@ -253,3 +253,69 @@ describe("uppercase labels", () => {
     expect(new Set(tracking)).toEqual(new Set([TOKENS.tracking.caps]));
   });
 });
+
+const UNSUBSCRIBE = {
+  url: "https://notifications.sceneready.app/u/opaque-token",
+  reason: "You get this because you follow Shift changes in Platform.",
+  manageUrl: "https://platform.sceneready.app/settings/notifications",
+};
+const footerOf = (html) => elements(parse(html)).filter(isFooter).at(-1);
+const linkIn = (node, label) => elements(node).find((el) => el.tagName === "a" && text(el).trim() === label);
+const hrefOf = (el) => el.attrs.find((a) => a.name === "href")?.value;
+
+describe.each([
+  ["wrapSimpleMessage", wrapSimpleMessage, FIXTURES.simple],
+  ["wrapIncidentAlert", wrapIncidentAlert, FIXTURES.incident],
+  ["wrapDigest", wrapDigest, FIXTURES.digest],
+])("%s unsubscribe footer", (_, wrap, fixture) => {
+  it("shows the reason, then Unsubscribe and Manage notifications, above the support link", () => {
+    const footer = footerOf(wrap({ ...fixture, unsubscribe: UNSUBSCRIBE }));
+    const words = text(footer);
+    const order = [UNSUBSCRIBE.reason, "Unsubscribe", "Manage notifications", "Need help?"].map((w) => words.indexOf(w));
+    expect(order.every((i) => i >= 0)).toBe(true);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    expect(hrefOf(linkIn(footer, "Unsubscribe"))).toBe(UNSUBSCRIBE.url);
+    expect(hrefOf(linkIn(footer, "Manage notifications"))).toBe(UNSUBSCRIBE.manageUrl);
+  });
+
+  it("replaces the account line with the reason", () => {
+    const words = text(footerOf(wrap({ ...fixture, unsubscribe: UNSUBSCRIBE })));
+    expect(words).not.toContain("You're receiving this because you have a Scene Ready account.");
+  });
+
+  it("leaves out Manage notifications without a manageUrl", () => {
+    const footer = footerOf(wrap({ ...fixture, unsubscribe: { ...UNSUBSCRIBE, manageUrl: undefined } }));
+    expect(linkIn(footer, "Unsubscribe")).toBeDefined();
+    expect(text(footer)).not.toContain("Manage notifications");
+  });
+
+  it("styles its links like the support link, so they share its contrast in both modes", () => {
+    const footer = footerOf(wrap({ ...fixture, unsubscribe: UNSUBSCRIBE }));
+    const support = elements(footer).find((el) => el.tagName === "a" && hrefOf(el).startsWith("mailto:"));
+    for (const label of ["Unsubscribe", "Manage notifications"]) {
+      const link = linkIn(footer, label);
+      expect(styleOf(link)).toBe(styleOf(support));
+      expect(classOf(link)).toBe(classOf(support));
+    }
+  });
+
+  it("is unchanged without unsubscribe", () => {
+    const words = text(footerOf(wrap({ ...fixture, unsubscribe: undefined })));
+    expect(words).toContain("You're receiving this because you have a Scene Ready account.");
+    expect(words).not.toContain("Unsubscribe");
+  });
+
+  it("escapes the reason", () => {
+    const html = wrap({ ...fixture, unsubscribe: { ...UNSUBSCRIBE, reason: "<b>Crew</b> & {{support}}" } });
+    expect(html).toContain("&lt;b&gt;Crew&lt;/b&gt; &amp; {{support}}");
+  });
+
+  it.each([
+    ["a mailto: url", { url: "mailto:a@b.c" }, /http/],
+    ["a javascript: manageUrl", { manageUrl: "javascript:alert(1)" }, /http/],
+    ["no reason", { reason: "" }, /reason/],
+    ["no url", { url: undefined }, /url/],
+  ])("rejects %s", (_, change, message) => {
+    expect(() => wrap({ ...fixture, unsubscribe: { ...UNSUBSCRIBE, ...change } })).toThrow(message);
+  });
+});

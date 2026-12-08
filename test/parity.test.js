@@ -31,7 +31,15 @@ const CASES = [
     composeIncidentAlert,
     { ...FIXTURES.incident, severity: "info", facts: undefined, cta: undefined, secondaryCta: undefined },
   ],
-  ["digest", composeDigest, FIXTURES.digest],
+  ["digest, with unsubscribe and manage links", composeDigest, FIXTURES.digest],
+  [
+    "simple message, unsubscribe without a manage link",
+    composeSimpleMessage,
+    {
+      ...FIXTURES.simple,
+      unsubscribe: { url: "https://notifications.sceneready.app/u/t", reason: "You follow Shift changes." },
+    },
+  ],
   [
     "digest, one section, no intro or button",
     composeDigest,
