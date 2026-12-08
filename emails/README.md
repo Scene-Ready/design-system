@@ -13,10 +13,12 @@ Each function takes a structured input object and returns a complete HTML docume
 ## Install
 
 ```sh
-npm install https://codeload.github.com/Scene-Ready/design-system/tar.gz/refs/tags/v0.10.0
+npm install https://codeload.github.com/Scene-Ready/design-system/tar.gz/refs/tags/v0.20.0
 ```
 
 The wrappers have no runtime dependencies. They run in a Cloudflare Worker, in Node, or anywhere else with plain JavaScript.
+
+They ship TypeScript types (`emails/index.d.ts`): `SimpleMessageInput`, `IncidentAlertInput`, `DigestInput`, the shared `EmailShell`, `EmailLink`, `EmailUnsubscribe` and `EmailSeverity`. Import them from `@scene-ready/design-system` rather than declaring your own.
 
 ## How they're built
 
