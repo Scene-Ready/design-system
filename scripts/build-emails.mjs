@@ -21,8 +21,13 @@ const rawSlots = (mjml) => mjml.replace(/\[\[(\w+)\]\]/g, "<mj-raw>{{$1}}</mj-ra
 const marked = (mjml) => `<mj-raw>${BEGIN}</mj-raw>${rawSlots(mjml)}<mj-raw>${END}</mj-raw>`;
 
 const DOCUMENT = rawSlots(SOURCE.document.mjml);
+// The footer's optional lines are left empty around a probed piece.
+const FOOTER_SLOTS = ["unsubscribe", "support"];
 const inBody = (mjml) =>
-  DOCUMENT.replace("<mj-raw>{{body}}</mj-raw>", mjml).replace("<mj-raw>{{support}}</mj-raw>", "");
+  FOOTER_SLOTS.reduce((doc, slot) => doc.replace(`<mj-raw>{{${slot}}}</mj-raw>`, ""), DOCUMENT).replace(
+    "<mj-raw>{{body}}</mj-raw>",
+    mjml,
+  );
 const inCard = (mjml) => inBody(rawSlots(SOURCE.cardUnderLogo.mjml).replace("<mj-raw>{{children}}</mj-raw>", mjml));
 
 function compile(mjml) {

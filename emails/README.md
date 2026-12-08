@@ -89,6 +89,9 @@ All three functions share these optional fields:
 | `logoUrl`      | `string` | pinned-tag SVG on `raw.githubusercontent.com`              | Light-mode brandmark URL. **Self-host in production.**      |
 | `logoDarkUrl`  | `string` | pinned-tag reversed SVG on `raw.githubusercontent.com`     | Dark-mode brandmark URL. **Self-host in production.**       |
 | `supportEmail` | `string` | `support@sceneready.tech`                                  | Footer support link; pass `""` to omit.                     |
+| `unsubscribe`  | `{ url, reason, manageUrl? }` | none                                  | Policy email only; see below.                               |
+
+`unsubscribe` puts an opt-out in the footer of Policy email (notifications the recipient's Preferences decide). `reason` replaces the footer's "You're receiving this because you have a Scene Ready account." line, for example "You get this because you follow Shift changes in Platform."; under it come an "Unsubscribe" link to `url` (the one-click unsubscribe page) and, when `manageUrl` is given, a "Manage notifications" link to the recipient's settings. Both URLs must be http or https; leave `manageUrl` out (or `null`) to show only Unsubscribe. Leave `unsubscribe` out of Transactional email (verification, password reset, invitations): its footer stays as it is. The wrappers render HTML only; the caller writes the plain-text part and any `List-Unsubscribe` headers.
 
 The default logo URLs point at this repo's git tag — convenient for development, but in production you should host the brandmark on your own CDN and pass both URLs explicitly. `raw.githubusercontent.com` is rate-limited and not optimized for email-client image caching.
 

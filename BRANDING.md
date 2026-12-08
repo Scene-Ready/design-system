@@ -722,7 +722,9 @@ Gray 50 page background, 600px column
 │     CTA button: Red 700, white 16px 600, 12px × 24px padding, 8px radius,
 │       48px tall; its URL shows below it as a fallback link
 └─ Footer — Gray 50, centered 12px secondary text:
-      "Scene Ready · sceneready.tech", why-you-got-this line, support address
+      "Scene Ready · sceneready.tech", why-you-got-this line, support address;
+      Policy email gives its own reason and adds "Unsubscribe · Manage
+      notifications" links above the support address
 ```
 
 Light is the default (inline styles). Dark activates in clients that honor `prefers-color-scheme` or Outlook's `[data-ogsc]`: surfaces flip to Navy 900 / 700, links lift to Red 300 and status text to its dark-mode `--*-fg` tones (the lifted and pale colours, §4.3). New email goes through these wrappers; product-specific templates move to them.
