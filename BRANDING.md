@@ -407,7 +407,7 @@ An apparatus on an incident takes its tone from what it's doing: **warning** whi
 
 Target **WCAG 2.2 Level AA** for all digital output. Apply the same contrast minimums to print.
 
-- **Contrast**: text ≥ **4.5:1**. Large text (≥ 24px, or ≥ 18.66px bold) ≥ **3:1**. UI component boundaries (input borders) and focus indicators ≥ **3:1**.
+- **Contrast**: text ≥ **4.5:1**. Large text (≥ 24px, or ≥ 18.66px bold) ≥ **3:1**. UI component boundaries (input borders, a button's border or fill) and focus indicators ≥ **3:1** against the surface they sit on.
 - **Color**: never the only signal (§1, principle 3). Errors always pair an icon with a text message.
 - **Focus**: visible on every interactive element (§9.5), and never hidden behind sticky headers or overlays.
 - **Keyboard**: every function is operable, and tab order is logical.
@@ -449,15 +449,18 @@ Computed with the WCAG 2.x relative-luminance formula. `npm run check` recompute
 | Gray 650 `#4B5563` | Gray 100 `#F3F4F6` | 6.9:1 | ✅ AA | Neutral status text (light) |
 | White `#FFFFFF` | Danger `#DC2626` | 4.8:1 | ✅ AA | Danger button |
 | Gray 500 `#8B95A5` | White `#FFFFFF` | 3.0:1 | ✅ UI (3:1) | Input border (light) |
+| Gray 500 `#8B95A5` | Navy 500 `#2A3F6A` | 3.4:1 | ✅ UI (3:1) | Secondary button border (dark), on elevated surfaces |
+| Gray 500 `#8B95A5` | Navy 700 `#1B2A4A` | 4.7:1 | ✅ UI (3:1) | Secondary button border (dark), on cards |
 | Navy 500 `#2A3F6A` | White `#FFFFFF` | 10.4:1 | ✅ UI (3:1) | Focus ring (light) |
 | Red 300 `#F28C9A` | Navy 500 `#2A3F6A` | 4.5:1 | ✅ UI (3:1) | Focus ring (dark), on elevated surfaces |
 | Gray 400 `#9CA3AF` | White `#FFFFFF` | 2.5:1 | ❌ Not for text | Placeholders and decorative text only |
 | Gray 400 `#9CA3AF` | Navy 500 `#2A3F6A` | 4.1:1 | ❌ Not for text | `--text-secondary` on elevated (dark): don't; use `--text-secondary-elevated` |
+| Navy 500 `#2A3F6A` | Navy 500 `#2A3F6A` | 1.0:1 | ❌ Not a boundary | Secondary button fill on elevated (dark): it needs its `--border-secondary` |
 | Red 700 `#C8102E` | Navy 700 `#1B2A4A` | 2.4:1 | ❌ Not for text | Red text on navy: never |
 | Success `#059669` | Success bg `#ECFDF5` | 3.6:1 | ❌ Not for text | Base tone as text: icons and dots only |
 | Warning `#D97706` | Warning bg `#FFFBEB` | 3.1:1 | ❌ Not for text | Base tone as text: icons and dots only |
 
-Dark-mode status text on its surface (all ≥ 4.5:1) and the dark-mode input border (white at 35%, 3.1:1) are translucent, so they're checked by `npm run check` rather than listed here.
+Dark-mode status text on its surface (all ≥ 4.5:1), the dark-mode input border (white at 35%, 3.1:1) and text on a dark hovered row (`--bg-hover`, white at 6%: Gray 400 on a hovered card row is 4.7:1) are translucent, so they're checked by `npm run check` rather than listed here.
 
 ---
 
@@ -507,7 +510,7 @@ Classes: `btn-primary`, `btn-secondary`, `btn-outline`, `btn-ghost`, `btn-danger
 | Variant | Background | Text | Border | Hover | Use |
 |---|---|---|---|---|---|
 | Primary | `--accent` (Red 700, both modes) | `--text-inverse` | None | `--accent-hover` (Red 900) | Main CTAs: Save, Submit, Confirm. One per view region |
-| Secondary | `--bg-secondary` (Navy 700; dark Navy 500) | `--text-inverse` | None | `--bg-secondary-hover` | Secondary actions: View, Details |
+| Secondary | `--bg-secondary` (Navy 700; dark Navy 500) | `--text-inverse` | 1px `--border-secondary` (none in light; Gray 500 in dark, where the fill matches `--bg-elevated`) | `--bg-secondary-hover` | Secondary actions: View, Details |
 | Outline | Transparent | `--text-brand` | 1px `--text-brand` | `--bg-secondary` bg, `--text-inverse` | Tertiary: Cancel, Back, Filter |
 | Ghost | Transparent | `--text-brand` | None | `--bg-hover` | Inline actions, icon buttons |
 | Danger | `--danger` | `--text-inverse` | None | `--danger-hover` | Destructive: Delete, Remove |
@@ -629,6 +632,7 @@ Set it before first paint (an inline script in `<head>` or server-rendered) so t
 | Input border | `--border-input` | `#8B95A5` Gray 500 | `rgba(255,255,255,0.35)` |
 | Primary button | `--accent` / `--accent-hover` | `#C8102E` / `#9A0C24` | `#C8102E` / `#9A0C24` |
 | Secondary button | `--bg-secondary` / `--bg-secondary-hover` | `#1B2A4A` / `#0F1A30` | `#2A3F6A` / `#4A6491` |
+| Secondary button border | `--border-secondary` | `transparent` (none) | `#8B95A5` Gray 500: 3:1 on every dark surface |
 | Focus ring | `--focus-ring` | `#2A3F6A` Navy 500 | `#F28C9A` Red 300 |
 | Input error glow | `--danger-ring-shadow` | `rgba(220,38,38,0.15)` Danger at 15% | `rgba(248,113,113,0.25)` Danger lifted at 25% |
 | Status text | `--success-fg` … `--neutral-fg` | Text tones (§4.3) | Lifted / pale tones (§4.3) |
@@ -636,7 +640,7 @@ Set it before first paint (an inline script in `<head>` or server-rendered) so t
 | Status marks | `--success-mark` … | Base tones | Lifted (`-light`) tones; neutral Gray 400 |
 | Brand status | `--brand-surface`, `--brand-mark` | Navy 700 at 8%, Red 700 | White at 8%, Red 300 |
 | Neutral surface | `--neutral-surface` | `#F3F4F6` | `rgba(255,255,255,0.08)` |
-| Hover overlay | `--bg-hover` | `#F3F4F6` | `rgba(255,255,255,0.08)` |
+| Hover overlay | `--bg-hover` | `#F3F4F6` | `rgba(255,255,255,0.06)`: at 8%, Gray 400 text on a hovered card row is 4.4:1 |
 | Modal / drawer backdrop | `--overlay` | `rgba(0,0,0,0.5)` black at 50% | `rgba(0,0,0,0.7)` black at 70%: deepens like the shadows |
 | Disabled button / input | `--bg-disabled` / `--bg-input-disabled` | `#E5E7EB` / `#F3F4F6` | white at 8% / 5% |
 | Disabled text | `--text-disabled` | `#9CA3AF` | `#6B7280` |
@@ -646,6 +650,7 @@ Set it before first paint (an inline script in `<head>` or server-rendered) so t
 - Never invert brand colors: navy stays navy and red stays red. Only lightness shifts.
 - **Red text lifts; red fills don't.** Links and accent text lift to Red 300, and their hover to Red 100; the primary button stays Red 700 so its white label passes. Red 500 is decorative only.
 - On elevated surfaces, secondary text is `--text-secondary-elevated`, never `--text-secondary` (4.1:1 on Navy 500).
+- A secondary button's Navy 500 fill disappears on Navy 500 elevated surfaces (modals, menus, toasts), so in dark it carries a Gray 500 border (`--border-secondary`). Build secondary buttons with `btn-secondary`, or give them that border.
 - Test every state in both modes, especially focus rings, errors and disabled inputs.
 
 ### 9.5 Focus ring
