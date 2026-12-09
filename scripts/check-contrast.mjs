@@ -97,10 +97,8 @@ const RULES = [
   [["light", "dark"], "--border-input", ["--bg-card", "--bg-input"], UI],
   // Text on a hovered row (cards, the page) or menu item (elevated surfaces).
   [["light", "dark"], "--text-primary", hovered(...surfaces, "--bg-elevated"), TEXT],
-  // Light secondary text on Gray 100 is 4.39:1, short of 4.5 and not yet fixed, so only
-  // dark is held here.
-  [["dark"], "--text-secondary", hovered(...surfaces), TEXT],
-  [["dark"], "--text-secondary-elevated", hovered("--bg-elevated"), TEXT],
+  [["light", "dark"], "--text-secondary", hovered(...surfaces), TEXT],
+  [["light", "dark"], "--text-secondary-elevated", hovered("--bg-elevated"), TEXT],
   [["dark"], "--text-tertiary", hovered(...surfaces), TEXT],
   [["light", "dark"], "--text-brand", hovered(...surfaces, "--bg-elevated"), TEXT],
   [["light", "dark"], "--text-accent", hovered(...surfaces), TEXT],
