@@ -184,6 +184,7 @@
   --danger-hover:        var(--danger-dark);
   --bg-secondary:        var(--navy-700);  /* secondary (navy) button fill */
   --bg-secondary-hover:  var(--navy-900);
+  --border-secondary:    transparent;      /* secondary button border: none in light */
   --bg-hover:            var(--gray-100);  /* ghost button / nav item hover */
   --bg-disabled:         var(--gray-200);  /* disabled button */
   --bg-input-disabled:   var(--gray-100);
@@ -257,7 +258,8 @@
   --danger-hover:        var(--danger-dark);
   --bg-secondary:        var(--navy-500);  /* navy-700 would vanish on cards */
   --bg-secondary-hover:  var(--navy-300);
-  --bg-hover:            rgba(255, 255, 255, 0.08);
+  --border-secondary:    var(--gray-500);  /* the fill is 1.0:1 on elevated; this is 3.4:1 there */
+  --bg-hover:            rgba(255, 255, 255, 0.06);   /* 8% puts Gray 400 text at 4.4:1 on a card */
   --bg-disabled:         rgba(255, 255, 255, 0.08);
   --bg-input-disabled:   rgba(255, 255, 255, 0.05);
   --text-disabled:       var(--gray-600);
@@ -335,7 +337,8 @@
     --danger-hover:        var(--danger-dark);
     --bg-secondary:        var(--navy-500);  /* navy-700 would vanish on cards */
     --bg-secondary-hover:  var(--navy-300);
-    --bg-hover:            rgba(255, 255, 255, 0.08);
+    --border-secondary:    var(--gray-500);  /* the fill is 1.0:1 on elevated; this is 3.4:1 there */
+    --bg-hover:            rgba(255, 255, 255, 0.06);   /* 8% puts Gray 400 text at 4.4:1 on a card */
     --bg-disabled:         rgba(255, 255, 255, 0.08);
     --bg-input-disabled:   rgba(255, 255, 255, 0.05);
     --text-disabled:       var(--gray-600);
