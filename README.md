@@ -74,7 +74,7 @@ Every mapped utility compiles to a `var()` of its token (`bg-navy-700` is `backg
 | `success`, `success-bg`, `success-light`, `success-dark` (and `warning`, `danger`, `info`; `danger-pale`, `info-pale`) | status primitives, light-mode values. For dots and icons use `-mark`; for status text, `-fg` |
 | `bg-page`, `bg-card`, `bg-elevated`, `bg-sidebar`, `bg-input`, `bg-hover`, `bg-disabled`, `bg-input-disabled`, `bg-secondary-fill`, `bg-secondary-fill-hover` | `--bg-*` |
 | `bg-overlay` | `--overlay`: modal and drawer backdrops (`backdrop:bg-overlay` on a `<dialog>`). Use it, not `bg-black/50`, which a palette reset removes |
-| `text-primary`, `text-secondary`, `text-tertiary`, `text-inverse`, `text-brand`, `text-brand-hover`, `text-disabled-fg` | `--text-*` (`hover:text-brand-hover` is a brand link's hover) |
+| `text-primary`, `text-secondary`, `text-secondary-elevated`, `text-tertiary`, `text-inverse`, `text-brand`, `text-brand-hover`, `text-disabled-fg` | `--text-*` (`hover:text-brand-hover` is a brand link's hover) |
 | `border-border`, `border-border-input` | `--border`, `--border-input`. Never `border-input` (the input's white fill), `bg-secondary` (grey text colour; the button fill is `bg-secondary-fill`) or `text-disabled` (the disabled background; text is `text-disabled-fg`) |
 | `accent`, `accent-hover`, `danger-hover`, `focus-ring` | the same names (`accent` is the fill: buttons, active bars) |
 | `accent-fg`, `accent-fg-hover` | `--text-accent`, `--text-accent-hover`: red text and links, and a red link's hover (`hover:text-accent-fg-hover`). Use `text-accent-fg`, never `text-accent`, for text |

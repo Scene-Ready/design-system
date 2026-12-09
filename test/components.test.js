@@ -225,6 +225,23 @@ describe("component classes", () => {
     expect(at("modal-lg")).toBeGreaterThan(at("modal-panel"));
   });
 
+  // §5.4: --text-secondary is 4.1:1 on a dark --bg-elevated, so secondary text there
+  // reads --text-secondary-elevated.
+  it("gives a field's secondary text the elevated alias inside a modal-panel", async () => {
+    const all = rules(await build(["field-label", "field-file"]));
+    for (const cls of ["field-label", "field-file"]) {
+      const inModal = all
+        .filter((r) => r.selector.split(",").some((s) => s.trim() === `:where(.modal-panel) .${cls}`))
+        .flatMap((r) => r.decls);
+      expect(inModal, cls).toContainEqual({ prop: "color", value: "var(--text-secondary-elevated)" });
+    }
+  });
+
+  it("exposes text-secondary-elevated as a utility", async () => {
+    const decls = own(rules(await build(["text-secondary-elevated"])), "text-secondary-elevated").flatMap((r) => r.decls);
+    expect(decls).toContainEqual({ prop: "color", value: "var(--text-secondary-elevated)" });
+  });
+
   it("enters a modal with fade and scale, and not under reduced motion", async () => {
     const mine = own(rules(await build(["modal-panel"])), "modal-panel");
     const plain = mine.filter((r) => !r.media.some((m) => m.startsWith("@media"))).flatMap((r) => r.decls);

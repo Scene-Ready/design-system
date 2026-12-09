@@ -69,10 +69,12 @@ const surfaces = ["--bg-page", "--bg-card"];
 // Exempt by decision (design-system#10), so not listed:
 // - light --text-tertiary: placeholders and decorative text only (2.5:1);
 // - --text-disabled: disabled controls are exempt from 1.4.3;
-// - secondary/tertiary text on --bg-elevated: the guide allows primary text only there.
+// - --text-secondary and --text-tertiary on --bg-elevated: secondary text there is
+//   --text-secondary-elevated (design-system#42).
 const RULES = [
   [["light", "dark"], "--text-primary", [...surfaces, "--bg-elevated"], TEXT],
   [["light", "dark"], "--text-secondary", surfaces, TEXT],
+  [["light", "dark"], "--text-secondary-elevated", ["--bg-elevated"], TEXT],
   [["dark"], "--text-tertiary", surfaces, TEXT],
   [["light", "dark"], "--text-brand", surfaces, TEXT],
   [["light", "dark"], "--text-accent", surfaces, TEXT],

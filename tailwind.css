@@ -122,6 +122,7 @@
      text-disabled is the disabled background colour. */
   --color-primary: var(--text-primary);
   --color-secondary: var(--text-secondary);
+  --color-secondary-elevated: var(--text-secondary-elevated);   /* secondary text on bg-elevated */
   --color-tertiary: var(--text-tertiary);
   --color-inverse: var(--text-inverse);
   --color-brand: var(--text-brand);
@@ -368,9 +369,9 @@
   line-height: var(--leading-sm);
   font-weight: 500;
   color: var(--text-secondary);
-  /* Elevated surfaces take primary text only (§5.4). */
+  /* Secondary text on an elevated surface reads the elevated alias (§5.4). */
   :where(.modal-panel) & {
-    color: var(--text-primary);
+    color: var(--text-secondary-elevated);
   }
 }
 @utility field-input {
@@ -438,6 +439,11 @@
   line-height: var(--leading-sm);
   color: var(--text-secondary);
   cursor: pointer;
+  /* The file name is secondary text, so on an elevated surface it reads the
+     elevated alias (§5.4). :disabled still wins: it is more specific. */
+  :where(.modal-panel) & {
+    color: var(--text-secondary-elevated);
+  }
 
   &::file-selector-button {
     height: var(--space-10);
