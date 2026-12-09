@@ -195,7 +195,7 @@ All values below live in [`tokens.css`](./tokens.css). Reference the token, not 
 | Gray 600 `--gray-600` | `#6B7280` | Secondary text, labels, timestamps, icons (light) |
 | Gray 500 `--gray-500` | `#8B95A5` | Input borders (3:1 on white) |
 | Gray 400 `--gray-400` | `#9CA3AF` | Placeholders and decorative text (light, **not for essential text**); secondary and tertiary text (dark) |
-| Gray 300 `--gray-300` | `#D1D5DB` | Dividers; dark-mode neutral status text |
+| Gray 300 `--gray-300` | `#D1D5DB` | Dividers; dark-mode neutral status text and secondary text on elevated surfaces |
 | Gray 200 `--gray-200` | `#E5E7EB` | Card borders, table dividers |
 | Gray 100 `--gray-100` | `#F3F4F6` | Disabled backgrounds, alternate rows; dark-mode primary text |
 | Gray 50 `--gray-50` | `#F9FAFB` | Page background (light) |
@@ -301,6 +301,7 @@ These are **semantic aliases**: dark mode flips them automatically (§9.4). Alwa
 |---|---|---|---|
 | `--text-primary` | `#111827` | `#F3F4F6` | Headings, primary body text |
 | `--text-secondary` | `#6B7280` | `#9CA3AF` | Supporting text, descriptions, metadata, **timestamps** |
+| `--text-secondary-elevated` | `#6B7280` | `#D1D5DB` | Secondary text on **elevated surfaces** (`--bg-elevated`): menus, popovers, dropdowns, modals, toasts |
 | `--text-tertiary` | `#9CA3AF` | `#9CA3AF` | **Placeholders and decorative text only** (2.5:1 on white) |
 | `--text-inverse` | `#FFFFFF` | `#FFFFFF` | Text on dark surfaces (sidebar, buttons) |
 | `--text-brand` | `#1B2A4A` | `#FFFFFF` | Branded headings, navigation items |
@@ -309,7 +310,7 @@ These are **semantic aliases**: dark mode flips them automatically (§9.4). Alwa
 | `--text-accent-hover` | `#9A0C24` | `#FCE4E8` | Hover on a `--text-accent` link |
 | `--text-disabled` | `#9CA3AF` | `#6B7280` | Disabled controls only |
 
-On dark-mode **elevated surfaces** (menus, popovers, dropdowns on Navy 500), use `--text-primary` only: secondary text there is 4.1:1.
+On **elevated surfaces** (menus, popovers, dropdowns, modals and toasts on `--bg-elevated`), use `--text-secondary-elevated` for secondary text, not `--text-secondary`: in dark mode `--text-secondary` is Gray 400 on Navy 500, 4.1:1, which fails AA. The elevated alias is Gray 300 there (7.1:1) and the same Gray 600 as `--text-secondary` in light, where `--bg-elevated` is white.
 
 ### 5.5 Rules
 - Take weights from the type scale (§5.3) and the component specs; never add a weight for emphasis. Running text stays at 400, with 600 for bold.
@@ -437,9 +438,10 @@ Computed with the WCAG 2.x relative-luminance formula. `npm run check` recompute
 | Navy 100 `#C5D0E0` | Navy 900 `#0F1A30` | 11.1:1 | ✅ AAA | Brand link hover (dark), on the page |
 | Red 100 `#FCE4E8` | Navy 700 `#1B2A4A` | 11.8:1 | ✅ AAA | Accent link hover (dark), on cards |
 | Red 100 `#FCE4E8` | Navy 900 `#0F1A30` | 14.4:1 | ✅ AAA | Accent link hover (dark), on the page |
-| Gray 600 `#6B7280` | White `#FFFFFF` | 4.8:1 | ✅ AA | Secondary text, timestamps (light) |
+| Gray 600 `#6B7280` | White `#FFFFFF` | 4.8:1 | ✅ AA | Secondary text, timestamps (light), on cards and elevated surfaces |
 | Gray 400 `#9CA3AF` | Navy 700 `#1B2A4A` | 5.6:1 | ✅ AA | Secondary and tertiary text (dark), on cards |
 | Gray 400 `#9CA3AF` | Navy 900 `#0F1A30` | 6.8:1 | ✅ AA | Secondary and tertiary text (dark), on the page |
+| Gray 300 `#D1D5DB` | Navy 500 `#2A3F6A` | 7.1:1 | ✅ AAA | Secondary text on elevated surfaces (dark), `--text-secondary-elevated` |
 | Success dark `#047857` | Success bg `#ECFDF5` | 5.2:1 | ✅ AA | Status text (light) |
 | Warning dark `#B45309` | Warning bg `#FFFBEB` | 4.8:1 | ✅ AA | Status text (light) |
 | Danger dark `#B91C1C` | Danger bg `#FEF2F2` | 5.9:1 | ✅ AA | Status text (light) |
@@ -450,7 +452,7 @@ Computed with the WCAG 2.x relative-luminance formula. `npm run check` recompute
 | Navy 500 `#2A3F6A` | White `#FFFFFF` | 10.4:1 | ✅ UI (3:1) | Focus ring (light) |
 | Red 300 `#F28C9A` | Navy 500 `#2A3F6A` | 4.5:1 | ✅ UI (3:1) | Focus ring (dark), on elevated surfaces |
 | Gray 400 `#9CA3AF` | White `#FFFFFF` | 2.5:1 | ❌ Not for text | Placeholders and decorative text only |
-| Gray 400 `#9CA3AF` | Navy 500 `#2A3F6A` | 4.1:1 | ❌ Not for text | Dark secondary text on elevated: don't |
+| Gray 400 `#9CA3AF` | Navy 500 `#2A3F6A` | 4.1:1 | ❌ Not for text | `--text-secondary` on elevated (dark): don't; use `--text-secondary-elevated` |
 | Red 700 `#C8102E` | Navy 700 `#1B2A4A` | 2.4:1 | ❌ Not for text | Red text on navy: never |
 | Success `#059669` | Success bg `#ECFDF5` | 3.6:1 | ❌ Not for text | Base tone as text: icons and dots only |
 | Warning `#D97706` | Warning bg `#FFFBEB` | 3.1:1 | ❌ Not for text | Base tone as text: icons and dots only |
@@ -522,7 +524,7 @@ All buttons use `--font-sans` at weight 600. Icon + text buttons have a `--space
 #### Form inputs
 Classes: `field-label`, `field-input` (md; add `field-lg` for lg), `field-file`, `field-error`. The error state is `aria-invalid="true"` on the input. The label, tied to the input, extends its touch target (§6).
 
-A file input (`<input type="file">`) takes `field-file`, which draws its picker button as an md outline button, with `--text-secondary` file name beside it; the focus ring and the disabled state are the input's. The button classes don't work on `file:` (`::file-selector-button`): a pseudo-element can't carry their hover and disabled rules.
+A file input (`<input type="file">`) takes `field-file`, which draws its picker button as an md outline button, with `--text-secondary` file name beside it (`--text-secondary-elevated` in a `modal-panel`); the focus ring and the disabled state are the input's. The button classes don't work on `file:` (`::file-selector-button`): a pseudo-element can't carry their hover and disabled rules.
 
 | Property | Value |
 |---|---|
@@ -536,7 +538,7 @@ A file input (`<input type="file">`) takes `field-file`, which draws its picker 
 | Focus | 2px solid `--focus-ring` + `0 0 0 4px var(--focus-ring-shadow)` (§9.5) |
 | Error | 2px solid `--danger-mark` + `0 0 0 3px var(--danger-ring-shadow)`; message below in `--text-sm` `--danger-fg`, `--space-1` top margin, with an icon |
 | Disabled | `--bg-input-disabled`, `--text-disabled` |
-| Label | `--text-sm` Barlow 500, `--text-secondary` (`--text-primary` on elevated surfaces such as modals, §5.4), `--space-1` above the input; always visible, never placeholder-only |
+| Label | `--text-sm` Barlow 500, `--text-secondary` (`--text-secondary-elevated` on elevated surfaces such as modals, §5.4), `--space-1` above the input; always visible, never placeholder-only |
 
 #### Cards
 Classes: `card`, `card-header`, `card-footer`.
@@ -579,7 +581,7 @@ Classes: `modal-backdrop`, `modal-panel` (md; `modal-sm`, `modal-md`, `modal-lg`
 | Position | Fixed, top right, `--space-4` from the edges |
 | Size | 360px max width, `--radius-lg`, `--shadow-lg` |
 | Style | `--bg-elevated` with a 4px left border in the status mark (`--*-mark`) |
-| Content | 20px status icon + `--text-sm` bold title + `--text-sm` `--text-primary` description (toasts are elevated, §5.4); X to dismiss |
+| Content | 20px status icon + `--text-sm` bold title + `--text-sm` `--text-secondary-elevated` description (toasts are elevated, §5.4); X to dismiss |
 | Dismiss | Success and info after 5s; warning and danger persist |
 | Enter | Slide in from the right, `--duration-slow` `--ease-out` |
 
@@ -619,6 +621,7 @@ Set it before first paint (an inline script in `<head>` or server-rendered) so t
 | Input background | `--bg-input` | `#FFFFFF` | `#1B2A4A` |
 | Primary text | `--text-primary` | `#111827` | `#F3F4F6` |
 | Secondary text | `--text-secondary` | `#6B7280` | `#9CA3AF` |
+| Secondary text on elevated surfaces | `--text-secondary-elevated` | `#6B7280` | `#D1D5DB` Gray 300 |
 | Tertiary text | `--text-tertiary` | `#9CA3AF` | `#9CA3AF` |
 | Link / accent text | `--text-accent` | `#C8102E` Red 700 | `#F28C9A` Red 300 |
 | Link hover | `--text-brand-hover` / `--text-accent-hover` | `#4A6491` Navy 300 / `#9A0C24` Red 900 | `#C5D0E0` Navy 100 / `#FCE4E8` Red 100 |
@@ -642,7 +645,7 @@ Set it before first paint (an inline script in `<head>` or server-rendered) so t
 **Rules**
 - Never invert brand colors: navy stays navy and red stays red. Only lightness shifts.
 - **Red text lifts; red fills don't.** Links and accent text lift to Red 300, and their hover to Red 100; the primary button stays Red 700 so its white label passes. Red 500 is decorative only.
-- On elevated surfaces use primary text only.
+- On elevated surfaces, secondary text is `--text-secondary-elevated`, never `--text-secondary` (4.1:1 on Navy 500).
 - Test every state in both modes, especially focus rings, errors and disabled inputs.
 
 ### 9.5 Focus ring
@@ -849,7 +852,7 @@ Apps on Tailwind import the shared theme after the tokens and keep no brand valu
 @import "@scene-ready/design-system/tailwind.css";
 ```
 
-The theme maps Tailwind's colors (`navy-*`, `red-*`, `gray-*`, status tones and the semantic aliases as `bg-page`, `text-primary`, `text-success-fg`, `bg-danger-surface`, `text-accent-fg` …), fonts, sizes, radii, shadows and easing onto the token variables. The theme also declares the `dark:` variant (§9.4), so apps declare none, and defines the §9.2 component classes (`btn-primary`, `field-input`, `modal-panel` …). The red and gray scales replace Tailwind's. For red text use `text-accent-fg`, not `text-accent` (the fill, Red 700 in both modes). See the [README](./README.md#tailwind) for the full mapping.
+The theme maps Tailwind's colors (`navy-*`, `red-*`, `gray-*`, status tones and the semantic aliases as `bg-page`, `text-primary`, `text-secondary-elevated`, `text-success-fg`, `bg-danger-surface`, `text-accent-fg` …), fonts, sizes, radii, shadows and easing onto the token variables. The theme also declares the `dark:` variant (§9.4), so apps declare none, and defines the §9.2 component classes (`btn-primary`, `field-input`, `modal-panel` …). The red and gray scales replace Tailwind's. For red text use `text-accent-fg`, not `text-accent` (the fill, Red 700 in both modes). See the [README](./README.md#tailwind) for the full mapping.
 
 ### 15.3 Changing a token
 Update `tokens.css` (dark values in `[data-theme='dark']` only, then `npm run sync-dark` to regenerate the OS-following copy), any table here that quotes the value, `tailwind.css` (if a token is added, renamed or removed) and `emails/tokens.js` (email clients can't read CSS variables). Then run `npm run check`, which fails if the two dark copies differ, on a theme reference to a missing token, on a token pairing below its contrast minimum in either mode, or on a ratio in §8 that doesn't match its colors. Bump `version` in `package.json`; merging to `main` tags and releases it. Apps bump their pin by hand.
