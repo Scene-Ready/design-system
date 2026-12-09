@@ -16,7 +16,8 @@
                           must set it
    The dark aliases live in [data-theme='dark']. The prefers-color-scheme
    block below it is generated from that block by `npm run sync-dark`, and
-   `npm run check` fails if the two differ: edit only [data-theme='dark']. */
+   `npm run check` fails if the two differ: edit only [data-theme='dark'].
+   Each theme sets color-scheme too, so native controls follow it. */
 
 :root {
   /* ---------- PRIMITIVES ---------- */
@@ -147,6 +148,9 @@
 
   /* ---------- SEMANTIC ALIASES (light mode defaults) ---------- */
 
+  /* Native controls (date pickers, selects, checkboxes, scrollbars) */
+  color-scheme: light;
+
   /* Surfaces */
   --bg-page:     var(--gray-50);
   --bg-card:     var(--white);
@@ -217,6 +221,9 @@
 }
 
 [data-theme='dark'] {
+  /* Native controls (date pickers, selects, checkboxes, scrollbars) */
+  color-scheme: dark;
+
   /* Surfaces */
   --bg-page:     var(--navy-900);
   --bg-card:     var(--navy-700);
@@ -292,6 +299,9 @@
 /* BEGIN GENERATED: OS dark mode (npm run sync-dark) */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
+    /* Native controls (date pickers, selects, checkboxes, scrollbars) */
+    color-scheme: dark;
+
     /* Surfaces */
     --bg-page:     var(--navy-900);
     --bg-card:     var(--navy-700);
