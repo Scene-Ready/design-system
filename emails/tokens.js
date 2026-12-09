@@ -9,7 +9,7 @@ export const TOKENS = Object.freeze({
     border: "#E5E7EB",
     divider: "#E5E7EB",
     textPrimary: "#111827",
-    textSecondary: "#6B7280",
+    textSecondary: "#646C79",
     textTertiary: "#9CA3AF", // placeholders and decorative text only (2.5:1); content uses textSecondary
     textBrand: "#1B2A4A",
     textInverse: "#FFFFFF",
@@ -22,7 +22,7 @@ export const TOKENS = Object.freeze({
       success: { fg: "#047857", base: "#059669", bg: "#ECFDF5" },
       warning: { fg: "#B45309", base: "#D97706", bg: "#FFFBEB" },
       danger: { fg: "#B91C1C", base: "#DC2626", bg: "#FEF2F2" },
-      neutral: { fg: "#4B5563", base: "#6B7280", bg: "#F3F4F6" },
+      neutral: { fg: "#4B5563", base: "#646C79", bg: "#F3F4F6" },
     }),
   }),
   dark: Object.freeze({

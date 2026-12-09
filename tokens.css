@@ -43,7 +43,7 @@
   --gray-800: #1F2937;
   --gray-700: #374151;
   --gray-650: #4B5563;   /* neutral status text on tints (AA) */
-  --gray-600: #6B7280;
+  --gray-600: #646C79;   /* secondary text: 4.8:1 on a hovered row (Gray 100) */
   --gray-500: #8B95A5;   /* input borders — 3:1 on white (WCAG 1.4.11) */
   --gray-400: #9CA3AF;
   --gray-300: #D1D5DB;
@@ -232,7 +232,7 @@
   --bg-sidebar:  var(--navy-950);
   --bg-input:    var(--navy-700);
 
-  /* Text — tertiary matches secondary: #6B7280 fails AA on navy (2.9:1) */
+  /* Text — tertiary matches secondary: Gray 600 fails AA on navy (2.7:1) */
   --text-primary:   var(--gray-100);
   --text-secondary: var(--gray-400);
   --text-secondary-elevated: var(--gray-300);   /* Gray 400 is 4.1:1 on Navy 500 */
@@ -311,7 +311,7 @@
     --bg-sidebar:  var(--navy-950);
     --bg-input:    var(--navy-700);
 
-    /* Text — tertiary matches secondary: #6B7280 fails AA on navy (2.9:1) */
+    /* Text — tertiary matches secondary: Gray 600 fails AA on navy (2.7:1) */
     --text-primary:   var(--gray-100);
     --text-secondary: var(--gray-400);
     --text-secondary-elevated: var(--gray-300);   /* Gray 400 is 4.1:1 on Navy 500 */
