@@ -526,23 +526,68 @@ Classes: `btn-primary`, `btn-secondary`, `btn-outline`, `btn-ghost`, `btn-danger
 All buttons use `--font-sans` at weight 600. Icon + text buttons have a `--space-2` gap; icons in buttons are 16px.
 
 #### Form inputs
-Classes: `field-label`, `field-input` (md; add `field-lg` for lg), `field-file`, `field-error`. The error state is `aria-invalid="true"` on the input. The label, tied to the input, extends its touch target (§6).
+Classes: `field-label`, `field-input` (md; add `field-sm` for sm or `field-lg` for lg), `field-file`, `field-error`. The error state is `aria-invalid="true"` on the input. The label, tied to the input, extends its touch target (§6).
 
 A file input (`<input type="file">`) takes `field-file`, which draws its picker button as an md outline button, with `--text-secondary` file name beside it (`--text-secondary-elevated` in a `modal-panel`); the focus ring and the disabled state are the input's. The button classes don't work on `file:` (`::file-selector-button`): a pseudo-element can't carry their hover and disabled rules.
 
 | Property | Value |
 |---|---|
-| Height | 40px (md) / 48px (lg) |
+| Height | 32px (sm) / 40px (md) / 48px (lg) |
 | Background | `--bg-input` |
 | Border | 1px solid `--border-input` (Gray 500 light; white at 35% dark: both 3:1) |
 | Radius | `--radius-md` |
-| Padding | 0 `--space-3` |
-| Font | `--text-base` Barlow 400, `--text-primary` |
+| Padding | 0 `--space-3` (sm: 0 `--space-2`) |
+| Font | `--text-base` Barlow 400, `--text-primary` (sm: `--text-sm`, back to `--text-base` on touch screens) |
 | Placeholder | `--text-tertiary` |
 | Focus | 2px solid `--focus-ring` + `0 0 0 4px var(--focus-ring-shadow)` (§9.5) |
 | Error | 2px solid `--danger-mark` + `0 0 0 3px var(--danger-ring-shadow)`; message below in `--text-sm` `--danger-fg`, `--space-1` top margin, with an icon |
 | Disabled | `--bg-input-disabled`, `--text-disabled` |
 | Label | `--text-sm` Barlow 500, `--text-secondary` (`--text-secondary-elevated` on elevated surfaces such as modals, §5.4), `--space-1` above the input; always visible, never placeholder-only |
+
+**Small inputs** (`field-sm`) are for dense desktop tables and inline editors, never for forms. iOS zooms into an input whose text is under 16px when it takes the focus, so on touch screens (`pointer: coarse`) a small input keeps `--text-base`. At 32px it stays above the 24px target minimum (§8).
+
+#### Segmented controls
+Classes: `segmented` (the group) and `segmented-item` (each button). Use one for a choice among a few options shown at once: day-of-week pickers, view switchers, filter toggles. An item is selected by its own state, never by a class the app toggles: `aria-pressed="true"` on a toggle button, `aria-checked="true"` on a `role="radio"` item in a `role="radiogroup"`, or `data-state="on"` (Radix and similar libraries).
+
+| Property | Value |
+|---|---|
+| Group | `--bg-input`, 1px `--border-input` boundary (an inset shadow, so it adds no height), `--radius-md`, `--space-1` padding and gap: 40px tall, like an md input |
+| Item | 32px, `--space-3` horizontal padding, `--radius-sm`; `--text-sm` Barlow 500, `--text-primary`, transparent |
+| Hover | `--bg-hover` (unselected); selected `--bg-secondary-hover` |
+| Selected | `--bg-secondary`, 1px `--border-secondary`, `--text-inverse`, Barlow **600**: the fill and the weight both change, so selection doesn't rely on colour (WCAG 1.4.1). The fill (light) or border (dark) is at least 3:1 against `--bg-input` |
+| Focus | §9.5 ring on the item |
+| Disabled | `--text-disabled` on no fill; a selected disabled item keeps a `--bg-disabled` fill |
+| Touch | each item's hit area grows to 44×44px (§6) |
+
+#### Switches
+Class: `switch`, on a `<button role="switch" aria-checked="false">` or an `<input type="checkbox" role="switch">`. On is `aria-checked="true"` or `:checked`. Use a switch for a setting that takes effect at once (notification preferences, a form builder's Required); in a form that is saved with a button, use a checkbox. Give it a visible label beside it, tied to it (`<label for>` or `aria-labelledby`), never inside it.
+
+| Property | Off | On |
+|---|---|---|
+| Track | 40×24px, `--radius-full`, `--bg-input`, 1px `--neutral-mark` boundary | `--bg-secondary`, 1px `--border-secondary` |
+| Thumb | 16px circle, `--neutral-mark`, at the start | `--text-inverse`, at the end (it slides `--space-4`) |
+| Hover | `--bg-hover` track | `--bg-secondary-hover` track |
+| Focus | §9.5 ring around the track; the track keeps its boundary under the glow | Same |
+| Disabled | `--bg-disabled` track, no boundary, `--text-disabled` thumb | Same, thumb at the end |
+| Motion | the thumb slides in `--duration-fast`; at once under reduced motion | |
+
+On and off differ by the thumb's position, not colour alone. The track's boundary and the thumb are each at least 3:1 against what's behind them in both modes. The off boundary is `--neutral-mark`, not `--border-input`, which is under 3:1 on the light page and on dark elevated surfaces. On touch screens the hit area grows to 44×44px (§6).
+
+#### Count pills
+Classes: `count` (neutral), `count-info`, `count-warning`, `count-danger`; each stands alone. A count is a number on a tab, a nav item, or an outline or ghost button: unread messages, open alerts, items in a list.
+
+| Property | Value |
+|---|---|
+| Size | 20px tall, 20px minimum width (one digit stays round), `--space-1` horizontal padding, `--radius-full` |
+| Font | `--text-xs` Barlow 600, tabular figures |
+| Neutral (`count`) | `--neutral-fg` on `--neutral-surface`: plain counts |
+| Info (`count-info`) | `--info-fg` on `--info-surface`: new or unread items |
+| Warning (`count-warning`) | `--warning-fg` on `--warning-surface`: items needing attention soon |
+| Danger (`count-danger`) | `--text-inverse` on `--danger`, solid (4.8:1 in both modes): alerts needing action now |
+
+Only these tones. White on `--warning` is 3.2:1, so a warning count is always the tint. There is no success count: a count asks for attention, and the dark success tint is 4.2:1 on elevated surfaces. Don't put a count on a filled button. `npm run check` checks every tone at 4.5:1 in both modes, on the page, cards, elevated surfaces, the sidebar and hovered rows.
+
+Show at most two digits: above 99, show `99+`, and give the full number to screen readers (`<span class="count-danger"><span aria-hidden="true">99+</span><span class="sr-only">120 unread alerts</span></span>`). A count of 0 is hidden, not shown.
 
 #### Cards
 Classes: `card`, `card-header`, `card-footer`.
