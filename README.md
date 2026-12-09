@@ -75,7 +75,7 @@ Every mapped utility compiles to a `var()` of its token (`bg-navy-700` is `backg
 | `bg-page`, `bg-card`, `bg-elevated`, `bg-sidebar`, `bg-input`, `bg-hover`, `bg-disabled`, `bg-input-disabled`, `bg-secondary-fill`, `bg-secondary-fill-hover` | `--bg-*` |
 | `bg-overlay` | `--overlay`: modal and drawer backdrops (`backdrop:bg-overlay` on a `<dialog>`). Use it, not `bg-black/50`, which a palette reset removes |
 | `text-primary`, `text-secondary`, `text-secondary-elevated`, `text-tertiary`, `text-inverse`, `text-brand`, `text-brand-hover`, `text-disabled-fg` | `--text-*` (`hover:text-brand-hover` is a brand link's hover) |
-| `border-border`, `border-border-input` | `--border`, `--border-input`. Never `border-input` (the input's white fill), `bg-secondary` (grey text colour; the button fill is `bg-secondary-fill`) or `text-disabled` (the disabled background; text is `text-disabled-fg`) |
+| `border-border`, `border-border-input`, `border-border-secondary` | `--border`, `--border-input`, `--border-secondary` (the secondary button's border). Never `border-input` (the input's white fill), `bg-secondary` (grey text colour; the button fill is `bg-secondary-fill`) or `text-disabled` (the disabled background; text is `text-disabled-fg`) |
 | `accent`, `accent-hover`, `danger-hover`, `focus-ring` | the same names (`accent` is the fill: buttons, active bars) |
 | `accent-fg`, `accent-fg-hover` | `--text-accent`, `--text-accent-hover`: red text and links, and a red link's hover (`hover:text-accent-fg-hover`). Use `text-accent-fg`, never `text-accent`, for text |
 | `success-fg`, `success-surface`, `success-mark` (and `warning`, `danger`, `info`, `neutral`) | mode-aware status: text, tint, and dots/bars/icons |
@@ -86,7 +86,7 @@ Every mapped utility compiles to a `var()` of its token (`bg-navy-700` is `backg
 
 The semantic utilities in the middle rows switch with the theme (see [Dark mode](#dark-mode)), so components that use them need no `dark:` variants. The primitives don't switch. The theme declares the `dark:` variant with the same rule as the tokens; don't declare your own `@custom-variant dark`.
 
-The red and gray scales replace Tailwind's: only the brand steps compile, so `bg-red-600` produces no CSS. The brand grays differ from Tailwind's at 500 (`#8B95A5`, the input-border gray) and 600 (`#6B7280`), and add 650 (`#4B5563`, neutral status text). Tailwind's other palettes stay available; to switch them off as well, add `@theme { --color-*: initial; }` before the import.
+The red and gray scales replace Tailwind's: only the brand steps compile, so `bg-red-600` produces no CSS. The brand grays differ from Tailwind's at 500 (`#8B95A5`, the input-border gray) and 600 (`#646C79`, secondary text), and add 650 (`#4B5563`, neutral status text). Tailwind's other palettes stay available; to switch them off as well, add `@theme { --color-*: initial; }` before the import.
 
 Spacing needs no mapping: Tailwind's `0.25rem` step equals `--space-1`, so `p-4` is `--space-4`. Durations and layout sizes have no Tailwind namespace; use them as arbitrary values: `duration-(--duration-fast)`, `w-(--sidebar-width)`.
 

@@ -43,7 +43,7 @@
   --gray-800: #1F2937;
   --gray-700: #374151;
   --gray-650: #4B5563;   /* neutral status text on tints (AA) */
-  --gray-600: #6B7280;
+  --gray-600: #646C79;   /* secondary text: 4.8:1 on a hovered row (Gray 100) */
   --gray-500: #8B95A5;   /* input borders — 3:1 on white (WCAG 1.4.11) */
   --gray-400: #9CA3AF;
   --gray-300: #D1D5DB;
@@ -184,6 +184,7 @@
   --danger-hover:        var(--danger-dark);
   --bg-secondary:        var(--navy-700);  /* secondary (navy) button fill */
   --bg-secondary-hover:  var(--navy-900);
+  --border-secondary:    transparent;      /* secondary button border: none in light */
   --bg-hover:            var(--gray-100);  /* ghost button / nav item hover */
   --bg-disabled:         var(--gray-200);  /* disabled button */
   --bg-input-disabled:   var(--gray-100);
@@ -231,7 +232,7 @@
   --bg-sidebar:  var(--navy-950);
   --bg-input:    var(--navy-700);
 
-  /* Text — tertiary matches secondary: #6B7280 fails AA on navy (2.9:1) */
+  /* Text — tertiary matches secondary: Gray 600 fails AA on navy (2.7:1) */
   --text-primary:   var(--gray-100);
   --text-secondary: var(--gray-400);
   --text-secondary-elevated: var(--gray-300);   /* Gray 400 is 4.1:1 on Navy 500 */
@@ -257,7 +258,8 @@
   --danger-hover:        var(--danger-dark);
   --bg-secondary:        var(--navy-500);  /* navy-700 would vanish on cards */
   --bg-secondary-hover:  var(--navy-300);
-  --bg-hover:            rgba(255, 255, 255, 0.08);
+  --border-secondary:    var(--gray-500);  /* the fill is 1.0:1 on elevated; this is 3.4:1 there */
+  --bg-hover:            rgba(255, 255, 255, 0.06);   /* 8% puts Gray 400 text at 4.4:1 on a card */
   --bg-disabled:         rgba(255, 255, 255, 0.08);
   --bg-input-disabled:   rgba(255, 255, 255, 0.05);
   --text-disabled:       var(--gray-600);
@@ -309,7 +311,7 @@
     --bg-sidebar:  var(--navy-950);
     --bg-input:    var(--navy-700);
 
-    /* Text — tertiary matches secondary: #6B7280 fails AA on navy (2.9:1) */
+    /* Text — tertiary matches secondary: Gray 600 fails AA on navy (2.7:1) */
     --text-primary:   var(--gray-100);
     --text-secondary: var(--gray-400);
     --text-secondary-elevated: var(--gray-300);   /* Gray 400 is 4.1:1 on Navy 500 */
@@ -335,7 +337,8 @@
     --danger-hover:        var(--danger-dark);
     --bg-secondary:        var(--navy-500);  /* navy-700 would vanish on cards */
     --bg-secondary-hover:  var(--navy-300);
-    --bg-hover:            rgba(255, 255, 255, 0.08);
+    --border-secondary:    var(--gray-500);  /* the fill is 1.0:1 on elevated; this is 3.4:1 there */
+    --bg-hover:            rgba(255, 255, 255, 0.06);   /* 8% puts Gray 400 text at 4.4:1 on a card */
     --bg-disabled:         rgba(255, 255, 255, 0.08);
     --bg-input-disabled:   rgba(255, 255, 255, 0.05);
     --text-disabled:       var(--gray-600);

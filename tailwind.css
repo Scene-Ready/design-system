@@ -129,9 +129,10 @@
   --color-brand-hover: var(--text-brand-hover);
   --color-disabled-fg: var(--text-disabled);
 
-  /* Borders: border-border, border-border-input */
+  /* Borders: border-border, border-border-input, border-border-secondary */
   --color-border: var(--border);
   --color-border-input: var(--border-input);
+  --color-border-secondary: var(--border-secondary);   /* the secondary button's border */
 
   /* Accent and focus. accent is the fill (bg-accent: buttons, active bars);
      accent-fg is red text (links), which lifts to Red 300 in dark mode. Never
@@ -324,6 +325,7 @@
 @utility btn-secondary {
   @apply btn btn-md;
   background-color: var(--bg-secondary);
+  border-color: var(--border-secondary);
   color: var(--text-inverse);
   &:hover:not(:disabled, [aria-disabled='true']) {
     background-color: var(--bg-secondary-hover);
