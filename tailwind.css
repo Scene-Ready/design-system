@@ -425,6 +425,17 @@
     transition-duration: 0s;
   }
 }
+/* field-sm is for dense desktop tables and inline editors, not forms. iOS zooms
+   into an input whose text is under 16px when it takes the focus, so on touch
+   screens the text stays at 16px; 32px still holds it. */
+@utility field-sm {
+  height: var(--space-8);
+  padding-inline: var(--space-2);
+  font-size: var(--text-sm);
+  @media (pointer: coarse) {
+    font-size: var(--text-base);
+  }
+}
 @utility field-lg {
   height: var(--space-12);
 }
@@ -510,6 +521,242 @@
     height: var(--space-4);
     flex-shrink: 0;
   }
+}
+
+/* Segmented control: a segmented group of segmented-item buttons (day-of-week
+   pickers, view switchers, filter toggles). An item is selected by its own
+   aria-pressed="true", aria-checked="true" (role="radio") or data-state="on",
+   never by a class the app toggles. Selected takes the secondary button's fill,
+   border and text, and a heavier weight, so it differs by more than colour
+   (WCAG 1.4.1). The group sits on the input surface, so the selected boundary is
+   3:1 against the same colour on every page; its own 1px boundary is an inset
+   shadow, so 32px items in 4px of padding make 40px, the height of an md input. */
+@utility segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background-color: var(--bg-input);
+  box-shadow: inset 0 0 0 1px var(--border-input);
+  border-radius: var(--radius-md);
+}
+@utility segmented-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--space-8);
+  padding-inline: var(--space-3);
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition-property: background-color, color, border-color;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-in-out);
+
+  &:hover:not(:disabled, [aria-pressed='true'], [aria-checked='true'], [data-state='on']) {
+    background-color: var(--bg-hover);
+  }
+  &[aria-pressed='true'],
+  &[aria-checked='true'],
+  &[data-state='on'] {
+    background-color: var(--bg-secondary);
+    border-color: var(--border-secondary);
+    color: var(--text-inverse);
+    font-weight: 600;
+  }
+  &[aria-pressed='true']:hover:not(:disabled),
+  &[aria-checked='true']:hover:not(:disabled),
+  &[data-state='on']:hover:not(:disabled) {
+    background-color: var(--bg-secondary-hover);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--focus-ring-shadow);
+  }
+  &:disabled {
+    color: var(--text-disabled);
+    cursor: default;
+  }
+  &[aria-pressed='true']:disabled,
+  &[aria-checked='true']:disabled,
+  &[data-state='on']:disabled {
+    background-color: var(--bg-disabled);
+    border-color: transparent;
+    color: var(--text-disabled);
+  }
+  /* §6: on touch screens, a centred 44px hit area around the visible item. */
+  @media (pointer: coarse) {
+    position: relative;
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      min-width: 44px;
+      min-height: 44px;
+      transform: translate(-50%, -50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 0s;
+  }
+}
+
+/* Switch: a <button role="switch" aria-checked> or an <input type="checkbox"
+   role="switch">, on when aria-checked="true" or :checked. A 40×24 track with a
+   16px thumb (::before) that slides to the end when on, so on and off differ by
+   position, not colour alone. Off is the input surface with a neutral-mark
+   boundary and thumb (--border-input is under 3:1 on the light page and dark
+   elevated surfaces); on takes the secondary button's fill and border with a
+   white thumb. The track's 1px boundary is an inset shadow, so the thumb travels
+   exactly --space-4; the focus glow is added to it, not swapped for it. Its label
+   sits beside it, never inside. */
+@utility switch {
+  appearance: none;
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  width: var(--space-10);
+  height: var(--space-6);
+  margin: 0;
+  padding: var(--space-1);
+  background-color: var(--bg-input);
+  border: 0;
+  border-radius: var(--radius-full);
+  box-shadow: inset 0 0 0 1px var(--neutral-mark);
+  vertical-align: middle;
+  cursor: pointer;
+  /* §9.6: hover changes the background; the boundary swaps without a transition. */
+  transition-property: background-color;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-in-out);
+
+  /* display: block keeps the thumb's size where an <input> isn't a flex container. */
+  &::before {
+    content: '';
+    display: block;
+    width: var(--space-4);
+    height: var(--space-4);
+    border-radius: var(--radius-full);
+    background-color: var(--neutral-mark);
+    transition-property: transform;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-in-out);
+  }
+  &:hover:not(:disabled, [aria-checked='true'], :checked) {
+    background-color: var(--bg-hover);
+  }
+  &[aria-checked='true'],
+  &:checked {
+    background-color: var(--bg-secondary);
+    box-shadow: inset 0 0 0 1px var(--border-secondary);
+  }
+  &[aria-checked='true']::before,
+  &:checked::before {
+    background-color: var(--text-inverse);
+    transform: translateX(var(--space-4));
+  }
+  /* The end is the left in right-to-left text. */
+  &[aria-checked='true']:dir(rtl)::before,
+  &:checked:dir(rtl)::before {
+    transform: translateX(calc(-1 * var(--space-4)));
+  }
+  &[aria-checked='true']:hover:not(:disabled),
+  &:checked:hover:not(:disabled) {
+    background-color: var(--bg-secondary-hover);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    box-shadow: inset 0 0 0 1px var(--neutral-mark), 0 0 0 4px var(--focus-ring-shadow);
+  }
+  &[aria-checked='true']:focus-visible,
+  &:checked:focus-visible {
+    box-shadow: inset 0 0 0 1px var(--border-secondary), 0 0 0 4px var(--focus-ring-shadow);
+  }
+  &:disabled {
+    background-color: var(--bg-disabled);
+    box-shadow: none;
+    cursor: default;
+  }
+  &:disabled::before {
+    background-color: var(--text-disabled);
+  }
+  /* §6: on touch screens, a centred 44px hit area around the visible track. */
+  @media (pointer: coarse) {
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      min-width: 44px;
+      min-height: 44px;
+      transform: translate(-50%, -50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 0s;
+    &::before {
+      transition-duration: 0s;
+    }
+  }
+}
+
+/* Count pill: a number on a tab, nav item or outline or ghost button. count alone
+   is neutral; a tone class (count-info …) stands alone too. The tints are the §7
+   badge pairings; danger alone is solid, so an alert count is seen at a glance
+   (white on --danger is 4.8:1 in both modes). There is no solid warning (white
+   on --warning is 3.2:1) and no success count (its dark tint is 4.2:1 on
+   elevated surfaces, and a count asks for attention, which success doesn't).
+   A min-width equal to the height keeps one digit round; cap the number at 99+
+   and give the full count to screen readers. */
+@utility count {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--space-5);
+  height: var(--space-5);
+  padding-inline: var(--space-1);
+  border-radius: var(--radius-full);
+  background-color: var(--neutral-surface);
+  color: var(--neutral-fg);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@utility count-info {
+  @apply count;
+  background-color: var(--info-surface);
+  color: var(--info-fg);
+}
+@utility count-warning {
+  @apply count;
+  background-color: var(--warning-surface);
+  color: var(--warning-fg);
+}
+@utility count-danger {
+  @apply count;
+  background-color: var(--danger);
+  color: var(--text-inverse);
 }
 
 /* Modals. A modal-backdrop wraps a modal-panel; or put modal-panel on a <dialog>

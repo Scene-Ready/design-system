@@ -53,11 +53,13 @@ export function ratio(fg, bg) {
 }
 
 // A translucent surface sits on a card, or on the surface named after it ("--bg-hover on
-// --bg-page"); a translucent foreground sits on its surface.
+// --bg-page"), which may itself be layered ("--info-surface on --bg-hover on --bg-card");
+// a translucent foreground sits on its surface.
 function surface(theme, bgSpec) {
-  const [bgToken, under = "--bg-card"] = bgSpec.split(" on ");
+  const at = bgSpec.indexOf(" on ");
+  const [bgToken, under] = at === -1 ? [bgSpec, "--bg-card"] : [bgSpec.slice(0, at), bgSpec.slice(at + 4)];
   const bg = parse(resolve(bgToken, theme));
-  return bg[3] < 1 ? over(bg, parse(resolve(under, theme))) : bg;
+  return bg[3] < 1 ? over(bg, surface(theme, under)) : bg;
 }
 function pair(theme, fgToken, bgSpec) {
   const bg = surface(theme, bgSpec);
@@ -103,12 +105,34 @@ const RULES = [
   [["light", "dark"], "--text-brand", hovered(...surfaces, "--bg-elevated"), TEXT],
   [["light", "dark"], "--text-accent", hovered(...surfaces), TEXT],
   ...["success", "warning", "danger", "info", "neutral"].map((s) => [["light", "dark"], `--${s}-fg`, hovered(...surfaces), TEXT]),
+  // Segmented control (§9.2): items sit on the group's --bg-input, plain or hovered;
+  // a selected item's text is --text-inverse on the secondary fill (checked above).
+  [["light", "dark"], "--text-primary", ["--bg-input", "--bg-hover on --bg-input"], TEXT],
+  // Switch (§9.2), off: --neutral-mark draws the thumb and the track's boundary, so it
+  // is checked on the track, plain or hovered, and on every surface the track sits on.
+  // On is the secondary fill (BOUNDARIES) with a --text-inverse thumb (checked above
+  // as text, which is stricter).
+  [["light", "dark"], "--neutral-mark", ["--bg-input", ...hovered(...surfaces, "--bg-elevated"), "--bg-elevated"], UI],
+  // Count pills (§9.2) on tabs, nav items and buttons: each tint's text on its surface,
+  // composited over every surface a count sits on (dark tints are translucent), plus
+  // the solid danger count. There is no success count: its dark tint is 4.2:1 on
+  // --bg-elevated. design-system#47.
+  ...["neutral", "info", "warning"].map((s) => [
+    ["light", "dark"],
+    `--${s}-fg`,
+    [...surfaces, "--bg-elevated", "--bg-sidebar", ...hovered(...surfaces)].map((under) => `--${s}-surface on ${under}`),
+    TEXT,
+  ]),
+  [["light", "dark"], "--text-inverse", ["--danger"], TEXT],
 ];
 
-// A filled button's boundary (WCAG 1.4.11): its border where it has one, else its fill,
+// A filled control's boundary (WCAG 1.4.11): its border where it has one, else its fill,
 // must reach 3:1 against every surface it sits on. Each entry: [modes, fill, border, surfaces].
 const BOUNDARIES = [
-  [["light", "dark"], "--bg-secondary", "--border-secondary", [...surfaces, "--bg-elevated"]],
+  // The secondary button and the switch's on track on any surface; a selected segmented
+  // item, plain and hovered, on its group's --bg-input.
+  [["light", "dark"], "--bg-secondary", "--border-secondary", [...surfaces, "--bg-elevated", "--bg-input"]],
+  [["light", "dark"], "--bg-secondary-hover", "--border-secondary", ["--bg-input"]],
 ];
 
 const failures = [];
@@ -133,7 +157,7 @@ for (const [modes, fill, border, bgs] of BOUNDARIES) {
       const edge = theme[border] === undefined || resolve(border, theme) === "transparent" ? fillColour : over(parse(resolve(border, theme)), fillColour);
       const r = Math.max(ratio(fillColour, under), ratio(edge, under));
       checked++;
-      if (r < UI) failures.push(`${mode}: ${fill} button (border ${border}) on ${bg} is ${r.toFixed(2)}:1, needs ${UI}:1`);
+      if (r < UI) failures.push(`${mode}: ${fill} fill (border ${border}) on ${bg} is ${r.toFixed(2)}:1, needs ${UI}:1`);
     }
   }
 }

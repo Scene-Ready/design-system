@@ -99,13 +99,16 @@ Spacing needs no mapping: Tailwind's `0.25rem` step equals `--space-1`, so `p-4`
 | `btn-primary`, `btn-secondary`, `btn-outline`, `btn-ghost`, `btn-danger` | a button (or a link styled as one). A variant alone is md |
 | `btn-sm`, `btn-md`, `btn-lg` | the button size, next to a variant: `btn-outline btn-sm` |
 | `field-label` | an input's label (switches to primary text inside a `modal-panel`) |
-| `field-input` (+ `field-lg` for 48px) | `<input>`, `<select>` or `<textarea>`. Set `aria-invalid="true"` for the error state |
+| `field-input` (+ `field-sm` for 32px, `field-lg` for 48px) | `<input>`, `<select>` or `<textarea>`. Set `aria-invalid="true"` for the error state. `field-sm` is for dense desktop tables, not forms |
 | `field-file` | `<input type="file">`; its picker button is an md `btn-outline`. Use it instead of `file:btn-outline`, which compiles without its hover and disabled rules |
 | `field-error` | the error message below an input, with its icon |
 | `modal-backdrop` | the fixed overlay; it centers the panel inside it |
 | `modal-panel` (+ `modal-sm`, `modal-md`, `modal-lg`) | the panel; md alone. On a `<dialog>` opened with `showModal()`, its `::backdrop` takes the overlay, so no `modal-backdrop` is needed, and its `margin: auto` keeps the dialog centred (preflight removes the browser's), so no `m-auto` is needed |
 | `modal-header`, `modal-footer` | the panel's first and last children; they run edge to edge |
 | `card`, `card-header`, `card-footer` | a card and its optional header and footer |
+| `segmented`, `segmented-item` | a segmented control: the group and each `<button>` in it. An item is selected by `aria-pressed="true"`, `aria-checked="true"` or `data-state="on"` |
+| `switch` | `<button role="switch" aria-checked>` or `<input type="checkbox" role="switch">`; on when `aria-checked="true"` or checked. Put its label beside it |
+| `count`, `count-info`, `count-warning`, `count-danger` | a count on a tab, nav item or outline or ghost button; `count` is neutral, `count-danger` is solid. Above 99, show `99+` |
 
 ```html
 <div class="modal-backdrop">
@@ -127,7 +130,7 @@ Spacing needs no mapping: Tailwind's `0.25rem` step equals `--space-1`, so `p-4`
 
 - **Theme**: each class reads semantic tokens only, so it follows light and dark with no `dark:` utilities.
 - **States**: interactive classes carry the §9.5 focus ring on `:focus-visible`, a disabled state (`disabled`, or `aria-disabled="true"` on a button-styled link), and no transitions under `prefers-reduced-motion`. A modal enters with fade and scale, and appears at once under reduced motion.
-- **Touch targets**: on touch screens (`pointer: coarse`) a button's hit area grows to 44×44px around it; its visible size stays as §9.2 sets it (§6). An input can't carry that hit area, so always give it a visible `field-label` tied to it (`for`, or wrapping it): tapping the label focuses the input.
+- **Touch targets**: on touch screens (`pointer: coarse`) the hit area of a button, a segmented item or a switch grows to 44×44px around it; its visible size stays as §9.2 sets it (§6). An input can't carry that hit area, so always give it a visible `field-label` tied to it (`for`, or wrapping it): tapping the label focuses the input.
 - **Icons**: icons in a button or `field-error` are 16px (§6); a utility on the icon overrides it, as for the modal's 20px close X (`size-5`).
 - **Adding to them**: utilities and variants still apply on top, and win over a variant or panel class: `btn-primary w-full`, `modal-panel max-w-(--modal-width-lg)`, `md:btn-lg`. Don't pair a size class with a utility for the same property (`modal-sm max-w-lg`): pick one.
 - **Not here**: behaviour. Focus trapping, Escape to close and scroll locking stay in the app (a `<dialog>` with `showModal()` gives you the first two). The design system ships no React components ([ADR 0002](./docs/adr/0002-component-classes-in-tailwind-css.md)).
