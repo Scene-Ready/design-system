@@ -87,3 +87,24 @@ describe("BRANDING.md", () => {
     expect(quoted.filter((v) => !allowed.has(v))).toEqual([]);
   });
 });
+
+// Native controls (date pickers, selects, checkboxes, scrollbars) follow color-scheme, not the
+// aliases, so every rule that sets the aliases must set it too (BRANDING.md §9.4).
+describe("color-scheme", () => {
+  const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .map(([, selector, body]) => ({ selector: selector.trim(), body }))
+    .filter(({ body }) => /--bg-page\s*:/.test(body));
+  const scheme = (body) => body.match(/(?:^|[;\s])color-scheme\s*:\s*([^;]+);/)?.[1].trim();
+
+  it("is set with exactly the selectors the aliases use", () => {
+    expect(rules.map(({ selector, body }) => [selector, scheme(body)])).toEqual([
+      [":root", "light"],
+      ["[data-theme='dark']", "dark"],
+      [":root:not([data-theme='light'])", "dark"],
+    ]);
+  });
+
+  it("puts the OS-dark rule inside prefers-color-scheme: dark", () => {
+    expect(css).toMatch(/@media \(prefers-color-scheme: dark\) \{\s*:root:not\(\[data-theme='light'\]\) \{[^{}]*color-scheme: dark;/);
+  });
+});

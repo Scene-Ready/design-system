@@ -602,7 +602,7 @@ Classes: `modal-backdrop`, `modal-panel` (md; `modal-sm`, `modal-md`, `modal-lg`
 ### 9.4 Dark mode
 Dark mode is a first-class requirement, not an option: it's what crews use in apparatus cabs, command posts and at night.
 
-**Wiring**: `tokens.css` follows the OS. With no `data-theme`, the semantic aliases switch with `prefers-color-scheme`; `data-theme="dark"` forces dark on that element and its descendants; `data-theme="light"` on `<html>` forces light. Components that use `--bg-page`, `--text-primary`, `--border`, `--success-fg` … need no per-component dark CSS. `tailwind.css` declares the `dark:` variant with the same rule, so `dark:` utilities switch together with the tokens; don't declare one in the app. Don't use a `.dark` class or `light-dark()`.
+**Wiring**: `tokens.css` follows the OS. With no `data-theme`, the semantic aliases switch with `prefers-color-scheme`; `data-theme="dark"` forces dark on that element and its descendants; `data-theme="light"` on `<html>` forces light. Components that use `--bg-page`, `--text-primary`, `--border`, `--success-fg` … need no per-component dark CSS. Each theme also sets `color-scheme` (`light` or `dark`) on the same selectors, so native controls (date and time pickers, `<select>` menus, checkboxes, radio buttons, scrollbars) switch with it; don't set `color-scheme` in the app. `tailwind.css` declares the `dark:` variant with the same rule, so `dark:` utilities switch together with the tokens; don't declare one in the app. Don't use a `.dark` class or `light-dark()`.
 
 | App | Sets on `<html>` |
 |---|---|
