@@ -52,10 +52,15 @@ export function ratio(fg, bg) {
   return (a + 0.05) / (b + 0.05);
 }
 
-// A translucent surface sits on a card; a translucent foreground on its surface.
-function pair(theme, fgToken, bgToken, under = "--bg-card") {
-  let bg = parse(resolve(bgToken, theme));
-  if (bg[3] < 1) bg = over(bg, parse(resolve(under, theme)));
+// A translucent surface sits on a card, or on the surface named after it ("--bg-hover on
+// --bg-page"); a translucent foreground sits on its surface.
+function surface(theme, bgSpec) {
+  const [bgToken, under = "--bg-card"] = bgSpec.split(" on ");
+  const bg = parse(resolve(bgToken, theme));
+  return bg[3] < 1 ? over(bg, parse(resolve(under, theme))) : bg;
+}
+function pair(theme, fgToken, bgSpec) {
+  const bg = surface(theme, bgSpec);
   let fg = parse(resolve(fgToken, theme));
   if (fg[3] < 1) fg = over(fg, bg);
   return ratio(fg, bg);
@@ -64,6 +69,8 @@ function pair(theme, fgToken, bgToken, under = "--bg-card") {
 const TEXT = 4.5; // WCAG 1.4.3, normal text
 const UI = 3; // WCAG 1.4.11, component boundaries and focus indicators
 const surfaces = ["--bg-page", "--bg-card"];
+// A hovered row or menu item: --bg-hover over the surface it sits on (design-system#45).
+const hovered = (...under) => under.map((u) => `--bg-hover on ${u}`);
 
 // Each entry: [modes, foreground, backgrounds, minimum].
 // Exempt by decision (design-system#10), so not listed:
@@ -88,6 +95,22 @@ const RULES = [
   [["light", "dark"], "--brand-mark", [...surfaces, "--brand-surface"], UI],
   [["light", "dark"], "--focus-ring", [...surfaces, "--bg-elevated"], UI],
   [["light", "dark"], "--border-input", ["--bg-card", "--bg-input"], UI],
+  // Text on a hovered row (cards, the page) or menu item (elevated surfaces).
+  [["light", "dark"], "--text-primary", hovered(...surfaces, "--bg-elevated"), TEXT],
+  // Light secondary text on Gray 100 is 4.39:1, short of 4.5 and not yet fixed, so only
+  // dark is held here.
+  [["dark"], "--text-secondary", hovered(...surfaces), TEXT],
+  [["dark"], "--text-secondary-elevated", hovered("--bg-elevated"), TEXT],
+  [["dark"], "--text-tertiary", hovered(...surfaces), TEXT],
+  [["light", "dark"], "--text-brand", hovered(...surfaces, "--bg-elevated"), TEXT],
+  [["light", "dark"], "--text-accent", hovered(...surfaces), TEXT],
+  ...["success", "warning", "danger", "info", "neutral"].map((s) => [["light", "dark"], `--${s}-fg`, hovered(...surfaces), TEXT]),
+];
+
+// A filled button's boundary (WCAG 1.4.11): its border where it has one, else its fill,
+// must reach 3:1 against every surface it sits on. Each entry: [modes, fill, border, surfaces].
+const BOUNDARIES = [
+  [["light", "dark"], "--bg-secondary", "--border-secondary", [...surfaces, "--bg-elevated"]],
 ];
 
 const failures = [];
@@ -99,6 +122,20 @@ for (const [modes, fg, bgs, min] of RULES) {
       const r = pair(theme, fg, bg);
       checked++;
       if (r < min) failures.push(`${mode}: ${fg} on ${bg} is ${r.toFixed(2)}:1, needs ${min}:1`);
+    }
+  }
+}
+
+for (const [modes, fill, border, bgs] of BOUNDARIES) {
+  for (const mode of modes) {
+    const theme = mode === "light" ? light : dark;
+    for (const bg of bgs) {
+      const under = surface(theme, bg);
+      const fillColour = parse(resolve(fill, theme));
+      const edge = theme[border] === undefined || resolve(border, theme) === "transparent" ? fillColour : over(parse(resolve(border, theme)), fillColour);
+      const r = Math.max(ratio(fillColour, under), ratio(edge, under));
+      checked++;
+      if (r < UI) failures.push(`${mode}: ${fill} button (border ${border}) on ${bg} is ${r.toFixed(2)}:1, needs ${UI}:1`);
     }
   }
 }

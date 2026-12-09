@@ -203,6 +203,8 @@ describe("component classes", () => {
     expect(value("btn-primary", "background-color", ":hover")).toBe("var(--accent-hover)");
     expect(value("btn-secondary", "background-color")).toBe("var(--bg-secondary)");
     expect(value("btn-secondary", "background-color", ":hover")).toBe("var(--bg-secondary-hover)");
+    // Its border is its boundary on a dark --bg-elevated, where the fill matches the surface (#45).
+    expect(value("btn-secondary", "border-color")).toBe("var(--border-secondary)");
     expect(value("btn-outline", "border-color")).toBe("var(--text-brand)");
     expect(value("btn-outline", "color")).toBe("var(--text-brand)");
     expect(value("btn-outline", "color", ":hover")).toBe("var(--text-inverse)");
