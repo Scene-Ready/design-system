@@ -68,7 +68,7 @@ const SIZES = ["btn-sm", "btn-md", "btn-lg"];
 const FIELDS = ["field-label", "field-input", "field-sm", "field-lg", "field-file", "field-error"];
 const MODALS = ["modal-backdrop", "modal-panel", "modal-sm", "modal-md", "modal-lg", "modal-header", "modal-footer"];
 const CARDS = ["card", "card-header", "card-footer"];
-const SEGMENTED = ["segmented", "segmented-item"];
+const SEGMENTED = ["segmented", "segmented-grid", "segmented-item"];
 const COUNTS = ["count", "count-info", "count-warning", "count-danger"];
 const ALL = [...BUTTONS, ...SIZES, ...FIELDS, ...MODALS, ...CARDS, ...SEGMENTED, "switch", ...COUNTS];
 const INTERACTIVE = [...BUTTONS, "field-input", "field-file"];
@@ -293,6 +293,27 @@ describe("component classes", () => {
       "box-shadow": "inset 0 0 0 1px var(--border-input)",
     });
     expect(of("segmented-item")).toMatchObject({ height: "var(--space-8)" });
+  });
+
+  // design-system#49: a picker with many options lays the group out as a grid, columns
+  // from the app's grid-cols-*, with no ! to beat the group's inline-flex.
+  it("lays a segmented group out as a grid with segmented-grid, keeping the group's look", async () => {
+    const css = await build(["segmented", "segmented-grid", "segmented-item", "grid-cols-3", "sm:grid-cols-4"]);
+    const all = rules(css);
+    const display = (cls) => own(all, cls).filter((r) => !r.media.length || r.media.every((m) => m.startsWith("@layer"))).flatMap((r) => r.decls).find((d) => d.prop === "display")?.value;
+    expect(display("segmented")).toBe("inline-flex");
+    expect(display("segmented-grid")).toBe("grid");
+    // Same specificity, so the later rule wins: segmented-grid must come after segmented.
+    const at = (cls) => css.search(new RegExp(`\\.${cls}(?![\\w-])[^{]*\\{`));
+    expect(at("segmented-grid")).toBeGreaterThan(at("segmented"));
+    // It changes the layout only: the group's surface, boundary, radius, padding and gap stay
+    // segmented's, and the columns stay the app's grid-cols-*.
+    const grid = own(all, "segmented-grid").flatMap((r) => r.decls).map((d) => d.prop);
+    expect(grid).toEqual(["display"]);
+    expect(at("grid-cols-3")).toBeGreaterThan(at("segmented-grid"));
+    // Items keep their selected, focus and disabled states: they're the same segmented-item.
+    expect(own(all, "segmented-item").some((r) => r.selector.includes(":focus-visible"))).toBe(true);
+    expect(own(all, "segmented-item").some((r) => r.selector.includes("[aria-pressed='true']") || r.selector.includes('[aria-pressed="true"]'))).toBe(true);
   });
 
   describe("switch", () => {

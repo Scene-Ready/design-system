@@ -28,6 +28,7 @@
   --navy-700: #1B2A4A;
   --navy-500: #2A3F6A;
   --navy-300: #4A6491;
+  --navy-200: #879AB8;   /* midway between 300 and 100: the dark-mode navy mark */
   --navy-100: #C5D0E0;
   --navy-50:  #E8ECF2;
 
@@ -162,6 +163,7 @@
   --text-primary:   var(--gray-900);
   --text-secondary: var(--gray-600);
   --text-secondary-elevated: var(--gray-600);   /* secondary text on --bg-elevated (menus, popovers, modals, toasts) */
+  --text-secondary-on-status: var(--gray-650);  /* secondary text on any --*-surface or --brand-surface: Gray 600 is 4.4:1 on the Brand surface over the page */
   --text-tertiary:  var(--gray-400);
   --text-inverse:   var(--white);
   --text-brand:     var(--navy-700);
@@ -219,6 +221,10 @@
   /* The Brand status (§7, ON SCENE): the one status in brand colours. */
   --brand-surface: rgba(27, 42, 74, 0.08);  /* Navy 700 at 8% */
   --brand-mark:    var(--red-700);
+
+  /* Navy mark: non-status brand marks (progress bars, timeline dots and rails, step
+     indicators). Not a status: the ON SCENE dot is --brand-mark. */
+  --navy-mark: var(--navy-700);
 }
 
 [data-theme='dark'] {
@@ -236,6 +242,7 @@
   --text-primary:   var(--gray-100);
   --text-secondary: var(--gray-400);
   --text-secondary-elevated: var(--gray-300);   /* Gray 400 is 4.1:1 on Navy 500 */
+  --text-secondary-on-status: var(--gray-300);  /* Gray 400 is 4.2:1 on a warning tint over a card */
   --text-tertiary:  var(--gray-400);
   --text-inverse:   var(--white);
   --text-brand:     var(--white);
@@ -290,6 +297,9 @@
   --brand-surface: rgba(255, 255, 255, 0.08);
   --brand-mark:    var(--red-300);
 
+  /* Navy mark: Navy 700 vanishes on Navy 700 cards; Navy 200 is 3:1 on a hovered elevated row */
+  --navy-mark: var(--navy-200);
+
   /* Heavier shadows in dark mode for visible depth */
   --shadow-sm:  0 1px 2px rgba(0, 0, 0, 0.30);
   --shadow-md:  0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25);
@@ -315,6 +325,7 @@
     --text-primary:   var(--gray-100);
     --text-secondary: var(--gray-400);
     --text-secondary-elevated: var(--gray-300);   /* Gray 400 is 4.1:1 on Navy 500 */
+    --text-secondary-on-status: var(--gray-300);  /* Gray 400 is 4.2:1 on a warning tint over a card */
     --text-tertiary:  var(--gray-400);
     --text-inverse:   var(--white);
     --text-brand:     var(--white);
@@ -368,6 +379,9 @@
     /* Brand status: navy tints vanish on Navy 700, and Red 700 is 2.4:1 there */
     --brand-surface: rgba(255, 255, 255, 0.08);
     --brand-mark:    var(--red-300);
+
+    /* Navy mark: Navy 700 vanishes on Navy 700 cards; Navy 200 is 3:1 on a hovered elevated row */
+    --navy-mark: var(--navy-200);
 
     /* Heavier shadows in dark mode for visible depth */
     --shadow-sm:  0 1px 2px rgba(0, 0, 0, 0.30);
