@@ -70,16 +70,17 @@ Every mapped utility compiles to a `var()` of its token (`bg-navy-700` is `backg
 
 | Utilities | Token |
 |---|---|
-| `navy-50`…`navy-950`, `red-50`…`red-900`, `gray-50`…`gray-900` | the primitives of the same name |
+| `navy-50`…`navy-950`, `red-50`…`red-900`, `gray-50`…`gray-900` | the primitives of the same name (`navy-200` is the dark navy mark) |
 | `success`, `success-bg`, `success-light`, `success-dark` (and `warning`, `danger`, `info`; `danger-pale`, `info-pale`) | status primitives, light-mode values. For dots and icons use `-mark`; for status text, `-fg` |
 | `bg-page`, `bg-card`, `bg-elevated`, `bg-sidebar`, `bg-input`, `bg-hover`, `bg-disabled`, `bg-input-disabled`, `bg-secondary-fill`, `bg-secondary-fill-hover` | `--bg-*` |
 | `bg-overlay` | `--overlay`: modal and drawer backdrops (`backdrop:bg-overlay` on a `<dialog>`). Use it, not `bg-black/50`, which a palette reset removes |
-| `text-primary`, `text-secondary`, `text-secondary-elevated`, `text-tertiary`, `text-inverse`, `text-brand`, `text-brand-hover`, `text-disabled-fg` | `--text-*` (`hover:text-brand-hover` is a brand link's hover) |
+| `text-primary`, `text-secondary`, `text-secondary-elevated`, `text-secondary-on-status`, `text-tertiary`, `text-inverse`, `text-brand`, `text-brand-hover`, `text-disabled-fg` | `--text-*` (`hover:text-brand-hover` is a brand link's hover) |
 | `border-border`, `border-border-input`, `border-border-secondary` | `--border`, `--border-input`, `--border-secondary` (the secondary button's border). Never `border-input` (the input's white fill), `bg-secondary` (grey text colour; the button fill is `bg-secondary-fill`) or `text-disabled` (the disabled background; text is `text-disabled-fg`) |
 | `accent`, `accent-hover`, `danger-hover`, `focus-ring` | the same names (`accent` is the fill: buttons, active bars) |
 | `accent-fg`, `accent-fg-hover` | `--text-accent`, `--text-accent-hover`: red text and links, and a red link's hover (`hover:text-accent-fg-hover`). Use `text-accent-fg`, never `text-accent`, for text |
 | `success-fg`, `success-surface`, `success-mark` (and `warning`, `danger`, `info`, `neutral`) | mode-aware status: text, tint, and dots/bars/icons |
 | `brand-surface`, `brand-mark` | the Brand status (ON SCENE): `bg-brand-surface text-brand`, dot `bg-brand-mark` |
+| `navy-mark` | `--navy-mark`: brand marks with no status (progress bars, timeline dots and rails, step indicators): `bg-navy-mark`, `border-navy-mark`. Navy 700, Navy 200 in dark. Not `bg-brand` (a text colour, white in dark) and not `brand-mark` (the red ON SCENE dot) |
 | `font-sans`, `font-condensed`, `font-mono`; `text-xs`…`text-5xl` | type tokens; each size sets its §5.3 line height (`--leading-*`) |
 | `tracking-caps`, `tracking-eyebrow` | `--tracking-*`: letter-spacing for uppercase text (Tailwind's `tracking-wide` … stay available; don't use them for caps) |
 | `rounded-none`…`rounded-full`, `shadow-sm`…`shadow-2xl`, `ease-out`, `ease-in-out` | the same names |
@@ -107,6 +108,7 @@ Spacing needs no mapping: Tailwind's `0.25rem` step equals `--space-1`, so `p-4`
 | `modal-header`, `modal-footer` | the panel's first and last children; they run edge to edge |
 | `card`, `card-header`, `card-footer` | a card and its optional header and footer |
 | `segmented`, `segmented-item` | a segmented control: the group and each `<button>` in it. An item is selected by `aria-pressed="true"`, `aria-checked="true"` or `data-state="on"` |
+| `segmented-grid` | add to `segmented` to lay the items out as a grid: `segmented segmented-grid grid-cols-3`. No `!` needed |
 | `switch` | `<button role="switch" aria-checked>` or `<input type="checkbox" role="switch">`; on when `aria-checked="true"` or checked. Put its label beside it |
 | `count`, `count-info`, `count-warning`, `count-danger` | a count on a tab, nav item or outline or ghost button; `count` is neutral, `count-danger` is solid. Above 99, show `99+` |
 

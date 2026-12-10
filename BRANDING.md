@@ -176,6 +176,7 @@ All values below live in [`tokens.css`](./tokens.css). Reference the token, not 
 | **Navy 700** ★ `--navy-700` | `#1B2A4A` | 27 42 74 | **Primary brand color**: headings, nav, sidebar, header bands |
 | Navy 500 `--navy-500` | `#2A3F6A` | 42 63 106 | Focus rings (light), hover states, dark-mode elevated surfaces |
 | Navy 300 `--navy-300` | `#4A6491` | 74 100 145 | Decorative accents, chart secondary; light-mode brand link hover |
+| Navy 200 `--navy-200` | `#879AB8` | 135 154 184 | Dark-mode navy mark (`--navy-mark`): progress bars, timeline dots and rails |
 | Navy 100 `--navy-100` | `#C5D0E0` | 197 208 224 | Tints, tag backgrounds, table zebra (print); dark-mode brand link hover |
 | Navy 50 `--navy-50` | `#E8ECF2` | 232 236 242 | Subtle panels, callout backgrounds |
 | Red 900 `--red-900` | `#9A0C24` | 154 12 36 | Primary button hover; light-mode accent link hover |
@@ -191,11 +192,11 @@ All values below live in [`tokens.css`](./tokens.css). Reference the token, not 
 | Gray 900 `--gray-900` | `#111827` | Primary text (light) |
 | Gray 800 `--gray-800` | `#1F2937` | Bold secondary text |
 | Gray 700 `--gray-700` | `#374151` | Emphasized secondary text |
-| Gray 650 `--gray-650` | `#4B5563` | Neutral status text on tints |
+| Gray 650 `--gray-650` | `#4B5563` | Neutral status text on tints; secondary text on status surfaces (light) |
 | Gray 600 `--gray-600` | `#646C79` | Secondary text, labels, timestamps, icons (light) |
 | Gray 500 `--gray-500` | `#8B95A5` | Input borders (3:1 on white) |
 | Gray 400 `--gray-400` | `#9CA3AF` | Placeholders and decorative text (light, **not for essential text**); secondary and tertiary text (dark) |
-| Gray 300 `--gray-300` | `#D1D5DB` | Dividers; dark-mode neutral status text and secondary text on elevated surfaces |
+| Gray 300 `--gray-300` | `#D1D5DB` | Dividers; dark-mode neutral status text, and secondary text on elevated and status surfaces |
 | Gray 200 `--gray-200` | `#E5E7EB` | Card borders, table dividers |
 | Gray 100 `--gray-100` | `#F3F4F6` | Disabled backgrounds, alternate rows; dark-mode primary text |
 | Gray 50 `--gray-50` | `#F9FAFB` | Page background (light) |
@@ -302,6 +303,7 @@ These are **semantic aliases**: dark mode flips them automatically (§9.4). Alwa
 | `--text-primary` | `#111827` | `#F3F4F6` | Headings, primary body text |
 | `--text-secondary` | `#646C79` | `#9CA3AF` | Supporting text, descriptions, metadata, **timestamps** |
 | `--text-secondary-elevated` | `#646C79` | `#D1D5DB` | Secondary text on **elevated surfaces** (`--bg-elevated`): menus, popovers, dropdowns, modals, toasts |
+| `--text-secondary-on-status` | `#4B5563` | `#D1D5DB` | Secondary text on a **status surface** (`--*-surface`, `--brand-surface`): tinted rows, banners, panels |
 | `--text-tertiary` | `#9CA3AF` | `#9CA3AF` | **Placeholders and decorative text only** (2.5:1 on white) |
 | `--text-inverse` | `#FFFFFF` | `#FFFFFF` | Text on dark surfaces (sidebar, buttons) |
 | `--text-brand` | `#1B2A4A` | `#FFFFFF` | Branded headings, navigation items |
@@ -311,6 +313,8 @@ These are **semantic aliases**: dark mode flips them automatically (§9.4). Alwa
 | `--text-disabled` | `#9CA3AF` | `#646C79` | Disabled controls only |
 
 On **elevated surfaces** (menus, popovers, dropdowns, modals and toasts on `--bg-elevated`), use `--text-secondary-elevated` for secondary text, not `--text-secondary`: in dark mode `--text-secondary` is Gray 400 on Navy 500, 4.1:1, which fails AA. The elevated alias is Gray 300 there (7.1:1) and the same Gray 600 as `--text-secondary` in light, where `--bg-elevated` is white.
+
+On a **status surface** (a tinted row, banner or panel on `--success-surface` … `--neutral-surface` or `--brand-surface`), use `--text-secondary-on-status` for secondary text: one token for every tone, and it passes wherever the tint sits (page, card, elevated surface, hovered row). `--text-secondary` fails there: in dark, Gray 400 on a warning tint over a card is 4.2:1 and 3.2:1 over an elevated surface; in light, Gray 600 on the Brand surface over the page is 4.4:1. The on-status alias is Gray 650 in light (at least 5.9:1) and Gray 300 in dark (at least 5.4:1). Don't swap secondary text for the tone's `--*-fg`: that loses the primary/secondary hierarchy. On the neutral surface it matches `--neutral-fg` in both modes; the status label's condensed caps set the two apart.
 
 ### 5.5 Rules
 - Take weights from the type scale (§5.3) and the component specs; never add a weight for emphasis. Running text stays at 400, with 600 for bold.
@@ -372,6 +376,10 @@ These operational states are shared across every product and every medium. A pri
 | Info | `--info-surface` | `--info-fg` | `--info-mark` |
 | Neutral | `--neutral-surface` | `--neutral-fg` | `--neutral-mark` |
 | Brand | `--brand-surface` (Navy 700 at 8%; white at 8% in dark) | `--text-brand` | `--brand-mark` (Red 700; Red 300 in dark) |
+
+A row, banner or panel tinted with a status surface keeps its own hierarchy: primary text stays `--text-primary`, the status word uses `--*-fg`, and secondary text (times, units, notes) uses `--text-secondary-on-status` (§5.4).
+
+**`--brand-mark` is a status; `--navy-mark` isn't.** `--brand-mark` is the red ON SCENE dot and means the Brand status, so use it only beside an ON SCENE (or AT PATIENT) label. For brand marks that carry no status (progress bars, timeline dots and rails, step indicators), use `--navy-mark`: Navy 700 in light, Navy 200 in dark, at least 3:1 on the page, cards, elevated surfaces and hovered rows. Never draw a mark with `--text-brand` (`bg-brand`): it's a text colour, and white in dark.
 
 | Domain | State | Label | Status |
 |---|---|---|---|
@@ -448,20 +456,26 @@ Computed with the WCAG 2.x relative-luminance formula. `npm run check` recompute
 | Danger dark `#B91C1C` | Danger bg `#FEF2F2` | 5.9:1 | ✅ AA | Status text (light) |
 | Info dark `#1D4ED8` | Info bg `#EFF6FF` | 6.2:1 | ✅ AA | Status text (light) |
 | Gray 650 `#4B5563` | Gray 100 `#F3F4F6` | 6.9:1 | ✅ AA | Neutral status text (light) |
+| Gray 650 `#4B5563` | Danger bg `#FEF2F2` | 6.9:1 | ✅ AA | Secondary text on status surfaces (light), `--text-secondary-on-status` |
 | White `#FFFFFF` | Danger `#DC2626` | 4.8:1 | ✅ AA | Danger button |
 | Gray 500 `#8B95A5` | White `#FFFFFF` | 3.0:1 | ✅ UI (3:1) | Input border (light) |
 | Gray 500 `#8B95A5` | Navy 500 `#2A3F6A` | 3.4:1 | ✅ UI (3:1) | Secondary button border (dark), on elevated surfaces |
 | Gray 500 `#8B95A5` | Navy 700 `#1B2A4A` | 4.7:1 | ✅ UI (3:1) | Secondary button border (dark), on cards |
 | Navy 500 `#2A3F6A` | White `#FFFFFF` | 10.4:1 | ✅ UI (3:1) | Focus ring (light) |
 | Red 300 `#F28C9A` | Navy 500 `#2A3F6A` | 4.5:1 | ✅ UI (3:1) | Focus ring (dark), on elevated surfaces |
+| Navy 700 `#1B2A4A` | Gray 50 `#F9FAFB` | 13.6:1 | ✅ UI (3:1) | Navy mark (light), on the page |
+| Navy 200 `#879AB8` | Navy 900 `#0F1A30` | 6.1:1 | ✅ UI (3:1) | Navy mark (dark), on the page |
+| Navy 200 `#879AB8` | Navy 700 `#1B2A4A` | 5.0:1 | ✅ UI (3:1) | Navy mark (dark), on cards |
+| Navy 200 `#879AB8` | Navy 500 `#2A3F6A` | 3.6:1 | ✅ UI (3:1) | Navy mark (dark), on elevated surfaces |
 | Gray 400 `#9CA3AF` | White `#FFFFFF` | 2.5:1 | ❌ Not for text | Placeholders and decorative text only |
 | Gray 400 `#9CA3AF` | Navy 500 `#2A3F6A` | 4.1:1 | ❌ Not for text | `--text-secondary` on elevated (dark): don't; use `--text-secondary-elevated` |
 | Navy 500 `#2A3F6A` | Navy 500 `#2A3F6A` | 1.0:1 | ❌ Not a boundary | Secondary button fill on elevated (dark): it needs its `--border-secondary` |
+| Navy 700 `#1B2A4A` | Navy 700 `#1B2A4A` | 1.0:1 | ❌ Not a mark | Navy 700 as a mark on cards (dark): use `--navy-mark`, which lifts |
 | Red 700 `#C8102E` | Navy 700 `#1B2A4A` | 2.4:1 | ❌ Not for text | Red text on navy: never |
 | Success `#059669` | Success bg `#ECFDF5` | 3.6:1 | ❌ Not for text | Base tone as text: icons and dots only |
 | Warning `#D97706` | Warning bg `#FFFBEB` | 3.1:1 | ❌ Not for text | Base tone as text: icons and dots only |
 
-Dark-mode status text on its surface (all ≥ 4.5:1), the dark-mode input border (white at 35%, 3.1:1) and text on a dark hovered row (`--bg-hover`, white at 6%: Gray 400 on a hovered card row is 4.7:1) are translucent, so they're checked by `npm run check` rather than listed here.
+Dark-mode status text on its surface (all ≥ 4.5:1), the dark-mode input border (white at 35%, 3.1:1) text on a dark hovered row (`--bg-hover`, white at 6%: Gray 400 on a hovered card row is 4.7:1), secondary text on status surfaces (`--text-secondary-on-status`; Gray 300 on dark tints is at least 5.4:1, where Gray 400 fell to 3.2:1) and the navy mark on a hovered row (Navy 200 is 3.1:1 on a hovered elevated row) are translucent, so they're checked by `npm run check` rather than listed here.
 
 ---
 
@@ -547,7 +561,7 @@ A file input (`<input type="file">`) takes `field-file`, which draws its picker 
 **Small inputs** (`field-sm`) are for dense desktop tables and inline editors, never for forms. iOS zooms into an input whose text is under 16px when it takes the focus, so on touch screens (`pointer: coarse`) a small input keeps `--text-base`. At 32px it stays above the 24px target minimum (§8).
 
 #### Segmented controls
-Classes: `segmented` (the group) and `segmented-item` (each button). Use one for a choice among a few options shown at once: day-of-week pickers, view switchers, filter toggles. An item is selected by its own state, never by a class the app toggles: `aria-pressed="true"` on a toggle button, `aria-checked="true"` on a `role="radio"` item in a `role="radiogroup"`, or `data-state="on"` (Radix and similar libraries).
+Classes: `segmented` (the group), `segmented-grid` (a layout modifier for the group) and `segmented-item` (each button). Use one for a choice among a few options shown at once: day-of-week pickers, view switchers, filter toggles. An item is selected by its own state, never by a class the app toggles: `aria-pressed="true"` on a toggle button, `aria-checked="true"` on a `role="radio"` item in a `role="radiogroup"`, or `data-state="on"` (Radix and similar libraries).
 
 | Property | Value |
 |---|---|
@@ -558,6 +572,8 @@ Classes: `segmented` (the group) and `segmented-item` (each button). Use one for
 | Focus | §9.5 ring on the item |
 | Disabled | `--text-disabled` on no fill; a selected disabled item keeps a `--bg-disabled` fill |
 | Touch | each item's hit area grows to 44×44px (§6) |
+
+For many options (incident types, unit lists), add `segmented-grid` and the app's columns: `class="segmented segmented-grid grid-cols-2 sm:grid-cols-3"`. It sets only `display: grid`, so no `!` is needed: the group keeps its surface, boundary, radius, padding and `--space-1` gap (between rows too), and each item fills its cell with every state above. Keep labels short enough for the narrowest column; items don't wrap.
 
 #### Switches
 Class: `switch`, on a `<button role="switch" aria-checked="false">` or an `<input type="checkbox" role="switch">`. On is `aria-checked="true"` or `:checked`. Use a switch for a setting that takes effect at once (notification preferences, a form builder's Required); in a form that is saved with a button, use a checkbox. Give it a visible label beside it, tied to it (`<label for>` or `aria-labelledby`), never inside it.
@@ -671,6 +687,7 @@ Set it before first paint (an inline script in `<head>` or server-rendered) so t
 | Primary text | `--text-primary` | `#111827` | `#F3F4F6` |
 | Secondary text | `--text-secondary` | `#646C79` | `#9CA3AF` |
 | Secondary text on elevated surfaces | `--text-secondary-elevated` | `#646C79` | `#D1D5DB` Gray 300 |
+| Secondary text on status surfaces | `--text-secondary-on-status` | `#4B5563` Gray 650 | `#D1D5DB` Gray 300 |
 | Tertiary text | `--text-tertiary` | `#9CA3AF` | `#9CA3AF` |
 | Link / accent text | `--text-accent` | `#C8102E` Red 700 | `#F28C9A` Red 300 |
 | Link hover | `--text-brand-hover` / `--text-accent-hover` | `#4A6491` Navy 300 / `#9A0C24` Red 900 | `#C5D0E0` Navy 100 / `#FCE4E8` Red 100 |
@@ -685,6 +702,7 @@ Set it before first paint (an inline script in `<head>` or server-rendered) so t
 | Status surfaces | `--success-surface` … | `-bg` tints | Lifted color at 14% opacity |
 | Status marks | `--success-mark` … | Base tones | Lifted (`-light`) tones; neutral Gray 400 |
 | Brand status | `--brand-surface`, `--brand-mark` | Navy 700 at 8%, Red 700 | White at 8%, Red 300 |
+| Navy mark (progress, timelines, steps) | `--navy-mark` | `#1B2A4A` Navy 700 | `#879AB8` Navy 200: 3:1 on every dark surface |
 | Neutral surface | `--neutral-surface` | `#F3F4F6` | `rgba(255,255,255,0.08)` |
 | Hover overlay | `--bg-hover` | `#F3F4F6` | `rgba(255,255,255,0.06)`: at 8%, Gray 400 text on a hovered card row is 4.4:1 |
 | Modal / drawer backdrop | `--overlay` | `rgba(0,0,0,0.5)` black at 50% | `rgba(0,0,0,0.7)` black at 70%: deepens like the shadows |
@@ -696,6 +714,8 @@ Set it before first paint (an inline script in `<head>` or server-rendered) so t
 - Never invert brand colors: navy stays navy and red stays red. Only lightness shifts.
 - **Red text lifts; red fills don't.** Links and accent text lift to Red 300, and their hover to Red 100; the primary button stays Red 700 so its white label passes. Red 500 is decorative only.
 - On elevated surfaces, secondary text is `--text-secondary-elevated`, never `--text-secondary` (4.1:1 on Navy 500).
+- On status surfaces, secondary text is `--text-secondary-on-status`, never `--text-secondary` (4.2:1 on a warning tint over a card).
+- Draw navy marks with `--navy-mark`, never Navy 700 or `--text-brand`: Navy 700 vanishes on dark cards, and `--text-brand` is white in dark.
 - A secondary button's Navy 500 fill disappears on Navy 500 elevated surfaces (modals, menus, toasts), so in dark it carries a Gray 500 border (`--border-secondary`). Build secondary buttons with `btn-secondary`, or give them that border.
 - Test every state in both modes, especially focus rings, errors and disabled inputs.
 
@@ -903,7 +923,7 @@ Apps on Tailwind import the shared theme after the tokens and keep no brand valu
 @import "@scene-ready/design-system/tailwind.css";
 ```
 
-The theme maps Tailwind's colors (`navy-*`, `red-*`, `gray-*`, status tones and the semantic aliases as `bg-page`, `text-primary`, `text-secondary-elevated`, `text-success-fg`, `bg-danger-surface`, `text-accent-fg` …), fonts, sizes, radii, shadows and easing onto the token variables. The theme also declares the `dark:` variant (§9.4), so apps declare none, and defines the §9.2 component classes (`btn-primary`, `field-input`, `modal-panel` …). The red and gray scales replace Tailwind's. For red text use `text-accent-fg`, not `text-accent` (the fill, Red 700 in both modes). See the [README](./README.md#tailwind) for the full mapping.
+The theme maps Tailwind's colors (`navy-*`, `red-*`, `gray-*`, status tones and the semantic aliases as `bg-page`, `text-primary`, `text-secondary-elevated`, `text-secondary-on-status`, `text-success-fg`, `bg-danger-surface`, `text-accent-fg` …), fonts, sizes, radii, shadows and easing onto the token variables. The theme also declares the `dark:` variant (§9.4), so apps declare none, and defines the §9.2 component classes (`btn-primary`, `field-input`, `modal-panel` …). The red and gray scales replace Tailwind's. For red text use `text-accent-fg`, not `text-accent` (the fill, Red 700 in both modes). See the [README](./README.md#tailwind) for the full mapping.
 
 ### 15.3 Changing a token
 Update `tokens.css` (dark values in `[data-theme='dark']` only, then `npm run sync-dark` to regenerate the OS-following copy), any table here that quotes the value, `tailwind.css` (if a token is added, renamed or removed) and `emails/tokens.js` (email clients can't read CSS variables). Then run `npm run check`, which fails if the two dark copies differ, on a theme reference to a missing token, on a token pairing below its contrast minimum in either mode, or on a ratio in §8 that doesn't match its colors. Bump `version` in `package.json`; merging to `main` tags and releases it. Apps bump their pin by hand.
@@ -945,7 +965,8 @@ Product icons (`product-icon.svg`, a product's own `favicon.ico`) live in their 
 
 ### Color
 - ✓ Let navy dominate, with red as the accent. Keep semantic colors for status only
-- ✓ Use the `-fg` / `-surface` tokens for status text and backgrounds; `--*-mark` for dots, bars and icons
+- ✓ Use the `-fg` / `-surface` tokens for status text and backgrounds; `--*-mark` for dots, bars and icons; `--text-secondary-on-status` for secondary text on a tint
+- ✓ Use `--navy-mark` for progress bars, timeline dots and step indicators; keep `--brand-mark` for the ON SCENE status
 - ✓ Check contrast for every new pairing (`npm run check` covers the tokens)
 - ✗ Don't fill large backgrounds with Red 700
 - ✗ Don't use brand colors as status indicators (the §7 Brand status is the one exception), or more than one semantic color in a component
