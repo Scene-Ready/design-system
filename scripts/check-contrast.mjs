@@ -122,6 +122,7 @@ const RULES = [
   [["light", "dark"], "--text-primary", ["--bg-input", "--bg-hover on --bg-input"], TEXT],
   // Switch (§9.2), off: --neutral-mark draws the thumb and the track's boundary, so it
   // is checked on the track, plain or hovered, and on every surface the track sits on.
+  // Not --border-input: that is 2.9:1 on a hovered dark elevated row.
   // On is the secondary fill (BOUNDARIES) with a --text-inverse thumb (checked above
   // as text, which is stricter).
   [["light", "dark"], "--neutral-mark", ["--bg-input", ...hovered(...surfaces, "--bg-elevated"), "--bg-elevated"], UI],

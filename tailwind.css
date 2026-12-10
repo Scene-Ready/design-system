@@ -633,7 +633,8 @@
    role="switch">, on when aria-checked="true" or :checked. A 40×24 track with a
    16px thumb (::before) that slides to the end when on, so on and off differ by
    position, not colour alone. Off is the input surface with a neutral-mark
-   boundary and thumb; on takes the secondary button's fill and border with a
+   boundary and thumb (not --border-input, which is 2.9:1 in a hovered dark
+   elevated row, where a switch can sit); on takes the secondary button's fill and border with a
    white thumb. The track's 1px boundary is an inset shadow, so the thumb travels
    exactly --space-4; the focus glow is added to it, not swapped for it. Its label
    sits beside it, never inside. */

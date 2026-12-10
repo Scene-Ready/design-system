@@ -590,7 +590,7 @@ Class: `switch`, on a `<button role="switch" aria-checked="false">` or an `<inpu
 | Disabled | `--bg-disabled` track, no boundary, `--text-disabled` thumb | Same, thumb at the end |
 | Motion | the thumb slides in `--duration-fast`; at once under reduced motion | |
 
-On and off differ by the thumb's position, not colour alone. The track's boundary and the thumb are each at least 3:1 against what's behind them in both modes. The off boundary is `--neutral-mark`, the same colour as the thumb. On touch screens the hit area grows to 44×44px (§6).
+On and off differ by the thumb's position, not colour alone. The track's boundary and the thumb are each at least 3:1 against what's behind them in both modes. The off boundary is `--neutral-mark`, the same colour as the thumb, not `--border-input`: a switch can sit in a hovered menu or modal row, where the dark input border is 2.9:1. On touch screens the hit area grows to 44×44px (§6).
 
 #### Count pills
 Classes: `count` (neutral), `count-info`, `count-warning`, `count-danger`; each stands alone. A count is a number on a tab, a nav item, or an outline or ghost button: unread messages, open alerts, items in a list.
