@@ -106,7 +106,9 @@ const RULES = [
   [["light", "dark"], "--text-brand", ["--brand-surface"], TEXT],
   [["light", "dark"], "--brand-mark", [...surfaces, "--brand-surface"], UI],
   [["light", "dark"], "--focus-ring", [...surfaces, "--bg-elevated"], UI],
-  [["light", "dark"], "--border-input", ["--bg-card", "--bg-input"], UI],
+  // The input border is what makes a field (and the segmented group) identifiable, on
+  // every surface one can sit on (design-system#52).
+  [["light", "dark"], "--border-input", [...surfaces, "--bg-elevated", "--bg-input"], UI],
   // Text on a hovered row (cards, the page) or menu item (elevated surfaces).
   [["light", "dark"], "--text-primary", hovered(...surfaces, "--bg-elevated"), TEXT],
   [["light", "dark"], "--text-secondary", hovered(...surfaces), TEXT],
