@@ -546,6 +546,13 @@
   box-shadow: inset 0 0 0 1px var(--border-input);
   border-radius: var(--radius-md);
 }
+/* segmented-grid: add it to a segmented group with many options (incident types) to
+   lay the items out in a grid, columns from the app's grid-cols-*. It sets only the
+   display, and Tailwind emits it after segmented, so no ! is needed; items fill their
+   cells and keep every state. */
+@utility segmented-grid {
+  display: grid;
+}
 @utility segmented-item {
   display: inline-flex;
   align-items: center;
