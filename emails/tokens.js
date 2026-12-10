@@ -40,7 +40,7 @@ export const TOKENS = Object.freeze({
     link: "#F28C9A", // Red 300: Red 500 text is 3.4:1 on Navy 700
     severity: Object.freeze({
       info: { fg: "#93C5FD", base: "#60A5FA", bg: "rgba(96,165,250,0.14)" },
-      success: { fg: "#34D399", base: "#34D399", bg: "rgba(52,211,153,0.14)" },
+      success: { fg: "#6EE7B7", base: "#34D399", bg: "rgba(52,211,153,0.14)" },
       warning: { fg: "#FBBF24", base: "#FBBF24", bg: "rgba(251,191,36,0.14)" },
       danger: { fg: "#FCA5A5", base: "#F87171", bg: "rgba(248,113,113,0.14)" },
       neutral: { fg: "#D1D5DB", base: "#9CA3AF", bg: "rgba(255,255,255,0.08)" },

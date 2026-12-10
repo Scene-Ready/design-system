@@ -403,8 +403,8 @@ describe("component classes", () => {
   });
 
   // Tints are the §7 badge pairings; danger alone is solid, so an alert count is seen at a
-  // glance. Warning can't be solid: white on --warning is 3.2:1. No success count: its dark
-  // tint is 4.2:1 on elevated surfaces.
+  // glance. Warning can't be solid: white on --warning is 3.2:1. No success count: a count
+  // asks for attention, which success doesn't.
   it.each([
     ["count", "var(--neutral-surface)", "var(--neutral-fg)"],
     ["count-info", "var(--info-surface)", "var(--info-fg)"],

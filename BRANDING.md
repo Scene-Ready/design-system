@@ -207,7 +207,7 @@ Status colors carry meaning; they are not decoration. Each status has four tones
 
 | Status | Base (dots, icons, borders) | Text, light (`-dark`) | Tint (`-bg`) | Lifted, dark (`-light`) | Text, dark | Meaning |
 |---|---|---|---|---|---|---|
-| Success | `#059669` | `#047857` | `#ECFDF5` | `#34D399` | `#34D399` | Saved, passed, current, on duty, in service |
+| Success | `#059669` | `#047857` | `#ECFDF5` | `#34D399` | `#6EE7B7` (`--success-pale`) | Saved, passed, current, on duty, in service |
 | Warning | `#D97706` | `#B45309` | `#FFFBEB` | `#FBBF24` | `#FBBF24` | Expiring, maintenance due, conflict, responding |
 | Danger | `#DC2626` | `#B91C1C` | `#FEF2F2` | `#F87171` | `#FCA5A5` (`--danger-pale`) | Failed, expired, error, out of service |
 | Info | `#2563EB` | `#1D4ED8` | `#EFF6FF` | `#60A5FA` | `#93C5FD` (`--info-pale`) | New assignment, update, in training |
@@ -601,7 +601,7 @@ Classes: `count` (neutral), `count-info`, `count-warning`, `count-danger`; each 
 | Warning (`count-warning`) | `--warning-fg` on `--warning-surface`: items needing attention soon |
 | Danger (`count-danger`) | `--text-inverse` on `--danger`, solid (4.8:1 in both modes): alerts needing action now |
 
-Only these tones. White on `--warning` is 3.2:1, so a warning count is always the tint. There is no success count: a count asks for attention, and the dark success tint is 4.2:1 on elevated surfaces. Don't put a count on a filled button. `npm run check` checks every tone at 4.5:1 in both modes, on the page, cards, elevated surfaces, the sidebar and hovered rows.
+Only these tones. White on `--warning` is 3.2:1, so a warning count is always the tint. There is no success count: a count asks for attention, which success doesn't. Don't put a count on a filled button. `npm run check` checks every tone at 4.5:1 in both modes, on the page, cards, elevated surfaces, the sidebar and hovered rows.
 
 Show at most two digits: above 99, show `99+`, and give the full number to screen readers (`<span class="count-danger"><span aria-hidden="true">99+</span><span class="sr-only">120 unread alerts</span></span>`). A count of 0 is hidden, not shown.
 
