@@ -71,6 +71,7 @@
   --color-gray-700: var(--gray-700);
   --color-gray-650: var(--gray-650);
   --color-gray-600: var(--gray-600);
+  --color-gray-550: var(--gray-550);
   --color-gray-500: var(--gray-500);
   --color-gray-400: var(--gray-400);
   --color-gray-300: var(--gray-300);
@@ -632,8 +633,7 @@
    role="switch">, on when aria-checked="true" or :checked. A 40×24 track with a
    16px thumb (::before) that slides to the end when on, so on and off differ by
    position, not colour alone. Off is the input surface with a neutral-mark
-   boundary and thumb (--border-input is under 3:1 on the light page and dark
-   elevated surfaces); on takes the secondary button's fill and border with a
+   boundary and thumb; on takes the secondary button's fill and border with a
    white thumb. The track's 1px boundary is an inset shadow, so the thumb travels
    exactly --space-4; the focus glow is added to it, not swapped for it. Its label
    sits beside it, never inside. */

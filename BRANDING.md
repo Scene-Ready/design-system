@@ -194,7 +194,8 @@ All values below live in [`tokens.css`](./tokens.css). Reference the token, not 
 | Gray 700 `--gray-700` | `#374151` | Emphasized secondary text |
 | Gray 650 `--gray-650` | `#4B5563` | Neutral status text on tints; secondary text on status surfaces (light) |
 | Gray 600 `--gray-600` | `#646C79` | Secondary text, labels, timestamps, icons (light) |
-| Gray 500 `--gray-500` | `#8B95A5` | Input borders (3:1 on white) |
+| Gray 550 `--gray-550` | `#7D8696` | Input borders (light): 3.5:1 on the page |
+| Gray 500 `--gray-500` | `#8B95A5` | Input and secondary button borders (dark): 3.4:1 on elevated surfaces |
 | Gray 400 `--gray-400` | `#9CA3AF` | Placeholders and decorative text (light, **not for essential text**); secondary and tertiary text (dark) |
 | Gray 300 `--gray-300` | `#D1D5DB` | Dividers; dark-mode neutral status text, and secondary text on elevated and status surfaces |
 | Gray 200 `--gray-200` | `#E5E7EB` | Card borders, table dividers |
@@ -458,9 +459,11 @@ Computed with the WCAG 2.x relative-luminance formula. `npm run check` recompute
 | Gray 650 `#4B5563` | Gray 100 `#F3F4F6` | 6.9:1 | ✅ AA | Neutral status text (light) |
 | Gray 650 `#4B5563` | Danger bg `#FEF2F2` | 6.9:1 | ✅ AA | Secondary text on status surfaces (light), `--text-secondary-on-status` |
 | White `#FFFFFF` | Danger `#DC2626` | 4.8:1 | ✅ AA | Danger button |
-| Gray 500 `#8B95A5` | White `#FFFFFF` | 3.0:1 | ✅ UI (3:1) | Input border (light) |
-| Gray 500 `#8B95A5` | Navy 500 `#2A3F6A` | 3.4:1 | ✅ UI (3:1) | Secondary button border (dark), on elevated surfaces |
-| Gray 500 `#8B95A5` | Navy 700 `#1B2A4A` | 4.7:1 | ✅ UI (3:1) | Secondary button border (dark), on cards |
+| Gray 550 `#7D8696` | Gray 50 `#F9FAFB` | 3.5:1 | ✅ UI (3:1) | Input border (light), on the page |
+| Gray 550 `#7D8696` | White `#FFFFFF` | 3.7:1 | ✅ UI (3:1) | Input border (light), on cards and elevated surfaces |
+| Gray 500 `#8B95A5` | Navy 500 `#2A3F6A` | 3.4:1 | ✅ UI (3:1) | Input and secondary button border (dark), on elevated surfaces |
+| Gray 500 `#8B95A5` | Navy 700 `#1B2A4A` | 4.7:1 | ✅ UI (3:1) | Input and secondary button border (dark), on cards |
+| Gray 500 `#8B95A5` | Navy 900 `#0F1A30` | 5.7:1 | ✅ UI (3:1) | Input border (dark), on the page |
 | Navy 500 `#2A3F6A` | White `#FFFFFF` | 10.4:1 | ✅ UI (3:1) | Focus ring (light) |
 | Red 300 `#F28C9A` | Navy 500 `#2A3F6A` | 4.5:1 | ✅ UI (3:1) | Focus ring (dark), on elevated surfaces |
 | Navy 700 `#1B2A4A` | Gray 50 `#F9FAFB` | 13.6:1 | ✅ UI (3:1) | Navy mark (light), on the page |
@@ -475,7 +478,7 @@ Computed with the WCAG 2.x relative-luminance formula. `npm run check` recompute
 | Success `#059669` | Success bg `#ECFDF5` | 3.6:1 | ❌ Not for text | Base tone as text: icons and dots only |
 | Warning `#D97706` | Warning bg `#FFFBEB` | 3.1:1 | ❌ Not for text | Base tone as text: icons and dots only |
 
-Dark-mode status text on its surface (all ≥ 4.5:1), the dark-mode input border (white at 35%, 3.1:1) text on a dark hovered row (`--bg-hover`, white at 6%: Gray 400 on a hovered card row is 4.7:1), secondary text on status surfaces (`--text-secondary-on-status`; Gray 300 on dark tints is at least 5.4:1, where Gray 400 fell to 3.2:1) and the navy mark on a hovered row (Navy 200 is 3.1:1 on a hovered elevated row) are translucent, so they're checked by `npm run check` rather than listed here.
+Dark-mode status text on its surface (all ≥ 4.5:1), text on a dark hovered row (`--bg-hover`, white at 6%: Gray 400 on a hovered card row is 4.7:1), secondary text on status surfaces (`--text-secondary-on-status`; Gray 300 on dark tints is at least 5.4:1, where Gray 400 fell to 3.2:1) and the navy mark on a hovered row (Navy 200 is 3.1:1 on a hovered elevated row) are translucent, so they're checked by `npm run check` rather than listed here.
 
 ---
 
@@ -548,7 +551,7 @@ A file input (`<input type="file">`) takes `field-file`, which draws its picker 
 |---|---|
 | Height | 32px (sm) / 40px (md) / 48px (lg) |
 | Background | `--bg-input` |
-| Border | 1px solid `--border-input` (Gray 500 light; white at 35% dark: both 3:1) |
+| Border | 1px solid `--border-input` (Gray 550 light; Gray 500 dark: 3:1 on the page, cards, elevated surfaces and the input fill) |
 | Radius | `--radius-md` |
 | Padding | 0 `--space-3` (sm: 0 `--space-2`) |
 | Font | `--text-base` Barlow 400, `--text-primary` (sm: `--text-sm`, back to `--text-base` on touch screens) |
@@ -587,7 +590,7 @@ Class: `switch`, on a `<button role="switch" aria-checked="false">` or an `<inpu
 | Disabled | `--bg-disabled` track, no boundary, `--text-disabled` thumb | Same, thumb at the end |
 | Motion | the thumb slides in `--duration-fast`; at once under reduced motion | |
 
-On and off differ by the thumb's position, not colour alone. The track's boundary and the thumb are each at least 3:1 against what's behind them in both modes. The off boundary is `--neutral-mark`, not `--border-input`, which is under 3:1 on the light page and on dark elevated surfaces. On touch screens the hit area grows to 44×44px (§6).
+On and off differ by the thumb's position, not colour alone. The track's boundary and the thumb are each at least 3:1 against what's behind them in both modes. The off boundary is `--neutral-mark`, the same colour as the thumb. On touch screens the hit area grows to 44×44px (§6).
 
 #### Count pills
 Classes: `count` (neutral), `count-info`, `count-warning`, `count-danger`; each stands alone. A count is a number on a tab, a nav item, or an outline or ghost button: unread messages, open alerts, items in a list.
@@ -692,7 +695,7 @@ Set it before first paint (an inline script in `<head>` or server-rendered) so t
 | Link / accent text | `--text-accent` | `#C8102E` Red 700 | `#F28C9A` Red 300 |
 | Link hover | `--text-brand-hover` / `--text-accent-hover` | `#4A6491` Navy 300 / `#9A0C24` Red 900 | `#C5D0E0` Navy 100 / `#FCE4E8` Red 100 |
 | Borders | `--border` | `#E5E7EB` | `rgba(255,255,255,0.10)` |
-| Input border | `--border-input` | `#8B95A5` Gray 500 | `rgba(255,255,255,0.35)` |
+| Input border | `--border-input` | `#7D8696` Gray 550 | `#8B95A5` Gray 500 |
 | Primary button | `--accent` / `--accent-hover` | `#C8102E` / `#9A0C24` | `#C8102E` / `#9A0C24` |
 | Secondary button | `--bg-secondary` / `--bg-secondary-hover` | `#1B2A4A` / `#0F1A30` | `#2A3F6A` / `#4A6491` |
 | Secondary button border | `--border-secondary` | `transparent` (none) | `#8B95A5` Gray 500: 3:1 on every dark surface |
