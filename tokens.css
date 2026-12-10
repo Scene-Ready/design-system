@@ -61,6 +61,7 @@
   --success-bg:     #ECFDF5;
   --success-light:  #34D399;
   --success-dark:   #047857;   /* status text — 5.2:1 on --success-bg */
+  --success-pale:   #6EE7B7;   /* dark-mode status text — 7.0:1 on --success-surface over a card, 5.3:1 over elevated */
   --warning:        #D97706;
   --warning-bg:     #FFFBEB;
   --warning-light:  #FBBF24;
@@ -273,7 +274,7 @@
   --overlay:             rgba(0, 0, 0, 0.7);   /* deepens like the shadows: 50% barely dims a navy page */
 
   /* Lifted semantic status */
-  --success-fg: var(--success-light);
+  --success-fg: var(--success-pale);
   --warning-fg: var(--warning-light);
   --danger-fg:  var(--danger-pale);
   --info-fg:    var(--info-pale);
@@ -356,7 +357,7 @@
     --overlay:             rgba(0, 0, 0, 0.7);   /* deepens like the shadows: 50% barely dims a navy page */
 
     /* Lifted semantic status */
-    --success-fg: var(--success-light);
+    --success-fg: var(--success-pale);
     --warning-fg: var(--warning-light);
     --danger-fg:  var(--danger-pale);
     --info-fg:    var(--info-pale);

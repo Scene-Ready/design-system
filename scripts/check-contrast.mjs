@@ -91,7 +91,16 @@ const RULES = [
   [["light", "dark"], "--text-brand-hover", surfaces, TEXT],
   [["light", "dark"], "--text-accent-hover", surfaces, TEXT],
   [["light", "dark"], "--text-inverse", ["--accent", "--accent-hover", "--bg-secondary", "--bg-secondary-hover", "--danger", "--danger-hover", "--bg-sidebar"], TEXT],
-  ...["success", "warning", "danger", "info", "neutral"].map((s) => [["light", "dark"], `--${s}-fg`, [`--${s}-surface`, ...surfaces], TEXT]),
+  // Status text on its tint (badges, banners, count pills), composited over every surface
+  // the tint sits on, plain or hovered (dark tints are translucent), and on the bare
+  // page and card (design-system#51).
+  ...STATUSES.map((s) => [
+    ["light", "dark"],
+    `--${s}-fg`,
+    [...surfaces, "--bg-elevated", "--bg-sidebar", ...hovered(...surfaces)].map((under) => `--${s}-surface on ${under}`),
+    TEXT,
+  ]),
+  ...STATUSES.map((s) => [["light", "dark"], `--${s}-fg`, surfaces, TEXT]),
   // Status marks (badge dots, strip bars, icons) are non-text: 3:1 on the page and card.
   ...["success", "warning", "danger", "info", "neutral"].map((s) => [["light", "dark"], `--${s}-mark`, surfaces, UI]),
   [["light", "dark"], "--text-brand", ["--brand-surface"], TEXT],
@@ -114,16 +123,9 @@ const RULES = [
   // On is the secondary fill (BOUNDARIES) with a --text-inverse thumb (checked above
   // as text, which is stricter).
   [["light", "dark"], "--neutral-mark", ["--bg-input", ...hovered(...surfaces, "--bg-elevated"), "--bg-elevated"], UI],
-  // Count pills (§9.2) on tabs, nav items and buttons: each tint's text on its surface,
-  // composited over every surface a count sits on (dark tints are translucent), plus
-  // the solid danger count. There is no success count: its dark tint is 4.2:1 on
-  // --bg-elevated. design-system#47.
-  ...["neutral", "info", "warning"].map((s) => [
-    ["light", "dark"],
-    `--${s}-fg`,
-    [...surfaces, "--bg-elevated", "--bg-sidebar", ...hovered(...surfaces)].map((under) => `--${s}-surface on ${under}`),
-    TEXT,
-  ]),
+  // Count pills (§9.2): the tints are the status text rule above; the danger count is
+  // solid. There is no success count: a count asks for attention, which success doesn't
+  // (design-system#47).
   [["light", "dark"], "--text-inverse", ["--danger"], TEXT],
   // Secondary text in a tinted row, banner or panel: --text-secondary-on-status on every
   // status surface and the Brand surface, composited over each surface the tint sits on,
