@@ -51,6 +51,7 @@
   --color-navy-700: var(--navy-700);
   --color-navy-500: var(--navy-500);
   --color-navy-300: var(--navy-300);
+  --color-navy-200: var(--navy-200);
   --color-navy-100: var(--navy-100);
   --color-navy-50: var(--navy-50);
 
@@ -123,6 +124,7 @@
   --color-primary: var(--text-primary);
   --color-secondary: var(--text-secondary);
   --color-secondary-elevated: var(--text-secondary-elevated);   /* secondary text on bg-elevated */
+  --color-secondary-on-status: var(--text-secondary-on-status);   /* secondary text in any tinted row: bg-*-surface, bg-brand-surface */
   --color-tertiary: var(--text-tertiary);
   --color-inverse: var(--text-inverse);
   --color-brand: var(--text-brand);
@@ -164,6 +166,10 @@
   /* Brand status (ON SCENE): bg-brand-surface text-brand, dot bg-brand-mark */
   --color-brand-surface: var(--brand-surface);
   --color-brand-mark: var(--brand-mark);
+  /* Non-status brand marks: progress bars, timeline dots and rails, step indicators
+     (bg-navy-mark, border-navy-mark). Navy 700, lifting to Navy 200 in dark. Never
+     bg-brand: that is text-brand's colour, white in dark. */
+  --color-navy-mark: var(--navy-mark);
 }
 
 @theme inline reference {
