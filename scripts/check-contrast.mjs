@@ -73,6 +73,7 @@ const UI = 3; // WCAG 1.4.11, component boundaries and focus indicators
 const surfaces = ["--bg-page", "--bg-card"];
 // A hovered row or menu item: --bg-hover over the surface it sits on (design-system#45).
 const hovered = (...under) => under.map((u) => `--bg-hover on ${u}`);
+const STATUSES = ["success", "warning", "danger", "info", "neutral"];
 
 // Each entry: [modes, foreground, backgrounds, minimum].
 // Exempt by decision (design-system#10), so not listed:
@@ -124,6 +125,18 @@ const RULES = [
     TEXT,
   ]),
   [["light", "dark"], "--text-inverse", ["--danger"], TEXT],
+  // Secondary text in a tinted row, banner or panel: --text-secondary-on-status on every
+  // status surface and the Brand surface, composited over each surface the tint sits on,
+  // plain or hovered (design-system#49).
+  ...[...STATUSES, "brand"].map((s) => [
+    ["light", "dark"],
+    "--text-secondary-on-status",
+    [...surfaces, "--bg-elevated", ...hovered(...surfaces)].map((under) => `--${s}-surface on ${under}`),
+    TEXT,
+  ]),
+  // The navy mark (progress bars, timeline dots and rails, step indicators) is non-text:
+  // 3:1 on every surface, plain or hovered (design-system#49).
+  [["light", "dark"], "--navy-mark", [...surfaces, "--bg-elevated", ...hovered(...surfaces, "--bg-elevated")], UI],
 ];
 
 // A filled control's boundary (WCAG 1.4.11): its border where it has one, else its fill,
