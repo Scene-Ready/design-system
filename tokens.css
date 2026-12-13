@@ -45,7 +45,7 @@
   --gray-700: #374151;
   --gray-650: #4B5563;   /* neutral status text on tints (AA) */
   --gray-600: #646C79;   /* secondary text: 4.8:1 on a hovered row (Gray 100) */
-  --gray-550: #7D8696;   /* light input borders — 3.5:1 on the page (WCAG 1.4.11) */
+  --gray-550: #7D8696;   /* light input borders and tertiary text — 3.5:1 on the page */
   --gray-500: #8B95A5;   /* dark input and secondary button borders — 3.4:1 on Navy 500 */
   --gray-400: #9CA3AF;
   --gray-300: #D1D5DB;
@@ -166,7 +166,7 @@
   --text-secondary: var(--gray-600);
   --text-secondary-elevated: var(--gray-600);   /* secondary text on --bg-elevated (menus, popovers, modals, toasts) */
   --text-secondary-on-status: var(--gray-650);  /* secondary text on any --*-surface or --brand-surface: Gray 600 is 4.4:1 on the Brand surface over the page */
-  --text-tertiary:  var(--gray-400);
+  --text-tertiary:  var(--gray-550);   /* placeholders and decorative text: 3:1 on page, card, elevated and input surfaces */
   --text-inverse:   var(--white);
   --text-brand:     var(--navy-700);
   --text-accent:    var(--red-700);

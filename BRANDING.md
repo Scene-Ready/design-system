@@ -194,9 +194,9 @@ All values below live in [`tokens.css`](./tokens.css). Reference the token, not 
 | Gray 700 `--gray-700` | `#374151` | Emphasized secondary text |
 | Gray 650 `--gray-650` | `#4B5563` | Neutral status text on tints; secondary text on status surfaces (light) |
 | Gray 600 `--gray-600` | `#646C79` | Secondary text, labels, timestamps, icons (light) |
-| Gray 550 `--gray-550` | `#7D8696` | Input borders (light): 3.5:1 on the page |
+| Gray 550 `--gray-550` | `#7D8696` | Input borders, placeholders and decorative text (light): 3.5:1 on the page, **not for essential text** |
 | Gray 500 `--gray-500` | `#8B95A5` | Input and secondary button borders (dark): 3.4:1 on elevated surfaces |
-| Gray 400 `--gray-400` | `#9CA3AF` | Placeholders and decorative text (light, **not for essential text**); secondary and tertiary text (dark) |
+| Gray 400 `--gray-400` | `#9CA3AF` | Disabled text (light); secondary and tertiary text (dark) |
 | Gray 300 `--gray-300` | `#D1D5DB` | Dividers; dark-mode neutral status text, and secondary text on elevated and status surfaces |
 | Gray 200 `--gray-200` | `#E5E7EB` | Card borders, table dividers |
 | Gray 100 `--gray-100` | `#F3F4F6` | Disabled backgrounds, alternate rows; dark-mode primary text |
@@ -305,7 +305,7 @@ These are **semantic aliases**: dark mode flips them automatically (§9.4). Alwa
 | `--text-secondary` | `#646C79` | `#9CA3AF` | Supporting text, descriptions, metadata, **timestamps** |
 | `--text-secondary-elevated` | `#646C79` | `#D1D5DB` | Secondary text on **elevated surfaces** (`--bg-elevated`): menus, popovers, dropdowns, modals, toasts |
 | `--text-secondary-on-status` | `#4B5563` | `#D1D5DB` | Secondary text on a **status surface** (`--*-surface`, `--brand-surface`): tinted rows, banners, panels |
-| `--text-tertiary` | `#9CA3AF` | `#9CA3AF` | **Placeholders and decorative text only** (2.5:1 on white) |
+| `--text-tertiary` | `#7D8696` | `#9CA3AF` | **Placeholders and decorative text only** (3:1 on the page, cards, elevated surfaces and inputs; not 4.5:1). Empty-value markers (`—` in an empty cell or field) carry meaning: use `--text-secondary` |
 | `--text-inverse` | `#FFFFFF` | `#FFFFFF` | Text on dark surfaces (sidebar, buttons) |
 | `--text-brand` | `#1B2A4A` | `#FFFFFF` | Branded headings, navigation items |
 | `--text-accent` | `#C8102E` | `#F28C9A` | Links, highlighted terms |
@@ -417,6 +417,7 @@ An apparatus on an incident takes its tone from what it's doing: **warning** whi
 Target **WCAG 2.2 Level AA** for all digital output. Apply the same contrast minimums to print.
 
 - **Contrast**: text ≥ **4.5:1**. Large text (≥ 24px, or ≥ 18.66px bold) ≥ **3:1**. UI component boundaries (input borders, a button's border or fill) and focus indicators ≥ **3:1** against the surface they sit on.
+- **Placeholders and empty values**: placeholders and decorative text use `--text-tertiary`, held to **3:1** on the page, cards, elevated surfaces and the input fill in both modes: a placeholder is a hint, never the field's only label. An empty-value marker (`—` for "no value") carries meaning, so it is text: `--text-secondary`, 4.5:1. Decorative separators (breadcrumb chevrons) stay `--text-tertiary`.
 - **Color**: never the only signal (§1, principle 3). Errors always pair an icon with a text message.
 - **Focus**: visible on every interactive element (§9.5), and never hidden behind sticky headers or overlays.
 - **Keyboard**: every function is operable, and tab order is logical.
@@ -459,8 +460,8 @@ Computed with the WCAG 2.x relative-luminance formula. `npm run check` recompute
 | Gray 650 `#4B5563` | Gray 100 `#F3F4F6` | 6.9:1 | ✅ AA | Neutral status text (light) |
 | Gray 650 `#4B5563` | Danger bg `#FEF2F2` | 6.9:1 | ✅ AA | Secondary text on status surfaces (light), `--text-secondary-on-status` |
 | White `#FFFFFF` | Danger `#DC2626` | 4.8:1 | ✅ AA | Danger button |
-| Gray 550 `#7D8696` | Gray 50 `#F9FAFB` | 3.5:1 | ✅ UI (3:1) | Input border (light), on the page |
-| Gray 550 `#7D8696` | White `#FFFFFF` | 3.7:1 | ✅ UI (3:1) | Input border (light), on cards and elevated surfaces |
+| Gray 550 `#7D8696` | Gray 50 `#F9FAFB` | 3.5:1 | ✅ UI (3:1) | Input border, placeholders and decorative text (light), on the page |
+| Gray 550 `#7D8696` | White `#FFFFFF` | 3.7:1 | ✅ UI (3:1) | Input border, placeholders and decorative text (light), on cards, elevated surfaces and inputs |
 | Gray 500 `#8B95A5` | Navy 500 `#2A3F6A` | 3.4:1 | ✅ UI (3:1) | Input and secondary button border (dark), on elevated surfaces |
 | Gray 500 `#8B95A5` | Navy 700 `#1B2A4A` | 4.7:1 | ✅ UI (3:1) | Input and secondary button border (dark), on cards |
 | Gray 500 `#8B95A5` | Navy 900 `#0F1A30` | 5.7:1 | ✅ UI (3:1) | Input border (dark), on the page |
@@ -470,8 +471,8 @@ Computed with the WCAG 2.x relative-luminance formula. `npm run check` recompute
 | Navy 200 `#879AB8` | Navy 900 `#0F1A30` | 6.1:1 | ✅ UI (3:1) | Navy mark (dark), on the page |
 | Navy 200 `#879AB8` | Navy 700 `#1B2A4A` | 5.0:1 | ✅ UI (3:1) | Navy mark (dark), on cards |
 | Navy 200 `#879AB8` | Navy 500 `#2A3F6A` | 3.6:1 | ✅ UI (3:1) | Navy mark (dark), on elevated surfaces |
-| Gray 400 `#9CA3AF` | White `#FFFFFF` | 2.5:1 | ❌ Not for text | Placeholders and decorative text only |
-| Gray 400 `#9CA3AF` | Navy 500 `#2A3F6A` | 4.1:1 | ❌ Not for text | `--text-secondary` on elevated (dark): don't; use `--text-secondary-elevated` |
+| Gray 400 `#9CA3AF` | White `#FFFFFF` | 2.5:1 | ❌ Not for text | Gray 400 as light text, even placeholders: don't; use `--text-tertiary` |
+| Gray 400 `#9CA3AF` | Navy 500 `#2A3F6A` | 4.1:1 | ❌ Not for text | `--text-secondary` on elevated (dark): don't; use `--text-secondary-elevated`. `--text-tertiary` (decorative, 3:1) may sit there |
 | Navy 500 `#2A3F6A` | Navy 500 `#2A3F6A` | 1.0:1 | ❌ Not a boundary | Secondary button fill on elevated (dark): it needs its `--border-secondary` |
 | Navy 700 `#1B2A4A` | Navy 700 `#1B2A4A` | 1.0:1 | ❌ Not a mark | Navy 700 as a mark on cards (dark): use `--navy-mark`, which lifts |
 | Red 700 `#C8102E` | Navy 700 `#1B2A4A` | 2.4:1 | ❌ Not for text | Red text on navy: never |
@@ -555,7 +556,7 @@ A file input (`<input type="file">`) takes `field-file`, which draws its picker 
 | Radius | `--radius-md` |
 | Padding | 0 `--space-3` (sm: 0 `--space-2`) |
 | Font | `--text-base` Barlow 400, `--text-primary` (sm: `--text-sm`, back to `--text-base` on touch screens) |
-| Placeholder | `--text-tertiary` |
+| Placeholder | `--text-tertiary` (3:1 on the input fill; a hint, never the only label) |
 | Focus | 2px solid `--focus-ring` + `0 0 0 4px var(--focus-ring-shadow)` (§9.5) |
 | Error | 2px solid `--danger-mark` + `0 0 0 3px var(--danger-ring-shadow)`; message below in `--text-sm` `--danger-fg`, `--space-1` top margin, with an icon |
 | Disabled | `--bg-input-disabled`, `--text-disabled` |
@@ -627,6 +628,7 @@ Classes: `card`, `card-header`, `card-footer`.
 | Header | `--bg-page` background; `--text-xs` Barlow Condensed 600, uppercase, `--text-secondary`, letter-spacing `--tracking-caps` |
 | Rows | Bottom 1px `--border`; hover `--bg-hover` |
 | Cells | `--space-3` `--space-4` padding; `--text-sm` Barlow 400, `--text-primary`; numbers in JetBrains Mono 500 |
+| Empty value | `—` in `--text-secondary`, not `--text-tertiary`, which is for decoration |
 | Selected row | `--brand-surface` background + 3px `--text-brand` left border |
 | Empty state | Centered, `--text-sm` `--text-secondary`, optional 32px icon above |
 
@@ -691,7 +693,7 @@ Set it before first paint (an inline script in `<head>` or server-rendered) so t
 | Secondary text | `--text-secondary` | `#646C79` | `#9CA3AF` |
 | Secondary text on elevated surfaces | `--text-secondary-elevated` | `#646C79` | `#D1D5DB` Gray 300 |
 | Secondary text on status surfaces | `--text-secondary-on-status` | `#4B5563` Gray 650 | `#D1D5DB` Gray 300 |
-| Tertiary text | `--text-tertiary` | `#9CA3AF` | `#9CA3AF` |
+| Tertiary text | `--text-tertiary` | `#7D8696` Gray 550 | `#9CA3AF` |
 | Link / accent text | `--text-accent` | `#C8102E` Red 700 | `#F28C9A` Red 300 |
 | Link hover | `--text-brand-hover` / `--text-accent-hover` | `#4A6491` Navy 300 / `#9A0C24` Red 900 | `#C5D0E0` Navy 100 / `#FCE4E8` Red 100 |
 | Borders | `--border` | `#E5E7EB` | `rgba(255,255,255,0.10)` |
@@ -980,7 +982,7 @@ Product icons (`product-icon.svg`, a product's own `favicon.ico`) live in their 
 - ✓ Self-host the fonts; use Arial / Arial Narrow where Barlow can't load
 - ✓ Stick to the type scale (the marketing hero H1, §10, is the one size above it)
 - ✗ Don't add weights outside the type scale and component specs, essential text below 14px (screen) or 9pt (print), italics for emphasis, or gray headings
-- ✗ Don't set essential text, including timestamps, in `--text-tertiary`
+- ✗ Don't set essential text, including timestamps and empty-value markers (`—`), in `--text-tertiary`
 
 ### Layout and components
 - ✓ Use the 4px spacing scale, keep radius consistent within a component, and show loading states for async work
