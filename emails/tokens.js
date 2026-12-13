@@ -10,7 +10,7 @@ export const TOKENS = Object.freeze({
     divider: "#E5E7EB",
     textPrimary: "#111827",
     textSecondary: "#646C79",
-    textTertiary: "#9CA3AF", // placeholders and decorative text only (2.5:1); content uses textSecondary
+    textTertiary: "#7D8696", // placeholders and decorative text only (3:1); content uses textSecondary
     textBrand: "#1B2A4A",
     textInverse: "#FFFFFF",
     accent: "#C8102E",

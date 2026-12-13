@@ -77,15 +77,18 @@ const STATUSES = ["success", "warning", "danger", "info", "neutral"];
 
 // Each entry: [modes, foreground, backgrounds, minimum].
 // Exempt by decision (design-system#10), so not listed:
-// - light --text-tertiary: placeholders and decorative text only (2.5:1);
 // - --text-disabled: disabled controls are exempt from 1.4.3;
-// - --text-secondary and --text-tertiary on --bg-elevated: secondary text there is
+// - --text-secondary on --bg-elevated: secondary text there is
 //   --text-secondary-elevated (design-system#42).
+// --text-tertiary is held to 3:1, not 4.5:1, by decision (design-system#56): it is for
+// placeholders and decorative text only; empty-value markers are --text-secondary.
 const RULES = [
   [["light", "dark"], "--text-primary", [...surfaces, "--bg-elevated"], TEXT],
   [["light", "dark"], "--text-secondary", surfaces, TEXT],
   [["light", "dark"], "--text-secondary-elevated", ["--bg-elevated"], TEXT],
   [["dark"], "--text-tertiary", surfaces, TEXT],
+  // Placeholders sit on the input fill; decorative text on any surface.
+  [["light", "dark"], "--text-tertiary", [...surfaces, "--bg-elevated", "--bg-input"], UI],
   [["light", "dark"], "--text-brand", surfaces, TEXT],
   [["light", "dark"], "--text-accent", surfaces, TEXT],
   [["light", "dark"], "--text-brand-hover", surfaces, TEXT],
