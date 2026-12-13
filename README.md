@@ -5,7 +5,7 @@ The Scene Ready design system — canonical CSS tokens, brand assets, and usage 
 This package ships:
 
 - **`tokens.css`** — design tokens as CSS custom properties (primitives + semantic aliases, with built-in dark mode that follows the OS, or `data-theme` when set).
-- **`tailwind.css`** — a Tailwind CSS v4 theme that maps Tailwind's colours, fonts, sizes, radii, shadows and easing onto the tokens, so an app's utilities read `tokens.css` instead of copied values, plus the §9.2 component classes (`btn-primary`, `field-input`, `modal-panel` …).
+- **`tailwind.css`** — a Tailwind CSS v4 theme that maps Tailwind's colours, fonts, sizes, radii, shadows, easing and z-index layers onto the tokens, so an app's utilities read `tokens.css` instead of copied values, plus the §9.2 component classes (`btn-primary`, `field-input`, `modal-panel` …).
 - **`fonts/` — Barlow, Barlow Condensed and JetBrains Mono as self-hosted woff2 files with `fonts.css`. No app loads fonts from Google.
 - **`assets/`** — official logo SVGs (standard + reversed for dark backgrounds), app icon, and favicon.
 - **`BRANDING.md`** — the full design system specification (color, typography, spacing, components, accessibility).
@@ -84,6 +84,7 @@ Every mapped utility compiles to a `var()` of its token (`bg-navy-700` is `backg
 | `font-sans`, `font-condensed`, `font-mono`; `text-xs`…`text-5xl` | type tokens; each size sets its §5.3 line height (`--leading-*`) |
 | `tracking-caps`, `tracking-eyebrow` | `--tracking-*`: letter-spacing for uppercase text (Tailwind's `tracking-wide` … stay available; don't use them for caps) |
 | `rounded-none`…`rounded-full`, `shadow-sm`…`shadow-2xl`, `ease-out`, `ease-in-out` | the same names |
+| `z-dropdown`, `z-header`, `z-overlay`, `z-modal`, `z-toast` | `--z-*`: the layering order (BRANDING §9.3). A sticky, blurred or translucent top bar takes `z-header` itself, not only its menus; a second sticky bar sits below it |
 
 The semantic utilities in the middle rows switch with the theme (see [Dark mode](#dark-mode)), so components that use them need no `dark:` variants. The primitives don't switch. The theme declares the `dark:` variant with the same rule as the tokens; don't declare your own `@custom-variant dark`.
 

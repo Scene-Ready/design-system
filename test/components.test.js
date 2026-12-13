@@ -432,6 +432,24 @@ describe("component classes", () => {
     expect(decls).toContainEqual({ prop: "color", value: "var(--text-secondary-elevated)" });
   });
 
+  // BRANDING §9.3 Layering: page dropdowns under the header, the header under overlays.
+  it("exposes the z-index scale as utilities, in layering order", async () => {
+    const LAYERS = ["dropdown", "header", "overlay", "modal", "toast"];
+    const all = rules(await build(LAYERS.map((layer) => `z-${layer}`)));
+    for (const layer of LAYERS) {
+      const decls = own(all, `z-${layer}`).flatMap((r) => r.decls);
+      expect(decls, layer).toContainEqual({ prop: "z-index", value: `var(--z-${layer})` });
+    }
+    const css = readFileSync(join(root, "tokens.css"), "utf8");
+    const values = LAYERS.map((layer) => Number(css.match(new RegExp(`--z-${layer}\\s*:\\s*(\\d+)`))?.[1]));
+    expect(values.every((v, i) => Number.isInteger(v) && (i === 0 || v > values[i - 1])), String(values)).toBe(true);
+  });
+
+  it("puts a modal-backdrop on the --z-modal layer", async () => {
+    const decls = own(rules(await build(["modal-backdrop"])), "modal-backdrop").flatMap((r) => r.decls);
+    expect(decls).toContainEqual({ prop: "z-index", value: "var(--z-modal)" });
+  });
+
   it("enters a modal with fade and scale, and not under reduced motion", async () => {
     const mine = own(rules(await build(["modal-panel"])), "modal-panel");
     const plain = mine.filter((r) => !r.media.some((m) => m.startsWith("@media"))).flatMap((r) => r.decls);

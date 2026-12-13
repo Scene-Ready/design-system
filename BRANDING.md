@@ -502,7 +502,7 @@ Dark-mode status text on its surface (all ≥ 4.5:1), text on a dark hovered row
 |---|---|
 | Sidebar (collapsed) | `--sidebar-collapsed` (64px) wide, `--bg-sidebar`, icon-only nav |
 | Sidebar (expanded) | `--sidebar-width` (256px) wide, `--bg-sidebar`, icon + label nav |
-| Top bar | Remaining width, `--topbar-height` (64px) tall, `--bg-card`, bottom 1px `--border` |
+| Top bar | Remaining width, `--topbar-height` (64px) tall, `--bg-card`, bottom 1px `--border`; when sticky or translucent, positioned at `--z-header` (§9.3) |
 | Main content | `--bg-page`, `--space-6` padding |
 | Content cards | Fluid width, `--bg-card`, 1px `--border`, `--radius-lg` |
 
@@ -638,6 +638,7 @@ Classes: `modal-backdrop`, `modal-panel` (md; `modal-sm`, `modal-md`, `modal-lg`
 | Property | Value |
 |---|---|
 | Overlay | `--overlay` (black at 50%; 70% in dark mode) |
+| Layer | `modal-backdrop` at `--z-modal` (§9.3); a `<dialog>` needs none |
 | Panel | `--bg-elevated`, `--radius-xl`, `--space-6` padding, `--shadow-2xl` |
 | Max widths | `--modal-width-sm` 480px / `--modal-width-md` 640px / `--modal-width-lg` 800px |
 | Header | `--text-xl` Barlow 600, `--text-brand`, bottom 1px `--border`, `--space-4` `--space-6` padding |
@@ -668,6 +669,23 @@ Classes: `modal-backdrop`, `modal-panel` (md; `modal-sm`, `modal-md`, `modal-lg`
 - **Spacing**: 4px base: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96 (`--space-1` … `--space-24`). Use only these values for margin, padding and gap. The one exception is the badge's `3px 10px` padding (§7), which keeps a 12px label at 24px tall.
 - **Radius**: `--radius-none` (tables) · `--radius-sm` 4 (tags) · `--radius-md` 6 (sm and md buttons, inputs) · `--radius-lg` 8 (cards, lg buttons) · `--radius-xl` 12 (modals, hero) · `--radius-full` (avatars, badges and other pills). Don't mix rounded and sharp corners within one card.
 - **Shadow**: `--shadow-sm` → `--shadow-2xl`. In dark mode surfaces get lighter as they rise (page Navy 900 → card Navy 700 → elevated Navy 500), and shadows deepen.
+
+#### Layering
+One z-index order for every app, lowest first. Use the tokens, never literal numbers.
+
+| Token | Utility | Value | For |
+|---|---|---|---|
+| `--z-dropdown` | `z-dropdown` | 10 | Menus, pickers and popovers in page content |
+| `--z-header` | `z-header` | 20 | The top bar: page dropdowns scroll under it |
+| `--z-overlay` | `z-overlay` | 30 | Drawer and mobile-sidebar backdrops (`--overlay`) drawn as a sibling of their panel |
+| `--z-modal` | `z-modal` | 40 | Drawers, the mobile sidebar, and `modal-backdrop`, which wraps its panel and so takes the panel's layer |
+| `--z-toast` | `z-toast` | 50 | Toasts |
+
+**Give the top bar a z-index itself, not only its menus.** A sticky or fixed top bar, or one with `backdrop-filter` (a blurred bar), `opacity` below 1, `transform` or `filter`, is its own stacking context: its children's z-index only orders them inside it. With no z-index of its own the bar sits at level 0, and any positioned content later on the page (a `relative` card) paints over its open menu. A blurred dark bar shows the bug even where the light bar doesn't. So position the bar at `--z-header` (`sticky top-0 z-header`); a menu inside it then needs no layer token.
+
+A second sticky bar (tabs, a table toolbar) sits below the top bar, at `--z-dropdown` or between the two (`z-[calc(var(--z-header)-5)]`): at the same level, the later bar paints over the top bar's menus. Any other layer of an app's own goes between two steps the same way.
+
+A `<dialog>` opened with `showModal()`, and a `popover`, sit in the browser's top layer, above every z-index, and need none. A toast that has to show over an open `<dialog>` uses `popover="manual"` too.
 
 ### 9.4 Dark mode
 Dark mode is a first-class requirement, not an option: it's what crews use in apparatus cabs, command posts and at night.
@@ -928,7 +946,7 @@ Apps on Tailwind import the shared theme after the tokens and keep no brand valu
 @import "@scene-ready/design-system/tailwind.css";
 ```
 
-The theme maps Tailwind's colors (`navy-*`, `red-*`, `gray-*`, status tones and the semantic aliases as `bg-page`, `text-primary`, `text-secondary-elevated`, `text-secondary-on-status`, `text-success-fg`, `bg-danger-surface`, `text-accent-fg` …), fonts, sizes, radii, shadows and easing onto the token variables. The theme also declares the `dark:` variant (§9.4), so apps declare none, and defines the §9.2 component classes (`btn-primary`, `field-input`, `modal-panel` …). The red and gray scales replace Tailwind's. For red text use `text-accent-fg`, not `text-accent` (the fill, Red 700 in both modes). See the [README](./README.md#tailwind) for the full mapping.
+The theme maps Tailwind's colors (`navy-*`, `red-*`, `gray-*`, status tones and the semantic aliases as `bg-page`, `text-primary`, `text-secondary-elevated`, `text-secondary-on-status`, `text-success-fg`, `bg-danger-surface`, `text-accent-fg` …), fonts, sizes, radii, shadows, easing and z-index (`z-dropdown` … `z-toast`, §9.3) onto the token variables. The theme also declares the `dark:` variant (§9.4), so apps declare none, and defines the §9.2 component classes (`btn-primary`, `field-input`, `modal-panel` …). The red and gray scales replace Tailwind's. For red text use `text-accent-fg`, not `text-accent` (the fill, Red 700 in both modes). See the [README](./README.md#tailwind) for the full mapping.
 
 ### 15.3 Changing a token
 Update `tokens.css` (dark values in `[data-theme='dark']` only, then `npm run sync-dark` to regenerate the OS-following copy), any table here that quotes the value, `tailwind.css` (if a token is added, renamed or removed) and `emails/tokens.js` (email clients can't read CSS variables). Then run `npm run check`, which fails if the two dark copies differ, on a theme reference to a missing token, on a token pairing below its contrast minimum in either mode, or on a ratio in §8 that doesn't match its colors. Bump `version` in `package.json`; merging to `main` tags and releases it. Apps bump their pin by hand.

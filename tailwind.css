@@ -13,7 +13,8 @@
  * var(--navy-700)), so var(--color-…) in arbitrary values keeps working. Fonts,
  * sizes, radii, shadows and easing are `reference`: their Tailwind names are the
  * token names (--shadow-md, --radius-lg, --font-sans …), and emitting them
- * would make each refer to itself.
+ * would make each refer to itself. The z-index layers share that block: Tailwind
+ * reads --z-index-*, so z-header is var(--z-header).
  *
  * The red and gray scales replace Tailwind's: only the brand steps exist, so
  * bg-red-600 or text-gray-450 produces no CSS. Tailwind's other palettes
@@ -223,6 +224,13 @@
 
   --ease-out: var(--ease-out);
   --ease-in-out: var(--ease-in-out);
+
+  /* Layering (BRANDING §9.3): z-dropdown, z-header, z-overlay, z-modal, z-toast. */
+  --z-index-dropdown: var(--z-dropdown);
+  --z-index-header: var(--z-header);
+  --z-index-overlay: var(--z-overlay);
+  --z-index-modal: var(--z-modal);
+  --z-index-toast: var(--z-toast);
 }
 
 /* ---------- Components (BRANDING.md §9.2) ----------
@@ -782,6 +790,7 @@
 @utility modal-backdrop {
   position: fixed;
   inset: 0;
+  z-index: var(--z-modal);
   display: flex;
   align-items: center;
   justify-content: center;

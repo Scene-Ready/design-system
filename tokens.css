@@ -149,6 +149,14 @@
   --modal-width-md:    640px;
   --modal-width-lg:    800px;
 
+  /* Layering (BRANDING §9.3): one z-index order for every app. Steps of 10 leave
+     room for an app's own layer between two. */
+  --z-dropdown: 10;   /* menus, pickers and popovers in page content */
+  --z-header:   20;   /* the top bar: positioned, so its own menus ride above content */
+  --z-overlay:  30;   /* drawer and mobile-sidebar backdrops */
+  --z-modal:    40;   /* drawers, the mobile sidebar, modal-backdrop */
+  --z-toast:    50;
+
   /* ---------- SEMANTIC ALIASES (light mode defaults) ---------- */
 
   /* Native controls (date pickers, selects, checkboxes, scrollbars) */
