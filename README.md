@@ -81,6 +81,7 @@ Every mapped utility compiles to a `var()` of its token (`bg-navy-700` is `backg
 | `success-fg`, `success-surface`, `success-mark` (and `warning`, `danger`, `info`, `neutral`) | mode-aware status: text, tint, and dots/bars/icons |
 | `brand-surface`, `brand-mark` | the Brand status (ON SCENE): `bg-brand-surface text-brand`, dot `bg-brand-mark` |
 | `navy-mark` | `--navy-mark`: brand marks with no status (progress bars, timeline dots and rails, step indicators): `bg-navy-mark`, `border-navy-mark`. Navy 700, Navy 200 in dark. Not `bg-brand` (a text colour, white in dark) and not `brand-mark` (the red ON SCENE dot) |
+| `chart-1`, `chart-2`, `chart-3`, `chart-highlight` | `--chart-*`: chart series in order, and the one highlighted series (BRANDING §6): `bg-chart-1`, `fill-chart-2`, `stroke-chart-highlight` |
 | `font-sans`, `font-condensed`, `font-mono`; `text-xs`…`text-5xl` | type tokens; each size sets its §5.3 line height (`--leading-*`) |
 | `tracking-caps`, `tracking-eyebrow` | `--tracking-*`: letter-spacing for uppercase text (Tailwind's `tracking-wide` … stay available; don't use them for caps) |
 | `rounded-none`…`rounded-full`, `shadow-sm`…`shadow-2xl`, `ease-out`, `ease-in-out` | the same names |
@@ -234,6 +235,17 @@ Available files in `assets/`:
 - `scene-ready-favicon.svg` / `favicon.ico`: favicon
 
 Use `-reversed` variants on dark backgrounds.
+
+### Infographics
+
+Social post graphics and web infographics are HTML canvases styled by `infographics.css` and rendered to PNG (BRANDING.md §15). Copy [`infographics/template.html`](./infographics/template.html) next to where the PNG should live, write the canvas, then render:
+
+```sh
+npm i -D playwright && npx playwright install chromium   # once
+npx scene-ready-infographic infographics/volunteer-hours/index.html
+```
+
+Each `<section class="ig ig--square" id="…" data-alt="…">` in the file becomes `<id>.png` and `<id>.alt.txt` beside it (`--out <dir>` to change; `--scale 2` for web; `--only <id>` for one canvas). The renderer serves this package at `/ds/` and the source's folder at `/`, blocks the network, and refuses a canvas that overflows, sets text under 24px, uses an unshipped font weight, has more than one highlight, or shows data without a source. [`infographics/examples.html`](./infographics/examples.html) shows every pattern; `npm run render-examples` renders it to `.infographics/`.
 
 ### Themed emails
 

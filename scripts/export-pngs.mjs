@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Exports the PNG brandmarks email needs (BRANDING.md §16): the parent lockup,
+// Exports the PNG brandmarks email needs (BRANDING.md §17): the parent lockup,
 // light and reversed, at 480×240, which is 2× the 240px email header. Email
 // clients such as Gmail and Outlook's Word renderer don't show SVG images.
 // Rerun after changing either brandmark SVG: `npm run export-pngs`.

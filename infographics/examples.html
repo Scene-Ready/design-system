@@ -1,0 +1,212 @@
+<!doctype html>
+<!-- Every infographic pattern, light and dark. The data is made up: these canvases show
+     layout, not facts. Render: npm run render-examples (writes to a scratch folder). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Scene Ready infographic patterns</title>
+  <link rel="stylesheet" href="/ds/tokens.css">
+  <link rel="stylesheet" href="/ds/fonts/fonts.css">
+  <link rel="stylesheet" href="/ds/infographics/infographics.css">
+</head>
+<body>
+
+<!-- Hero stat, dark square -->
+<section class="ig ig--square" id="hero-stat" data-theme="dark"
+         data-alt="Example: 7 in 10 crews in the sample still track certifications on paper.">
+  <header class="ig-header">
+    <p class="ig-eyebrow">Example · Hero stat</p>
+    <h1 class="ig-title">Most crews still track certs on paper</h1>
+    <span class="ig-rule"></span>
+  </header>
+  <div class="ig-body">
+    <div class="ig-stat ig-stat--hero">
+      <span class="ig-stat-value">7 in 10</span>
+      <span class="ig-stat-label">crews in the sample keep certification records in binders or spreadsheets</span>
+    </div>
+  </div>
+  <footer class="ig-footer">
+    <span class="ig-source">Source: example data</span>
+    <span class="ig-url">sceneready.tech</span>
+    <span class="ig-mark" role="img" aria-label="Scene Ready"></span>
+  </footer>
+</section>
+
+<!-- Stat grid, light portrait -->
+<section class="ig ig--portrait" id="stat-grid"
+         data-alt="Example: a volunteer department's year in numbers. 412 calls, 38 members, 1,260 training hours, 6 apparatus.">
+  <header class="ig-header">
+    <p class="ig-eyebrow">Example · Stat grid</p>
+    <h1 class="ig-title">A volunteer department's year in numbers</h1>
+    <span class="ig-rule"></span>
+  </header>
+  <div class="ig-body">
+    <div class="ig-stats">
+      <div class="ig-stat"><span class="ig-stat-value">412</span><span class="ig-stat-label">calls answered</span></div>
+      <div class="ig-stat"><span class="ig-stat-value">38</span><span class="ig-stat-label">active members</span></div>
+      <div class="ig-stat ig-stat--highlight"><span class="ig-stat-value">1,260</span><span class="ig-stat-label">training hours logged</span></div>
+      <div class="ig-stat"><span class="ig-stat-value">6</span><span class="ig-stat-label">apparatus in service</span></div>
+    </div>
+  </div>
+  <footer class="ig-footer">
+    <span class="ig-source">Source: example data</span>
+    <span class="ig-url">sceneready.tech</span>
+    <span class="ig-mark" role="img" aria-label="Scene Ready"></span>
+  </footer>
+</section>
+
+<!-- Bar chart, light square -->
+<section class="ig ig--square" id="bars"
+         data-alt="Example bar chart: where training hours go. Rope rescue 42 hours, EMS continuing education 36, pump operations 24, water rescue 18.">
+  <header class="ig-header">
+    <p class="ig-eyebrow">Example · Bar chart</p>
+    <h1 class="ig-title">Where training hours go</h1>
+  </header>
+  <div class="ig-body">
+    <ol class="ig-bars">
+      <li class="ig-bar ig-bar--highlight" style="--value: 100"><span class="ig-bar-label">Rope rescue</span><span class="ig-bar-value">42 h</span><span class="ig-bar-track"><span class="ig-bar-fill"></span></span></li>
+      <li class="ig-bar" style="--value: 85.7"><span class="ig-bar-label">EMS continuing education</span><span class="ig-bar-value">36 h</span><span class="ig-bar-track"><span class="ig-bar-fill"></span></span></li>
+      <li class="ig-bar" style="--value: 57.1"><span class="ig-bar-label">Pump operations</span><span class="ig-bar-value">24 h</span><span class="ig-bar-track"><span class="ig-bar-fill"></span></span></li>
+      <li class="ig-bar" style="--value: 42.9"><span class="ig-bar-label">Water rescue</span><span class="ig-bar-value">18 h</span><span class="ig-bar-track"><span class="ig-bar-fill"></span></span></li>
+    </ol>
+  </div>
+  <footer class="ig-footer">
+    <span class="ig-source">Source: example data, hours per member per year</span>
+    <span class="ig-url">sceneready.tech</span>
+    <span class="ig-mark" role="img" aria-label="Scene Ready"></span>
+  </footer>
+</section>
+
+<!-- Bar chart, dark square (same data, chart series ladder) -->
+<section class="ig ig--square" id="bars-dark" data-theme="dark"
+         data-alt="Example bar chart in three series: response times by shift. Days 6 minutes, evenings 8, nights 11.">
+  <header class="ig-header">
+    <p class="ig-eyebrow">Example · Series</p>
+    <h1 class="ig-title">Response time by shift</h1>
+  </header>
+  <div class="ig-body">
+    <ol class="ig-bars">
+      <li class="ig-bar" style="--value: 54.5"><span class="ig-bar-label">Days</span><span class="ig-bar-value">6 min</span><span class="ig-bar-track"><span class="ig-bar-fill"></span></span></li>
+      <li class="ig-bar ig-bar--2" style="--value: 72.7"><span class="ig-bar-label">Evenings</span><span class="ig-bar-value">8 min</span><span class="ig-bar-track"><span class="ig-bar-fill"></span></span></li>
+      <li class="ig-bar ig-bar--3" style="--value: 100"><span class="ig-bar-label">Nights</span><span class="ig-bar-value">11 min</span><span class="ig-bar-track"><span class="ig-bar-fill"></span></span></li>
+    </ol>
+  </div>
+  <footer class="ig-footer">
+    <span class="ig-source">Source: example data, median turnout to arrival</span>
+    <span class="ig-url">sceneready.tech</span>
+    <span class="ig-mark" role="img" aria-label="Scene Ready"></span>
+  </footer>
+</section>
+
+<!-- Steps, light portrait -->
+<section class="ig ig--portrait" id="steps"
+         data-alt="Example process: four steps to a rope system safety check. Build, check every connection, load test, then a second set of eyes.">
+  <header class="ig-header">
+    <p class="ig-eyebrow">Example · Process</p>
+    <h1 class="ig-title">Four checks before you go over the edge</h1>
+    <span class="ig-rule"></span>
+  </header>
+  <div class="ig-body">
+    <ol class="ig-steps">
+      <li><span class="ig-step-title">Build</span>Rig to the plan the whole team briefed.</li>
+      <li><span class="ig-step-title">Check every connection</span>Gates closed and locked, knots dressed and backed up.</li>
+      <li><span class="ig-step-title">Load test</span>Weight the system before anyone trusts it.</li>
+      <li class="ig-step--highlight"><span class="ig-step-title">Second set of eyes</span>A rigger who didn't build it checks it, out loud.</li>
+    </ol>
+  </div>
+  <footer class="ig-footer">
+    <span class="ig-source">Example content, not a training standard</span>
+    <span class="ig-url">sceneready.tech</span>
+    <span class="ig-mark" role="img" aria-label="Scene Ready"></span>
+  </footer>
+</section>
+
+<!-- Comparison, dark landscape -->
+<section class="ig ig--landscape" id="compare" data-theme="dark"
+         data-alt="Example comparison: paper roster versus live roster. Paper is updated weekly and called around for; live updates as members sign on.">
+  <header class="ig-header">
+    <p class="ig-eyebrow">Example · Comparison</p>
+    <h1 class="ig-title">Know who's coming before the tones drop</h1>
+  </header>
+  <div class="ig-body">
+    <div class="ig-compare">
+      <div class="ig-panel"><span class="ig-label">Paper roster</span><p class="ig-text">Updated weekly. Officers call around to find a crew.</p></div>
+      <div class="ig-panel ig-panel--highlight"><span class="ig-label">Live roster</span><p class="ig-text">Updates as members sign on. The crew is on screen.</p></div>
+    </div>
+  </div>
+  <footer class="ig-footer">
+    <span class="ig-source">Example content</span>
+    <span class="ig-url">sceneready.tech</span>
+    <span class="ig-mark" role="img" aria-label="Scene Ready"></span>
+  </footer>
+</section>
+
+<!-- Icon list and statuses, light square -->
+<section class="ig ig--square" id="icon-list"
+         data-alt="Example checklist: apparatus status at shift change. Engine 1 in service, Rescue 2 maintenance due, Tanker 3 out of service.">
+  <header class="ig-header">
+    <p class="ig-eyebrow">Example · Status list</p>
+    <h1 class="ig-title">Apparatus at shift change</h1>
+  </header>
+  <div class="ig-body">
+    <ul class="ig-list">
+      <li>
+        <svg class="ig-icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+        <div><p class="ig-step-title">Engine 1</p><span class="ig-status ig-status--success">In service</span></div>
+      </li>
+      <li>
+        <svg class="ig-icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+        <div><p class="ig-step-title">Rescue 2</p><span class="ig-status ig-status--warning">Maintenance due</span></div>
+      </li>
+      <li>
+        <svg class="ig-icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+        <div><p class="ig-step-title">Tanker 3</p><span class="ig-status ig-status--danger">Out of service</span></div>
+      </li>
+    </ul>
+  </div>
+  <footer class="ig-footer">
+    <span class="ig-source">Example content</span>
+    <span class="ig-url">sceneready.tech</span>
+    <span class="ig-mark" role="img" aria-label="Scene Ready"></span>
+  </footer>
+</section>
+
+<!-- Timeline, dark story -->
+<section class="ig ig--story" id="timeline" data-theme="dark"
+         data-alt="Example timeline of a structure fire call: 0214 page, 0217 first unit en route, 0223 on scene, 0251 under control.">
+  <header class="ig-header">
+    <p class="ig-eyebrow">Example · Timeline</p>
+    <h1 class="ig-title">Thirty-seven minutes, page to under control</h1>
+    <span class="ig-rule"></span>
+  </header>
+  <div class="ig-body">
+    <ol class="ig-timeline">
+      <li><span class="ig-time">02:14</span>Page goes out</li>
+      <li><span class="ig-time">02:17</span>First unit en route</li>
+      <li class="ig-step--highlight"><span class="ig-time">02:23</span>On scene, command established</li>
+      <li><span class="ig-time">02:51</span>Fire under control</li>
+    </ol>
+    <blockquote class="ig-quote">Everyone knew their assignment before they reached the station.<cite>Example quote</cite></blockquote>
+  </div>
+  <footer class="ig-footer">
+    <span class="ig-source">Example content</span>
+    <span class="ig-url">sceneready.tech</span>
+    <span class="ig-mark" role="img" aria-label="Scene Ready"></span>
+  </footer>
+</section>
+
+<!-- Link preview, dark og -->
+<section class="ig ig--og" id="og" data-theme="dark"
+         data-alt="Scene Ready: scheduling built for volunteer crews.">
+  <div class="ig-body">
+    <p class="ig-eyebrow">Example · Link preview</p>
+    <h1 class="ig-title">Scheduling built for <span class="ig-accent">volunteer</span> crews</h1>
+  </div>
+  <footer class="ig-footer">
+    <span class="ig-url">sceneready.tech</span>
+    <span class="ig-mark" role="img" aria-label="Scene Ready"></span>
+  </footer>
+</section>
+
+</body>
+</html>

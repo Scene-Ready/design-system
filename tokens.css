@@ -235,6 +235,14 @@
   /* Navy mark: non-status brand marks (progress bars, timeline dots and rails, step
      indicators). Not a status: the ON SCENE dot is --brand-mark. */
   --navy-mark: var(--navy-700);
+
+  /* Chart series (BRANDING §6): bars, lines and dots in charts and infographics, in this
+     order. Non-text marks: 3:1 on the page and card in both modes. --chart-highlight
+     marks the one series or value the chart is about; never a status. */
+  --chart-1:         var(--navy-700);
+  --chart-2:         var(--navy-300);
+  --chart-3:         var(--gray-550);   /* Gray 400 is 2.5:1 on white */
+  --chart-highlight: var(--red-700);
 }
 
 [data-theme='dark'] {
@@ -309,6 +317,13 @@
 
   /* Navy mark: Navy 700 vanishes on Navy 700 cards; Navy 200 is 3:1 on a hovered elevated row */
   --navy-mark: var(--navy-200);
+
+  /* Chart series lift to a light-to-mid ladder: Navy 300 is 2.4:1 on Navy 700. The
+     highlight is Red 500, the decorative red for dark backgrounds (3.4:1 on Navy 700). */
+  --chart-1:         var(--navy-100);
+  --chart-2:         var(--navy-200);
+  --chart-3:         var(--gray-550);
+  --chart-highlight: var(--red-500);
 
   /* Heavier shadows in dark mode for visible depth */
   --shadow-sm:  0 1px 2px rgba(0, 0, 0, 0.30);
@@ -392,6 +407,13 @@
 
     /* Navy mark: Navy 700 vanishes on Navy 700 cards; Navy 200 is 3:1 on a hovered elevated row */
     --navy-mark: var(--navy-200);
+
+    /* Chart series lift to a light-to-mid ladder: Navy 300 is 2.4:1 on Navy 700. The
+       highlight is Red 500, the decorative red for dark backgrounds (3.4:1 on Navy 700). */
+    --chart-1:         var(--navy-100);
+    --chart-2:         var(--navy-200);
+    --chart-3:         var(--gray-550);
+    --chart-highlight: var(--red-500);
 
     /* Heavier shadows in dark mode for visible depth */
     --shadow-sm:  0 1px 2px rgba(0, 0, 0, 0.30);

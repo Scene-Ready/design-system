@@ -145,6 +145,9 @@ const RULES = [
   // The navy mark (progress bars, timeline dots and rails, step indicators) is non-text:
   // 3:1 on every surface, plain or hovered (design-system#49).
   [["light", "dark"], "--navy-mark", [...surfaces, "--bg-elevated", ...hovered(...surfaces, "--bg-elevated")], UI],
+  // Chart series and the highlight are non-text marks: 3:1 on the page and card, where
+  // charts and infographic panels sit (§6, §15).
+  ...["--chart-1", "--chart-2", "--chart-3", "--chart-highlight"].map((c) => [["light", "dark"], c, surfaces, UI]),
 ];
 
 // A filled control's boundary (WCAG 1.4.11): its border where it has one, else its fill,

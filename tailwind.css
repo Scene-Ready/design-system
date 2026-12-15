@@ -173,6 +173,12 @@
      (bg-navy-mark, border-navy-mark). Navy 700, lifting to Navy 200 in dark. Never
      bg-brand: that is text-brand's colour, white in dark. */
   --color-navy-mark: var(--navy-mark);
+  /* Chart series in order, and the one highlighted series (BRANDING §6):
+     bg-chart-1, stroke-chart-highlight, fill-chart-2 … */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-highlight: var(--chart-highlight);
 }
 
 @theme inline reference {

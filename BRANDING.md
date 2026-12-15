@@ -27,11 +27,12 @@
 12. [Printed Documents](#12-printed-documents)
 13. [Presentations](#13-presentations)
 14. [Social Media & Avatars](#14-social-media--avatars)
+15. [Infographics](#15-infographics)
 
 **Part 3 — Reference**
-15. [Design Tokens](#15-design-tokens)
-16. [Asset Inventory](#16-asset-inventory)
-17. [Do's and Don'ts](#17-dos-and-donts)
+16. [Design Tokens](#16-design-tokens)
+17. [Asset Inventory](#17-asset-inventory)
+18. [Do's and Don'ts](#18-dos-and-donts)
 
 ---
 
@@ -352,7 +353,8 @@ The Maltese cross and Star of Life are widely used community symbols, but specif
 
 ### Illustration and diagrams
 - Build flat, geometric line illustrations from the brand palette: navy lines, a single red accent, gray fills.
-- Chart series order: Navy 700 → Navy 300 → Gray 400 → Red 700 (highlight series only). Use semantic colors only when the chart shows status.
+- Chart series take `--chart-1` → `--chart-2` → `--chart-3` (Navy 700, Navy 300, Gray 550; in dark mode Navy 100, Navy 200, Gray 550), and `--chart-highlight` (Red 700; Red 500 in dark) marks the one series or value the chart is about. All four are 3:1 on the page and card in both modes. Label series directly rather than with a legend. Use semantic colors only when the chart shows status.
+- Infographics have their own spec, stylesheet and renderer: §15.
 
 ---
 
@@ -902,7 +904,7 @@ Heading 1: 20pt bold Navy `#1B2A4A`, 18pt space before. Heading 2: 14pt bold Nav
 | Title slide | Navy 900 background; reversed lockup top left or centered; title Barlow 700 40–48pt white; subtitle 20pt Gray 300; 4pt × 80px Red 700 rule |
 | Section divider | Navy 700 background; eyebrow in Barlow Condensed, Red 300; section title 36pt white |
 | Content slide | White background; title 28–32pt Navy 700 top left; body **≥ 18pt** Gray 900; icon mark 24px bottom right or slide number 12pt Gray 600 |
-| Data | Chart palette from §6. Highlight one series in Red 700 and keep the rest navy and gray |
+| Data | Chart palette from §6. Highlight one series in Red 700 and keep the rest navy and gray. A slide that is one number or one chart can be an infographic canvas (`ig--landscape`, §15) |
 | Limits | One idea per slide, no more than 6 bullets, no clip art, no transitions beyond a fade |
 
 ---
@@ -914,17 +916,106 @@ Heading 1: 20pt bold Navy `#1B2A4A`, 18pt space before. Heading 2: 14pt bold Nav
 | Profile avatar | `social/avatar-400.png` (or `-1080` where a platform takes larger): the favicon's chevrons on a full Navy 700 square, so a circle crop matches the disc and a square or rounded crop shows no corners |
 | App store / PWA icon | `scene-ready-appicon.svg` at 512, 192, 180, 128 |
 | Cover / banner | Navy 900 background or dark-overlay photo, reversed lockup, tagline. Keep key content inside the platform's safe area (centered ~60%). Ready-made: `social/banner-x.png` 1500×500, `banner-linkedin-company.png` 1128×191, `banner-linkedin-profile.png` 1584×396, `banner-facebook.png` 1640×624, `banner-youtube.png` 2560×1440 (lockup inside the 1546×423 safe area), `banner-discord.png` 960×540 (large lockup below centre: Discord shows the banner about 240px wide, under the server name) |
-| Post graphics | 1080×1080 or 1080×1350. White or navy background, one headline in Barlow 700, one red accent, icon mark in a bottom corner at ≥ 48px |
+| Post graphics | 1080×1080 or 1080×1350. Light or navy background, one headline in Barlow 700, one red accent, icon mark in a bottom corner at ≥ 48px. Build them as infographic canvases (§15), which hold these rules, whether or not the post carries data |
 | Link previews (OG) | 1200×630. Navy 900 background, reversed lockup or icon left, page title 56–64px white. `social/og-default.png` is the lockup alone, for pages with no title image of their own |
 | Copy | Voice rules from §2. Tag agencies only with permission. No real-incident imagery without consent |
 
 ---
 
+## 15. Infographics
+
+An infographic makes one point (a number, a comparison, a process) that a reader gets in the two seconds it holds their eye in a feed, and can check afterwards. It covers social post graphics (§14), carousels, link previews that carry data, and graphics in web pages (§10).
+
+### 15.1 Build from the package
+
+Every infographic is an HTML page styled by [`infographics/infographics.css`](./infographics/infographics.css) and rendered to PNG by `scene-ready-infographic`. The stylesheet is built only from tokens, so a canvas follows the brand, and its dark theme, the way an app does; the renderer checks each canvas against the rules below before it writes a file. Start from [`infographics/template.html`](./infographics/template.html). [`infographics/examples.html`](./infographics/examples.html) shows every pattern in both themes (`npm run render-examples`). Don't draw infographics in a design tool with hand-picked values: they drift from the tokens and skip the checks.
+
+### 15.2 Canvases
+
+One canvas is one `<section class="ig ig--<size>" id="…" data-alt="…">`. A file can hold several: the slides of a carousel, or one graphic at several sizes.
+
+| Class | Pixels | Use |
+|---|---|---|
+| `ig--square` | 1080×1080 | Feed post: Instagram, Facebook, LinkedIn |
+| `ig--portrait` | 1080×1350 | Feed post with more room (4:5), carousel slides |
+| `ig--story` | 1080×1920 | Stories and reels covers. The top and bottom 250px stay clear of the app's own UI |
+| `ig--landscape` | 1200×675 | X and LinkedIn posts, inline web graphics (16:9) |
+| `ig--og` | 1200×630 | Link preview for a page that leads with a number (§14) |
+| `ig--article` | 1200 wide, height from content | Long web graphics in a page; render at `--scale 2` |
+
+**Theme.** A canvas is light (Gray 50, with white panels) unless it carries `data-theme="dark"` (Navy 900, with Navy 700 panels). Both use the same classes; the semantic aliases switch. Keep one theme across a carousel.
+
+### 15.3 Type on a canvas
+
+Canvas sizes are canvas pixels, not screen pixels: a 1080px post shows about 400px wide on a phone, so everything is set larger than the screen scale (§5.3). The scale lives in `infographics.css` as `--ig-text-*`; use those, not your own sizes.
+
+| Token | Size | Use |
+|---|---|---|
+| `--ig-text-display` | 220px (160px on `landscape`, `og`) | The one hero number, Barlow 800 |
+| `--ig-text-stat` | 112px (96px) | A number in a stat grid, Barlow 800 |
+| `--ig-text-title` | 72px (64px) | The headline, Barlow 700 |
+| `--ig-text-lead` | 40px | Dek, step titles, quotes |
+| `--ig-text-body` | 32px | Body, list items, bar labels and values |
+| `--ig-text-label` | 28px | Condensed caps: eyebrow, panel labels, statuses, the site name |
+| `--ig-text-caption` | 24px | Source line. **The floor: no text on a canvas is smaller** |
+
+Numbers set in Barlow use tabular lining figures; times in a timeline use JetBrains Mono. The rules of §5.5 hold: no italics, caps always tracked, headings never gray.
+
+### 15.4 Anatomy
+
+| Part | Holds |
+|---|---|
+| Header `.ig-header` | Eyebrow (topic, in red caps), the headline (`.ig-title`, ten words or fewer, stating the point rather than the topic: "Most crews still track certs on paper", not "Certification tracking"), and optionally the accent rule (`.ig-rule`) or a one-sentence dek (`.ig-dek`) |
+| Body `.ig-body` | One pattern from §15.5. Two at most, when the second supports the first (a timeline and a quote) |
+| Footer `.ig-footer` | Source line (`.ig-source`), `sceneready.tech` (`.ig-url`) and the icon mark (`.ig-mark`, which reverses on a dark canvas). Every canvas has one |
+
+### 15.5 Patterns
+
+| Pattern | Markup | Use when | Limits |
+|---|---|---|---|
+| Hero stat | `.ig-stat.ig-stat--hero` | One number is the story | One per canvas |
+| Stat grid | `.ig-stats` of `.ig-stat` | A few numbers that belong together | 2–4 stats; `--ig-cols` sets columns |
+| Bar chart | `.ig-bars` of `.ig-bar` | Comparing amounts across categories | 2–6 bars, direct labels, sorted largest first unless the order means something (time, rank) |
+| Steps | `.ig-steps` | A process or checklist in order | 3–5 steps |
+| Comparison | `.ig-compare` of `.ig-panel` | Before and after, this or that | 2 columns (3 on `landscape`) |
+| Icon list | `.ig-list` with `.ig-icon` | Parallel items that each need a word of explanation | 3–4 items; Lucide icons (§6) inlined with `stroke="currentColor"` |
+| Timeline | `.ig-timeline` | Events in time | 3–6 events |
+| Quote | `.ig-quote` with `<cite>` | A crew member's words, with permission | One quote, 25 words or fewer |
+| Status | `.ig-status--success` … `--neutral` | Only when the graphic shows a status (§7) | Paired with its text label, as everywhere |
+
+**Charts.** Bars start at zero and are labelled directly: no legend, no gridlines, no axis to read. A bar's `--value` is its length as a percentage of the longest bar the chart could show (value ÷ max × 100). No pie or donut charts, 3D, dual axes or chart junk: use a stat grid or a bar chart instead.
+
+### 15.6 Color
+
+- Chart series use `--chart-1`, `--chart-2`, `--chart-3` in that order (§6), and `--chart-highlight` marks the one series or value the graphic is about. They lift in dark mode like any mark.
+- **One highlight per canvas**: a red word in the headline (`.ig-accent`), a red stat, bar, step, timeline event or panel rule. Red carries the point; when everything is red, nothing is.
+- Status colors only for status (§4.3), and the proportions of §4.4 still hold: navy and gray carry the canvas, red is the accent.
+
+### 15.7 Words, data and alt text
+
+- **Short.** Aim for 60 words or fewer on a square or landscape canvas; the renderer warns above 90. Cut words before shrinking type, and split into a carousel before cramming.
+- **Sourced.** Every number names its source in the footer: publisher, title, year ("NFPA, U.S. Fire Department Profile, 2024"). Our own product data says so and gives the base ("Scene Ready platform data, 2026, 140 departments"). Round to what the source supports; don't add precision it lacks. A canvas without data may use the source line for a short note or leave it empty.
+- **Honest.** No real-incident imagery, identifiable patients or exploited tragedy (§6), and no agency names, patches or unit numbers without permission. Illustrative numbers are labelled as examples on the canvas.
+- **Voice.** §2: the crew's own terms, active voice, no hype.
+- **Alt text.** `data-alt` holds what a reader who can't see the image needs: the point and every number on it, in one or two sentences. The renderer writes it to `<id>.alt.txt`; post it with the image, and use it as the `alt` of the `<img>` on the web.
+
+### 15.8 Render
+
+```sh
+npx scene-ready-infographic path/to/infographic.html [--out <dir>] [--scale 2] [--only <id>]
+```
+
+It needs Playwright with Chromium (`npm i -D playwright && npx playwright install chromium`), serves `@scene-ready/design-system` at `/ds/` and the source's own folder at `/`, and blocks the network, so a render is the same on every machine. Each canvas becomes `<id>.png` and `<id>.alt.txt`. Render social canvases at the default `--scale 1` (platforms want the exact size) and web canvases at `--scale 2`.
+
+A canvas fails, and nothing is written for it, when it has no `id` or `data-alt`, no size class, content that spills out of its section or the canvas's padding, text under 24px, a font weight the package doesn't ship, more than one highlight, data without a source line, or no footer mark.
+
+---
+
 # Part 3 — Reference
 
-## 15. Design Tokens
+## 16. Design Tokens
 
-### 15.1 CSS custom properties
+### 16.1 CSS custom properties
 The canonical definitions live in [`tokens.css`](./tokens.css): primitives (`--navy-700`, `--gray-50`, `--space-4` …) and semantic aliases (`--bg-page`, `--text-primary`, `--border`, `--accent`, `--focus-ring`, `--success-fg` …) that follow the OS color scheme unless `data-theme` sets one (§9.4). Prefer the aliases whenever a value should change between modes; use primitives only when it shouldn't.
 
 Install the package from a pinned tag and import the tokens once at the application root, before any component styles:
@@ -937,7 +1028,7 @@ Install the package from a pinned tag and import the tokens once at the applicat
 @import "@scene-ready/design-system/tokens.css";
 ```
 
-### 15.2 Tailwind CSS v4
+### 16.2 Tailwind CSS v4
 Apps on Tailwind import the shared theme after the tokens and keep no brand values of their own:
 
 ```css
@@ -948,12 +1039,12 @@ Apps on Tailwind import the shared theme after the tokens and keep no brand valu
 
 The theme maps Tailwind's colors (`navy-*`, `red-*`, `gray-*`, status tones and the semantic aliases as `bg-page`, `text-primary`, `text-secondary-elevated`, `text-secondary-on-status`, `text-success-fg`, `bg-danger-surface`, `text-accent-fg` …), fonts, sizes, radii, shadows, easing and z-index (`z-dropdown` … `z-toast`, §9.3) onto the token variables. The theme also declares the `dark:` variant (§9.4), so apps declare none, and defines the §9.2 component classes (`btn-primary`, `field-input`, `modal-panel` …). The red and gray scales replace Tailwind's. For red text use `text-accent-fg`, not `text-accent` (the fill, Red 700 in both modes). See the [README](./README.md#tailwind) for the full mapping.
 
-### 15.3 Changing a token
+### 16.3 Changing a token
 Update `tokens.css` (dark values in `[data-theme='dark']` only, then `npm run sync-dark` to regenerate the OS-following copy), any table here that quotes the value, `tailwind.css` (if a token is added, renamed or removed) and `emails/tokens.js` (email clients can't read CSS variables). Then run `npm run check`, which fails if the two dark copies differ, on a theme reference to a missing token, on a token pairing below its contrast minimum in either mode, or on a ratio in §8 that doesn't match its colors. Bump `version` in `package.json`; merging to `main` tags and releases it. Apps bump their pin by hand.
 
 ---
 
-## 16. Asset Inventory
+## 17. Asset Inventory
 
 All brand files ship in this package under `assets/`. Apps never commit copies: `scene-ready-brand-assets <dir>` copies the fixed-URL files (favicon, brandmarks, icons) and the fonts into the app's static root at build time, and UI code imports marks from `@scene-ready/design-system/assets/…`.
 
@@ -970,14 +1061,17 @@ All brand files ship in this package under `assets/`. Apps never commit copies: 
 | `favicon.ico` | 16, 32 | Parent favicon |
 | `social/` | — | Avatar (400, 1080), platform banners and the default OG image, SVG and PNG (§14). Generated by `npm run export-social`; rerun after changing the favicon or reversed brandmark |
 | `fonts/` | — | Barlow, Barlow Condensed, JetBrains Mono (woff2) + `fonts.css` |
+| `infographics/infographics.css` | — | Infographic canvases and patterns (§15), built from the tokens |
+| `infographics/template.html` | — | Starting point for a new infographic |
+| `infographics/examples.html` | — | Every infographic pattern, light and dark, with made-up data |
 
 Product icons (`product-icon.svg`, a product's own `favicon.ico`) live in their product's repo.
 
-**To be produced**: PNG exports of the icon for email (36/72px), monochrome marks (1-color navy, white and black) for embroidery, stamps and fax, the Technology and Training marks and an OG template with a page title.
+**To be produced**: PNG exports of the icon for email (36/72px), monochrome marks (1-color navy, white and black) for embroidery, stamps and fax, and the Technology and Training marks. A link preview with a page title is an `ig--og` canvas (§15).
 
 ---
 
-## 17. Do's and Don'ts
+## 18. Do's and Don'ts
 
 ### Logo
 - ✓ Use only the official assets. Keep clear space of one chevron height. Use the reversed mark on dark backgrounds
