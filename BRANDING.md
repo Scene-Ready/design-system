@@ -1005,7 +1005,7 @@ Numbers set in Barlow use tabular lining figures; times in a timeline use JetBra
 npx scene-ready-infographic path/to/infographic.html [--out <dir>] [--scale 2] [--only <id>]
 ```
 
-It needs Playwright with Chromium (`npm i -D playwright && npx playwright install chromium`), serves `@scene-ready/design-system` at `/ds/` and the source's own folder at `/`, and blocks the network, so a render is the same on every machine. Each canvas becomes `<id>.png` and `<id>.alt.txt`. Render social canvases at the default `--scale 1` (platforms want the exact size) and web canvases at `--scale 2`.
+It needs Playwright with Chromium (`npm i -D playwright && npx playwright install chromium`, or `PLAYWRIGHT_CHROMIUM_PATH` set to a Chromium already installed), serves `@scene-ready/design-system` at `/ds/` and the source's own folder at `/`, and blocks the network, so a render is the same on every machine. Each canvas becomes `<id>.png` and `<id>.alt.txt`. Render social canvases at the default `--scale 1` (platforms want the exact size) and web canvases at `--scale 2`.
 
 A canvas fails, and nothing is written for it, when it has no `id` or `data-alt`, no size class, content that spills out of its section or the canvas's padding, text under 24px, a font weight the package doesn't ship, more than one highlight, data without a source line, or no footer mark.
 

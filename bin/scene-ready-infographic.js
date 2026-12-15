@@ -18,6 +18,7 @@
 //
 // Needs Playwright with Chromium, from the consuming project or a global install:
 //   npm i -D playwright && npx playwright install chromium
+// or PLAYWRIGHT_CHROMIUM_PATH set to a Chromium binary already on the machine.
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { basename, dirname, extname, join, resolve, sep } from "node:path";
@@ -91,7 +92,17 @@ function fileFor(pathname) {
   return existsSync(file) && statSync(file).isFile() ? file : undefined;
 }
 
-const browser = await chromium.launch();
+let browser;
+try {
+  // PLAYWRIGHT_CHROMIUM_PATH points at a Chromium already on the machine (a cloud
+  // session's, or one installed for another Playwright version).
+  browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH || undefined });
+} catch (error) {
+  fail(
+    `Chromium didn't start: ${error.message.split("\n")[0]}\n` +
+      "Run `npx playwright install chromium`, or set PLAYWRIGHT_CHROMIUM_PATH to a Chromium binary.",
+  );
+}
 const missing = [];
 let exitCode = 0;
 try {
