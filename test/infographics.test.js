@@ -10,8 +10,9 @@ const tokens = strip(readFileSync(`${root}tokens.css`, "utf8"));
 const css = strip(readFileSync(`${root}infographics/infographics.css`, "utf8"));
 const defined = (src) => new Set([...src.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]));
 
-// Set inline by the author, per element: the bar's length and the grid's column count.
-const AUTHOR_SET = new Set(["--value", "--ig-cols"]);
+// Set inline by the author, per element: a bar's length, a grid's column count and a
+// figure marker's position.
+const AUTHOR_SET = new Set(["--value", "--ig-cols", "--x", "--y"]);
 const COLOR_PROPS = /^(color|background(-color|-image)?|border(-(top|right|bottom|left))?(-color)?|fill|stroke|outline(-color)?)$/;
 
 function declarations(src) {

@@ -980,6 +980,9 @@ Numbers set in Barlow use tabular lining figures; times in a timeline use JetBra
 | Comparison | `.ig-compare` of `.ig-panel` | Before and after, this or that | 2 columns (3 on `landscape`) |
 | Icon list | `.ig-list` with `.ig-icon` | Parallel items that each need a word of explanation | 3–4 items; Lucide icons (§6) inlined with `stroke="currentColor"` |
 | Timeline | `.ig-timeline` | Events in time | 3–6 events |
+| Label–value list | `.ig-pairs` (a `<dl>`) | Facts about one thing: a piece of gear, a standard, a policy | 3–6 rows; a value the source doesn't give is `.ig-empty` "Not published", never a guess |
+| Figure | `.ig-figure` with `.ig-marker` and `.ig-key` | Naming the parts of something, on a line drawing or photo | 2–5 numbered markers, each named in the key. Inline SVG drawn with `stroke="currentColor"` follows the theme; a photo needs the rights to use it (§6) |
+| Safety callout | `.ig-callout` | The caution that must travel with the graphic ("A working load is not a breaking strength") | One per canvas, two sentences or three short bullets. Brand colours, not the warning status: status colours mean a unit's or record's state (§4.3) |
 | Quote | `.ig-quote` with `<cite>` | A crew member's words, with permission | One quote, 25 words or fewer |
 | Status | `.ig-status--success` … `--neutral` | Only when the graphic shows a status (§7) | Paired with its text label, as everywhere |
 
@@ -988,7 +991,7 @@ Numbers set in Barlow use tabular lining figures; times in a timeline use JetBra
 ### 15.6 Color
 
 - Chart series use `--chart-1`, `--chart-2`, `--chart-3` in that order (§6), and `--chart-highlight` marks the one series or value the graphic is about. They lift in dark mode like any mark.
-- **One highlight per canvas**: a red word in the headline (`.ig-accent`), a red stat, bar, step, timeline event or panel rule. Red carries the point; when everything is red, nothing is.
+- **One highlight per canvas**: a red word in the headline (`.ig-accent`), a red stat, bar, step, timeline event, label–value row or panel rule. Red carries the point; when everything is red, nothing is.
 - Status colors only for status (§4.3), and the proportions of §4.4 still hold: navy and gray carry the canvas, red is the accent.
 
 ### 15.7 Words, data and alt text
@@ -1007,7 +1010,7 @@ npx scene-ready-infographic path/to/infographic.html [--out <dir>] [--scale 2] [
 
 It needs Playwright with Chromium (`npm i -D playwright && npx playwright install chromium`, or `PLAYWRIGHT_CHROMIUM_PATH` set to a Chromium already installed), serves `@scene-ready/design-system` at `/ds/` and the source's own folder at `/`, and blocks the network, so a render is the same on every machine. Each canvas becomes `<id>.png` and `<id>.alt.txt`. Render social canvases at the default `--scale 1` (platforms want the exact size) and web canvases at `--scale 2`.
 
-A canvas fails, and nothing is written for it, when it has no `id` or `data-alt`, no size class, content that spills out of its section or the canvas's padding, text under 24px, a font weight the package doesn't ship, more than one highlight, data without a source line, or no footer mark.
+A canvas fails, and nothing is written for it, when it has no `id` or `data-alt`, no size class, content that spills out of its section or the canvas's padding, text under 24px, a font weight the package doesn't ship, more than one highlight, data (stats, bars, a label–value list) without a source line, or no footer mark.
 
 ---
 

@@ -138,7 +138,7 @@ try {
     ({ SIZES, MIN_TEXT_PX, WORDS_WARN }) => {
       const loaded = [...document.fonts].filter((f) => f.status === "loaded");
       const familyOf = (cs) => cs.fontFamily.split(",")[0].trim().replace(/^['"]|['"]$/g, "");
-      const HIGHLIGHTS = ".ig-accent, .ig-stat--highlight, .ig-bar--highlight, .ig-step--highlight, .ig-panel--highlight";
+      const HIGHLIGHTS = ".ig-accent, .ig-stat--highlight, .ig-bar--highlight, .ig-step--highlight, .ig-panel--highlight, .ig-pair--highlight";
       return [...document.querySelectorAll(".ig")].map((canvas, index) => {
         const errors = [];
         const warnings = [];
@@ -202,7 +202,7 @@ try {
         }
         const highlights = canvas.querySelectorAll(HIGHLIGHTS).length;
         if (highlights > 1) errors.push(`${highlights} highlights; a canvas has one red highlight at most`);
-        const hasData = canvas.querySelector(".ig-bars, .ig-stat");
+        const hasData = canvas.querySelector(".ig-bars, .ig-stat, .ig-pairs");
         const sourceLine = canvas.querySelector(".ig-source")?.textContent.trim();
         if (hasData && !sourceLine) errors.push("shows data but has no .ig-source line in its footer");
         if (!canvas.querySelector(".ig-footer .ig-mark")) errors.push("needs the footer with the icon mark (.ig-footer .ig-mark)");
