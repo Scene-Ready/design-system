@@ -145,6 +145,13 @@ const RULES = [
   // The navy mark (progress bars, timeline dots and rails, step indicators) is non-text:
   // 3:1 on every surface, plain or hovered (design-system#49).
   [["light", "dark"], "--navy-mark", [...surfaces, "--bg-elevated", ...hovered(...surfaces, "--bg-elevated")], UI],
+  // Environment marking (§9.8): chip text on the amber. The strip has a stripe of each
+  // colour, so one of them must reach 3:1 on whatever it crosses: the amber on the navy
+  // sidebar and on dark bars, the navy on light bars, where the amber alone is under 2:1.
+  [["light", "dark"], "--env-on-mark", ["--env-mark"], TEXT],
+  [["light", "dark"], "--env-mark", ["--bg-sidebar"], UI],
+  [["dark"], "--env-mark", [...surfaces], UI],
+  [["light"], "--env-on-mark", [...surfaces], UI],
 ];
 
 // A filled control's boundary (WCAG 1.4.11): its border where it has one, else its fill,

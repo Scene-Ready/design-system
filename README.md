@@ -11,7 +11,7 @@ This package ships:
 - **`BRANDING.md`** — the full design system specification (color, typography, spacing, components, accessibility).
 - **`./emails`** — themed email wrappers (`wrapSimpleMessage`, `wrapIncidentAlert`, `wrapDigest`) for transactional, incident, and digest emails. See [`emails/README.md`](./emails/README.md).
 
-`tokens.css`, fonts and assets are published as static files — no build step. The `scene-ready-brand-assets` command is a dependency-free Node script. The email wrappers are the only JavaScript code. Their MJML is compiled when the package is built, so they have no runtime dependencies and run in a Cloudflare Worker — see [Themed emails](#themed-emails).
+`tokens.css`, fonts and assets are published as static files — no build step. The `scene-ready-brand-assets` command is a dependency-free Node script; `scene-ready-dev-icons` needs `@resvg/resvg-js` in the app. The email wrappers are the only JavaScript code. Their MJML is compiled when the package is built, so they have no runtime dependencies and run in a Cloudflare Worker — see [Themed emails](#themed-emails).
 
 ## Install
 
@@ -112,6 +112,7 @@ Spacing needs no mapping: Tailwind's `0.25rem` step equals `--space-1`, so `p-4`
 | `segmented-grid` | add to `segmented` to lay the items out as a grid: `segmented segmented-grid grid-cols-3`. No `!` needed |
 | `switch` | `<button role="switch" aria-checked>` or `<input type="checkbox" role="switch">`; on when `aria-checked="true"` or checked. Put its label beside it |
 | `count`, `count-info`, `count-warning`, `count-danger` | a count on a tab, nav item or outline or ghost button; `count` is neutral, `count-danger` is solid. Above 99, show `99+` |
+| `env-strip`, `env-chip` | non-prod only ([§9.8](./BRANDING.md#98-environment-marking)): the hazard strip pinned across the top of the viewport, on an empty `aria-hidden` element, and the `LOCAL` / `DEV` label beside the app's name. See [Marking a non-prod environment](#marking-a-non-prod-environment) |
 
 ```html
 <div class="modal-backdrop">
@@ -200,6 +201,35 @@ scene-ready-brand-assets public --skip favicon.ico
 ```
 
 and gitignores only `public/scene-ready-*.svg`.
+
+### Marking a non-prod environment
+
+[BRANDING.md §9.8](./BRANDING.md#98-environment-marking) says what every environment but prod shows: a `DEV · ` / `LOCAL · ` title prefix, ringed icons, a `#FBBF24` `theme-color`, `env-strip` and `env-chip`. The icons come from a second command, run beside the first:
+
+```json
+{
+  "scripts": {
+    "predev": "scene-ready-brand-assets public && scene-ready-dev-icons public",
+    "prebuild": "scene-ready-brand-assets public && scene-ready-dev-icons public"
+  },
+  "devDependencies": { "@resvg/resvg-js": "^2.6.2" }
+}
+```
+
+`scene-ready-dev-icons <dir>` rings `<dir>/product-icon.svg` (or the parent favicon, in an app with no product icon) and writes `<dir>/dev-icons/`: the ringed SVG, a `favicon.ico` (16–64px), and a ringed copy of every `product-icon-*.png` in `<dir>` at that PNG's size; a maskable PNG keeps the ring inside the safe zone. `--icon <svg>` names another icon. It replaces `dev-icons/` whole each run; gitignore it:
+
+```gitignore
+public/dev-icons/
+```
+
+The HTML and the manifest keep their icon URLs. Outside prod the Worker answers those URLs from `dev-icons/`, so tabs, bookmarks and home-screen icons all pick up the ring. Add the icon paths to `assets.run_worker_first` in `wrangler.jsonc` so the Worker sees them, then:
+
+```ts
+const ICONS = /^\/(favicon\.ico|product-icon[\w-]*\.(svg|png)|scene-ready-favicon\.svg)$/;
+if (env.ENVIRONMENT !== "prod" && ICONS.test(url.pathname)) {
+  return env.ASSETS.fetch(new URL(`/dev-icons${url.pathname}`, url));
+}
+```
 
 ### Fonts
 
