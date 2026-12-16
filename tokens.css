@@ -78,6 +78,10 @@
   --info-dark:      #1D4ED8;   /* status text — 6.2:1 on --info-bg */
   --info-pale:      #93C5FD;   /* dark-mode status text — 6.2:1 on --info-surface */
 
+  /* Environment amber (§9.8): marks a non-prod environment. Not a status
+     colour, though it matches --warning-light; the two can move apart. */
+  --env-amber:      #FBBF24;
+
   /* Typography */
   --font-sans:      'Barlow', system-ui, -apple-system, sans-serif;
   --font-condensed: 'Barlow Condensed', system-ui, sans-serif;
@@ -235,6 +239,11 @@
   /* Navy mark: non-status brand marks (progress bars, timeline dots and rails, step
      indicators). Not a status: the ON SCENE dot is --brand-mark. */
   --navy-mark: var(--navy-700);
+
+  /* Environment marking (§9.8): the non-prod strip, chip and favicon ring.
+     The same in both modes, so the dark blocks don't override them. */
+  --env-mark:    var(--env-amber);
+  --env-on-mark: var(--navy-900);   /* text and stripes on --env-mark */
 }
 
 [data-theme='dark'] {

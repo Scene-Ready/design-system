@@ -173,6 +173,10 @@
      (bg-navy-mark, border-navy-mark). Navy 700, lifting to Navy 200 in dark. Never
      bg-brand: that is text-brand's colour, white in dark. */
   --color-navy-mark: var(--navy-mark);
+  /* Environment marking (§9.8), non-prod only: bg-env-mark text-env-on-mark. Prefer
+     the env-strip and env-chip classes. Not a status colour. */
+  --color-env-mark: var(--env-mark);
+  --color-env-on-mark: var(--env-on-mark);
 }
 
 @theme inline reference {
@@ -780,6 +784,41 @@
   @apply count;
   background-color: var(--danger);
   color: var(--text-inverse);
+}
+
+/* Environment marking (§9.8), rendered only outside prod. env-strip is a hazard-tape
+   strip pinned across the top of the viewport, above everything but toasts: navy
+   stripes show on light bars, amber ones on the navy sidebar. Put it on an empty
+   aria-hidden element; the title prefix and the chip carry the words. env-chip is the
+   LOCAL / DEV label beside the app's name. */
+@utility env-strip {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  z-index: var(--z-toast);
+  height: var(--space-1);
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--env-mark) 0 var(--space-2),
+    var(--env-on-mark) var(--space-2) var(--space-4)
+  );
+}
+@utility env-chip {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--space-1);
+  border-radius: var(--radius-sm);
+  background-color: var(--env-mark);
+  color: var(--env-on-mark);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
 }
 
 /* Modals. A modal-backdrop wraps a modal-panel; or put modal-panel on a <dialog>

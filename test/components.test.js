@@ -70,7 +70,8 @@ const MODALS = ["modal-backdrop", "modal-panel", "modal-sm", "modal-md", "modal-
 const CARDS = ["card", "card-header", "card-footer"];
 const SEGMENTED = ["segmented", "segmented-grid", "segmented-item"];
 const COUNTS = ["count", "count-info", "count-warning", "count-danger"];
-const ALL = [...BUTTONS, ...SIZES, ...FIELDS, ...MODALS, ...CARDS, ...SEGMENTED, "switch", ...COUNTS];
+const ENV = ["env-strip", "env-chip"];
+const ALL = [...BUTTONS, ...SIZES, ...FIELDS, ...MODALS, ...CARDS, ...SEGMENTED, "switch", ...COUNTS, ...ENV];
 const INTERACTIVE = [...BUTTONS, "field-input", "field-file"];
 
 // Stroke widths are literals, as §9.5 writes them: 1px borders, 2px outlines and their
