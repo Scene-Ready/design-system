@@ -322,7 +322,8 @@ On a **status surface** (a tinted row, banner or panel on `--success-surface` �
 - Take weights from the type scale (§5.3) and the component specs; never add a weight for emphasis. Running text stays at 400, with 600 for bold.
 - Headings are Navy 700 (or white on dark), never gray and never red.
 - Red text is for links and highlighted terms only. Never set body paragraphs in red.
-- A text link shows hover by moving to its hover token: `--text-brand` → `--text-brand-hover`, `--text-accent` → `--text-accent-hover`. A link that isn't underlined at rest may add an underline on hover too. An underline alone is never the hover state of a link that's already underlined. On mode-aware surfaces, never hover to a primitive (Navy 900, Red 900): it doesn't lift in dark mode. Surfaces fixed in one mode, such as the marketing footer on Navy 900, may name primitives.
+- **A link in running text is always underlined**, in every state. Link red and danger red are 1.1:1 apart, and in dark mode a red link is only 2.1:1 from the text around it, so the underline is what says "link". The class list is `text-accent-fg underline hover:text-accent-fg-hover`. A link that stands alone where its place says what it is (a nav item, a tab, a table's unit name, a card title) may go without.
+- A text link shows hover by moving to its hover token: `--text-brand` → `--text-brand-hover`, `--text-accent` → `--text-accent-hover`. A standalone link with no underline at rest may add one on hover too. An underline alone is never the hover state of a link that's already underlined. On mode-aware surfaces, never hover to a primitive (Navy 900, Red 900): it doesn't lift in dark mode. Surfaces fixed in one mode, such as the marketing footer on Navy 900, may name primitives.
 - The minimum size for essential text is **14px** (`--text-sm`) on screen and **9pt** in print. Anything smaller is a caption, badge or timestamp.
 - All-caps text always gets letter-spacing: **`--tracking-caps` (0.05em)** for badges, table headers and small labels, **`--tracking-eyebrow` (0.1em)** for eyebrow labels. Nothing outside 0.05–0.1em. Set it in Barlow Condensed at 14px and below.
 - Set numbers compared in columns in JetBrains Mono (or Barlow with `font-variant-numeric: tabular-nums`).
@@ -338,7 +339,7 @@ On a **status surface** (a tinted row, banner or panel on `--success-surface` �
 | Style | Outline only, stroke 1.5–2, round caps and joins. **Never filled** |
 | Sizes | 16px in buttons · 20px default (nav, tables) · 24px in cards and headers · 32–48px in empty states |
 | Color | Inherit from text color. Interactive hover goes to `--text-accent` or `--text-brand`, which lift in dark mode. An icon already in one of those colours, or inside a text link, goes to its `-hover` token instead (§5.5) |
-| Touch target | ≥ 44×44px hit area wherever any input is touch (`any-pointer: coarse`, which includes a vehicle laptop with a touchscreen and a trackpad); at least 24×24px elsewhere. Smaller controls (32px and 40px buttons, 40px inputs) extend their hit area with padding or a pseudo-element, not their visible size |
+| Touch target | ≥ 44×44px hit area wherever any input is touch (`any-pointer: coarse`, which includes a vehicle laptop with a touchscreen and a trackpad); at least 24×24px elsewhere. Smaller controls (32px and 40px buttons, 40px inputs) extend their hit area with padding or a pseudo-element, not their visible size. For gloves, `data-density="field"` grows the controls themselves (§9.2) |
 
 **Custom domain icons** (SCBA mask, Maltese cross, SAR grid, rope hardware): draw on a 24px grid with a 1.5px stroke, round caps and joins, no fill, so they sit naturally beside Lucide icons.
 
@@ -560,6 +561,20 @@ Classes: `btn-primary`, `btn-secondary`, `btn-outline`, `btn-ghost`, `btn-danger
 | md | 40px | `--space-4` | `--text-sm` / 600 | `--radius-md` |
 | lg | 48px | `--space-6` | `--text-base` / 600 | `--radius-lg` |
 
+**Field size**: put `data-density="field"` on `<html>`, or on one screen, where people work in gloves or a moving cab: response boards, accountability, checklists on the rig. Every control inside grows, with no class changes. Put it on `<html>` if the screen opens dialogs or menus, which often render outside it. `data-density="standard"` puts a dense table inside it back. Leave at least `--space-3` between controls.
+
+| Control | Standard | Field |
+|---|---|---|
+| Button, input: sm / md / lg | 32 / 40 / 48px | 48 / 56 / 64px |
+| Button label, sm and md | `--text-sm` | `--text-base` |
+| Icon in a button | 16px | 20px |
+| Icon-only button | As wide as its icon and padding | At least 48px wide |
+| Segmented item | 32px | 48px |
+| Checkbox, radio | 20px | 28px; its row is 56px on touch |
+| Switch | 40×24px | 56×32px |
+
+Offer it as a setting ("Larger controls"), or turn it on for a whole app used on the rig. It is about size only: it follows either theme. The tokens are `--control-*`, `--check-size` and `--switch-thumb`; read them in an app's own controls too.
+
 All buttons use `--font-sans` at weight 600. Icon + text buttons have a `--space-2` gap; icons in buttons are 16px.
 
 **Danger is told by form, not hue.** The primary's brand red and danger red are 1.2:1 apart, so a crew member can't tell Save from Remove by colour. A destructive action is outlined until the confirmation, whose one solid button does it. Never put `btn-danger-confirm` beside `btn-primary` ([ADR 0003](./docs/adr/0003-interaction-states.md)).
@@ -694,10 +709,10 @@ Classes: `modal-backdrop`, `modal-panel` (md; `modal-sm`, `modal-md`, `modal-lg`
 | Overlay | `--overlay` (black at 50%; 70% in dark mode) |
 | Layer | `modal-backdrop` at `--z-modal` (§9.3); a `<dialog>` needs none |
 | Panel | `--bg-elevated`, `--radius-xl`, `--space-6` padding, `--shadow-2xl`; at least `--space-4` from the viewport's sides |
-| Long content | The panel scrolls; its header and footer stay in view, so Close and the action are always in reach |
+| Long content | The panel scrolls; its header and footer stay in view, so Close and the action are always in reach. On a viewport under 30rem tall, large text included, they scroll with it. Keep titles to one line on a phone |
 | Max widths | `--modal-width-sm` 480px / `--modal-width-md` 640px / `--modal-width-lg` 800px |
 | Header | `--text-xl` Barlow 600, `--text-brand`, bottom 1px `--border`, `--space-4` `--space-6` padding |
-| Footer | Top 1px `--border`, `--space-4` `--space-6` padding, right-aligned buttons |
+| Footer | Top 1px `--border`, `--space-4` `--space-6` padding, right-aligned buttons that wrap when they don't fit. Two actions, three at most |
 | Enter | Fade + scale 95% → 100%, `--duration-normal` `--ease-out` |
 | Close | Top right, ghost button, 20px X icon |
 
@@ -716,7 +731,8 @@ Classes: `toast-region` (one per app, holding every toast) and `toast-success`, 
 
 | Property | Value |
 |---|---|
-| Position | Fixed, `--space-4` from the right edge and below the top bar (`--topbar-height`). Under 640px, across the bottom, in reach of a thumb |
+| Position | Fixed, `--space-4` from the right edge and below the top bar (`--topbar-height`). Under 640px, across the bottom, in reach of a thumb; while a modal is open, below its header instead, so no toast covers Save |
+| Over a dialog | Inside the open `<dialog>` (below) |
 | Stack | At most three, newest last; the oldest goes first |
 | Size | `--toast-width` (360px) max width, `--radius-lg`, `--shadow-lg` |
 | Style | `--bg-elevated` with a 4px left border in the status mark (`--*-mark`) |
@@ -724,6 +740,8 @@ Classes: `toast-region` (one per app, holding every toast) and `toast-success`, 
 | Action | One `btn-ghost btn-sm` after the text: **Undo** for anything reversible, Retry for a failure. An action must also be reachable elsewhere |
 | Dismiss | Success and info after 5s, or 10s with an action, paused while hovered or focused; warning and danger persist |
 | Enter | Slide in from the right (up from the bottom on phones), `--duration-slow` `--ease-out` |
+
+**Toasts and dialogs.** `showModal()` makes everything outside its `<dialog>` inert, and `popover="manual"` doesn't escape that: a toast out there shows, but its Undo, Retry and X are dead and screen readers skip it. While a dialog is open, the `toast-region` must be inside it: move it there on open and back on close (README, Toasts over a dialog), or render toasts into the open dialog. A `modal-backdrop` has no such limit. If a failure belongs to the form in the dialog, use a `banner-danger` in the panel instead.
 
 #### Loading
 Classes: `spinner`, `skeleton`, and `aria-busy="true"` on a button (Buttons, above).
@@ -766,7 +784,7 @@ One z-index order for every app, lowest first. Use the tokens, never literal num
 
 A second sticky bar (tabs, a table toolbar) sits below the top bar, at `--z-dropdown` or between the two (`z-[calc(var(--z-header)-5)]`): at the same level, the later bar paints over the top bar's menus. Any other layer of an app's own goes between two steps the same way.
 
-A `<dialog>` opened with `showModal()`, and a `popover`, sit in the browser's top layer, above every z-index, and need none. A toast that has to show over an open `<dialog>` uses `popover="manual"` too.
+A `<dialog>` opened with `showModal()`, and a `popover`, sit in the browser's top layer, above every z-index, and need none. A toast shown while a `<dialog>` is open must be inside that dialog: anything outside it is inert, a popover included (§9.2, Toasts).
 
 ### 9.4 Dark mode
 Dark mode is a first-class requirement, not an option: it's what crews use in apparatus cabs, command posts and at night.
@@ -803,6 +821,7 @@ Set it before first paint (an inline script in `<head>` or server-rendered) so t
 | Secondary button border | `--border-secondary` | `transparent` (none) | `#8B95A5` Gray 500: 3:1 on every dark surface |
 | Focus ring | `--focus-ring` | `#2A3F6A` Navy 500 | `#C5D0E0` Navy 100: neutral, so it can't be taken for the red error border |
 | Focus ring on navy chrome | `--focus-ring-on-navy` | `#C5D0E0` Navy 100 | `#C5D0E0` Navy 100 |
+| Focus ring on a surface inside navy chrome | `--focus-ring-on-surface` | `#2A3F6A` Navy 500 | `#C5D0E0` Navy 100 |
 | Input error glow | `--danger-ring-shadow` | `rgba(220,38,38,0.15)` Danger at 15% | `rgba(248,113,113,0.25)` Danger lifted at 25% |
 | Status text | `--success-fg` … `--neutral-fg` | Text tones (§4.3) | Lifted / pale tones (§4.3) |
 | Status surfaces | `--success-surface` … | `-bg` tints | Lifted color at 14% opacity |
@@ -828,7 +847,7 @@ Set it before first paint (an inline script in `<head>` or server-rendered) so t
 ### 9.5 Focus ring
 One rule; `--focus-ring` and `--focus-ring-shadow` flip in dark mode. The component classes carry it; an app adds the rule below for its own links and controls.
 
-**Navy chrome is dark in both modes.** Put the `on-navy` class on the sidebar, a navy top bar or a navy marketing band: it points both tokens at `--focus-ring-on-navy` for everything inside.
+**Navy chrome is dark in both modes.** Put the `on-navy` class on the sidebar, a navy top bar or a navy marketing band: it points both tokens at `--focus-ring-on-navy` for everything inside. What sits on a light surface in there (`bg-card`, `bg-elevated`, `bg-page`, or a card, segmented or toast class) gets the usual ring back. An app's own light surface sets `--focus-ring: var(--focus-ring-on-surface)` on its children.
 
 ```css
 :focus-visible {
@@ -1055,7 +1074,7 @@ Apps on Tailwind import the shared theme after the tokens and keep no brand valu
 @import "@scene-ready/design-system/tailwind.css";
 ```
 
-The theme maps Tailwind's colors (`navy-*`, `red-*`, `gray-*`, status tones and the semantic aliases as `bg-page`, `text-primary`, `text-secondary-elevated`, `text-secondary-on-status`, `text-success-fg`, `bg-danger-surface`, `text-accent-fg` …), fonts, sizes, radii, shadows, easing and z-index (`z-dropdown` … `z-toast`, §9.3) onto the token variables. The theme also declares the `dark:` variant (§9.4), so apps declare none, and defines the §9.2 component classes (`btn-primary`, `field-input`, `modal-panel` …). The red and gray scales replace Tailwind's. For red text use `text-accent-fg`, not `text-accent` (the fill, Red 700 in both modes). See the [README](./README.md#tailwind) for the full mapping.
+The theme maps Tailwind's colors (`navy-*`, `red-*`, `gray-*`, status tones and the semantic aliases as `bg-page`, `text-primary`, `text-secondary-elevated`, `text-secondary-on-status`, `text-success-fg`, `bg-danger-surface`, `text-accent-fg` …), fonts, sizes, radii, shadows, easing and z-index (`z-dropdown` … `z-toast`, §9.3) onto the token variables. The theme also declares the `dark:` variant (§9.4), so apps declare none, and defines the §9.2 component classes (`btn-primary`, `field-input`, `modal-panel` …). The red and gray scales replace Tailwind's. For red text use `text-accent-fg`; `text-accent` reads the same token. The fill is `bg-accent`. See the [README](./README.md#tailwind) for the full mapping.
 
 ### 15.3 Changing a token
 Update `tokens.css` (dark values in `[data-theme='dark']` only, then `npm run sync-dark` to regenerate the OS-following copy), any table here that quotes the value, `tailwind.css` (if a token is added, renamed or removed) and `emails/tokens.js` (email clients can't read CSS variables). Then run `npm run check`, which fails if the two dark copies differ, on a theme reference to a missing token, on a token pairing below its contrast minimum in either mode, or on a ratio in §8 that doesn't match its colors. Bump `version` in `package.json`; merging to `main` tags and releases it. Apps bump their pin by hand.
@@ -1110,12 +1129,14 @@ Product icons (`product-icon.svg`, a product's own `favicon.ico`) live in their 
 - ✓ Self-host the fonts; use Arial / Arial Narrow where Barlow can't load
 - ✓ Stick to the type scale (the marketing hero H1, §10, is the one size above it)
 - ✗ Don't add weights outside the type scale and component specs, essential text below 14px (screen) or 9pt (print), italics for emphasis, or gray headings
+- ✓ Underline every link in running text
 - ✗ Don't set essential text, including timestamps, placeholders and empty-value markers (`—`), in `--text-tertiary`
 
 ### Layout and components
 - ✓ Use the 4px spacing scale, keep radius consistent within a component, and show loading states for async work
 - ✓ Pair every status with a text label
 - ✓ Show that a press registered: `aria-busy` on the button until the answer comes
+- ✓ Use `data-density="field"` on screens worked in gloves or a moving cab
 - ✓ Outline destructive actions; keep the solid `btn-danger-confirm` for the last step
 - ✗ Don't mix rounded and sharp corners in one card, animate layout properties, use page-load entrance animations, or run any animation longer than 300ms (loading loops aside)
 

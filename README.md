@@ -20,7 +20,7 @@ Pin a release tag through GitHub's tarball URL. It needs no git, SSH key or `ins
 ```json
 {
   "dependencies": {
-    "@scene-ready/design-system": "https://codeload.github.com/Scene-Ready/design-system/tar.gz/refs/tags/v0.30.0"
+    "@scene-ready/design-system": "https://codeload.github.com/Scene-Ready/design-system/tar.gz/refs/tags/v0.31.0"
   }
 }
 ```
@@ -118,9 +118,9 @@ Spacing needs no mapping: Tailwind's `0.25rem` step equals `--space-1`, so `p-4`
 | `count`, `count-info`, `count-warning`, `count-danger` | a count on a tab, nav item or outline or ghost button; `count` is neutral, `count-danger` is solid. Above 99, show `99+` |
 | `status-success`, `status-warning`, `status-danger`, `status-info`, `status-neutral`, `status-brand` | a status badge ([§7](./BRANDING.md#7-status-language)), dot included |
 | `banner-success` … `banner-neutral` | a notice in the page: an icon, then the text |
-| `toast-region`, `toast-success` … `toast-info` | the one container for toasts, and a toast |
+| `toast-region`, `toast-success` … `toast-info` | the one container for toasts, and a toast. While a `<dialog>` is open the region must be inside it ([Toasts over a dialog](#toasts-over-a-dialog)) |
 | `spinner`, `skeleton` | loading |
-| `on-navy` | navy chrome (sidebar, navy bars): gives everything inside a focus ring that shows on navy |
+| `on-navy` | navy chrome (sidebar, navy bars): gives everything inside a focus ring that shows on navy, except on a light surface in it, such as a menu |
 | `env-strip`, `env-chip` | non-prod only ([§9.8](./BRANDING.md#98-environment-marking)): the hazard strip pinned across the top of the viewport, on an empty `aria-hidden` element, and the `LOCAL` / `DEV` label beside the app's name. See [Marking a non-prod environment](#marking-a-non-prod-environment) |
 
 ```html
@@ -147,6 +147,25 @@ Spacing needs no mapping: Tailwind's `0.25rem` step equals `--space-1`, so `p-4`
 - **Icons**: icons in a button or `field-error` are 16px (§6); a utility on the icon overrides it, as for the modal's 20px close X (`size-5`).
 - **Adding to them**: utilities and variants still apply on top, and win over a variant or panel class: `btn-primary w-full`, `modal-panel max-w-(--modal-width-lg)`, `md:btn-lg`. Don't pair a size class with a utility for the same property (`modal-sm max-w-lg`): pick one.
 - **Not here**: behaviour. Focus trapping, Escape to close and scroll locking stay in the app (a `<dialog>` with `showModal()` gives you the first two). The design system ships no React components ([ADR 0002](./docs/adr/0002-component-classes-in-tailwind-css.md)).
+
+#### Field size
+
+`data-density="field"` on `<html>`, or on one screen, makes every control inside glove-sized: md buttons and inputs go from 40 to 56px, sm from 32 to 48px, with larger labels, checkboxes and switches. No class changes. `data-density="standard"` inside it puts a dense table back. See [BRANDING.md §9.2](./BRANDING.md#92-components).
+
+#### Toasts over a dialog
+
+`showModal()` makes everything outside the dialog inert, so a toast out there can't be clicked, tabbed to or read by a screen reader; `popover="manual"` doesn't change that. Move the region into the dialog while it is open:
+
+```js
+const region = document.querySelector(".toast-region");
+const home = region.parentElement;
+
+dialog.showModal();
+dialog.append(region);
+dialog.addEventListener("close", () => home.append(region), { once: true });
+```
+
+In React, portal the toasts into the open dialog's element, or `document.body` when none is open. A `modal-backdrop` `<div>` needs none of this.
 
 ### Dark mode
 
@@ -290,6 +309,14 @@ const html = wrapSimpleMessage({
 ```
 
 Three wrappers are available — `wrapSimpleMessage`, `wrapIncidentAlert`, `wrapDigest` — each returning a complete HTML document string. Light + dark themes activate automatically via `prefers-color-scheme`. Pass plain text: the wrappers escape it and validate URLs. See [`emails/README.md`](./emails/README.md) for full API and dark-mode client matrix.
+
+## Upgrading to 0.31.0
+
+- **Toasts over a `<dialog>`**: move the `toast-region` into the dialog while it is open. The `popover="manual"` advice was wrong: those toasts show but can't be used.
+- Modal and card footers wrap when their buttons don't fit. A footer that puts something at its start (`justify-between`, `mr-auto`) still works.
+- Phone toasts sit below the header, not at the bottom, while a modal is open.
+- New: `data-density="field"` for glove-sized controls. Nothing changes without it.
+- Underline links in running text (BRANDING.md §5.5).
 
 ## Upgrading to 0.30.0
 
