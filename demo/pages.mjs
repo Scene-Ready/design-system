@@ -169,6 +169,8 @@ ${each(BUTTONS, ([cls, , svg]) => `<button class="${cls}" aria-busy="true">${svg
 <span class="inline-flex items-center gap-2 text-secondary" role="status"><span class="spinner" aria-hidden="true"></span>Loading crew…</span>
 <div class="grid w-full max-w-64 gap-2" aria-hidden="true"><div class="skeleton h-4"></div><div class="skeleton h-4 w-2/3"></div></div>`)}
 ${section("Status badges", each(STATUSES, (status) => badge(...status)))}
+${section("Status badges: status-lg", each(STATUSES, ([tone, label]) => badge(`${tone} status-lg`, label)))}
+${section("On navy", `<div class="on-navy flex w-full flex-wrap items-center gap-4 rounded-lg bg-navy-700 p-4">${each(BUTTONS, ([cls, label, svg]) => `<button class="${cls}">${svg}${label}</button>`)}<button class="btn-ghost" disabled>Disabled</button><label class="field-choice"><input type="checkbox" class="field-check" checked>Notify the crew</label>${badge("brand", "On Scene")}<div class="rounded-lg bg-elevated p-2"><button class="btn-ghost">Menu item</button></div></div>`)}
 ${section("Fields", `<div class="grid w-full grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-3">
 ${field("station", "Station", '<input id="station" class="field-input" placeholder="Station 3" aria-describedby="station-help">', '<p id="station-help" class="field-help">Shown on the crew board and in exports.</p>')}
 ${field("shift-end", "Shift end", '<input id="shift-end" class="field-input" aria-invalid="true" aria-describedby="shift-end-error" value="06:00">', `<p id="shift-end-error" class="field-error">${alert}Shift end time must be after start time.</p>`)}
@@ -227,7 +229,7 @@ const board = page("board.html", "App screen", `<div class="env-strip" aria-hidd
 <div class="banner-warning">${alert}<div><p class="font-semibold">Ladder 1 pump test is due in 3 days</p><p class="text-secondary-on-status">Schedule the test to keep it in service.</p></div></div>
 <div class="card overflow-x-auto p-0" tabindex="0" role="region" aria-label="Apparatus status"><table class="w-full text-left text-sm">
 <thead class="bg-page font-condensed text-xs uppercase tracking-caps text-secondary"><tr>${each(["Unit", "Status", "Incident", "Updated", "Crew"], (h) => `<th scope="col" class="px-4 py-3 font-semibold">${h}</th>`)}</tr></thead>
-<tbody>${each(UNITS, ([unit, tone, label, ...cells]) => `<tr class="border-t border-border hover:bg-hover"><td class="px-4 py-3 font-semibold">${unit}</td><td class="px-4 py-3">${badge(tone, label)}</td>${each(cells, (cell, i) => `<td class="px-4 py-3${i ? " font-mono font-medium" : ""}${cell === "—" ? " text-secondary" : ""}">${cell}</td>`)}</tr>`)}</tbody>
+<tbody>${each(UNITS, ([unit, tone, label, ...cells]) => `<tr class="border-t border-border hover:bg-hover"><td class="px-4 py-3 font-semibold">${unit}</td><td class="px-4 py-3">${badge(`${tone} status-lg`, label)}</td>${each(cells, (cell, i) => `<td class="px-4 py-3${i ? " font-mono font-medium" : ""}${cell === "—" ? " text-secondary" : ""}">${cell}</td>`)}</tr>`)}</tbody>
 </table></div>
 </main></div></div>
 ${removeDialog}

@@ -324,8 +324,8 @@ On a **status surface** (a tinted row, banner or panel on `--success-surface` �
 - Red text is for links and highlighted terms only. Never set body paragraphs in red.
 - **A link in running text is always underlined**, in every state. Link red and danger red are 1.1:1 apart, and in dark mode a red link is only 2.1:1 from the text around it, so the underline is what says "link". The class list is `text-accent-fg underline hover:text-accent-fg-hover`. A link that stands alone where its place says what it is (a nav item, a tab, a table's unit name, a card title) may go without.
 - A text link shows hover by moving to its hover token: `--text-brand` → `--text-brand-hover`, `--text-accent` → `--text-accent-hover`. A standalone link with no underline at rest may add one on hover too. An underline alone is never the hover state of a link that's already underlined. On mode-aware surfaces, never hover to a primitive (Navy 900, Red 900): it doesn't lift in dark mode. Surfaces fixed in one mode, such as the marketing footer on Navy 900, may name primitives.
-- The minimum size for essential text is **14px** (`--text-sm`) on screen and **9pt** in print. Anything smaller is a caption, badge or timestamp.
-- All-caps text always gets letter-spacing: **`--tracking-caps` (0.05em)** for badges, table headers and small labels, **`--tracking-eyebrow` (0.1em)** for eyebrow labels. Nothing outside 0.05–0.1em. Set it in Barlow Condensed at 14px and below.
+- The minimum size for essential text is **14px** (`--text-sm`) on screen and **9pt** in print. Anything smaller is a caption, a timestamp or a badge in a dense desktop table (§7).
+- All-caps text always gets letter-spacing: **`--tracking-caps` (0.05em)** for badges, table headers and small labels, **`--tracking-eyebrow` (0.1em)** for eyebrow labels. Nothing outside 0.05–0.1em. Set it in Barlow Condensed at 14px and below, and in a large status badge.
 - Set numbers compared in columns in JetBrains Mono (or Barlow with `font-variant-numeric: tabular-nums`).
 
 ---
@@ -365,6 +365,13 @@ These operational states are shared across every product and every medium. A pri
 Classes: `status-success`, `status-warning`, `status-danger`, `status-info`, `status-neutral`, `status-brand`. Each stands alone and draws its own dot: `<span class="status-brand">On Scene</span>`.
 
 **Badge anatomy**: a pill with a 6px dot and an UPPERCASE label. The Brand status draws a small chevron, from the logo, instead of the dot: in dark mode its mark and danger's are 1.2:1 apart, and ON SCENE and OUT OF SERVICE must never differ by the label alone.
+
+| Badge | Class | Label | Height | Dot | Use |
+|---|---|---|---|---|---|
+| Large | `status-brand status-lg` | 16px | 32px | 10px | Where status is what people came to read: apparatus and crew boards, accountability, an incident's header |
+| Standard | `status-brand` | 12px | 24px | 6px | Dense desktop tables and lists, history, metadata |
+
+`data-density="field"` (§9.2) makes every badge large. Don't mix the two sizes in one list.
 
 ```
 ┌─●──LABEL──┐   (dot + uppercase text inside pill)
@@ -572,8 +579,9 @@ Classes: `btn-primary`, `btn-secondary`, `btn-outline`, `btn-ghost`, `btn-danger
 | Segmented item | 32px | 48px |
 | Checkbox, radio | 20px | 28px; its row is 56px on touch |
 | Switch | 40×24px | 56×32px |
+| Status badge | 12px label, 24px pill | 16px label, 32px pill |
 
-Offer it as a setting ("Larger controls"), or turn it on for a whole app used on the rig. It is about size only: it follows either theme. The tokens are `--control-*`, `--check-size` and `--switch-thumb`; read them in an app's own controls too.
+Offer it as a setting ("Larger controls"), or turn it on for a whole app used on the rig. It is about size only: it follows either theme. The tokens are `--control-*`, `--check-size`, `--switch-thumb` and `--status-*`; read them in an app's own controls too.
 
 All buttons use `--font-sans` at weight 600. Icon + text buttons have a `--space-2` gap; icons in buttons are 16px.
 
@@ -847,7 +855,7 @@ Set it before first paint (an inline script in `<head>` or server-rendered) so t
 ### 9.5 Focus ring
 One rule; `--focus-ring` and `--focus-ring-shadow` flip in dark mode. The component classes carry it; an app adds the rule below for its own links and controls.
 
-**Navy chrome is dark in both modes.** Put the `on-navy` class on the sidebar, a navy top bar or a navy marketing band: it points both tokens at `--focus-ring-on-navy` for everything inside. What sits on a light surface in there (`bg-card`, `bg-elevated`, `bg-page`, or a card, segmented or toast class) gets the usual ring back. An app's own light surface sets `--focus-ring: var(--focus-ring-on-surface)` on its children.
+**Navy chrome is dark in both modes.** Put the `on-navy` class on the sidebar, a navy top bar or a navy marketing band: it points both tokens at `--focus-ring-on-navy` for everything inside, and gives the controls that sit straight on it (buttons, checkboxes, switches, labels, file inputs, the Brand badge) their dark-theme colours in light mode too. App text and links there are white (§9.1). What sits on a light surface in there (`bg-card`, `bg-elevated`, `bg-page`, or a card, segmented or toast class) keeps the page's theme and gets the usual ring back. An app's own light surface sets `--focus-ring: var(--focus-ring-on-surface)` on its children.
 
 ```css
 :focus-visible {
