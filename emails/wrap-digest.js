@@ -27,7 +27,7 @@ function renderItem(item, isLast) {
   }
 
   const titleHtml = url
-    ? `<a href="${url}" style="color:${TOKENS.light.textPrimary};text-decoration:none;font-weight:600;">${escapeHtml(item.title)}</a>`
+    ? `<a href="${url}" class="t-link" style="color:${TOKENS.light.link};text-decoration:underline;font-weight:600;">${escapeHtml(item.title)}</a>`
     : `<span style="font-weight:600;">${escapeHtml(item.title)}</span>`;
 
   const metaHtml = item.meta

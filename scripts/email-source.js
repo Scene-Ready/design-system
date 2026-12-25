@@ -62,7 +62,8 @@ ${darkRules("[data-ogsc] ", "")}
 }
 `.trim();
 
-const LOGO_SECTION_PADDING = `${TOKENS.space[6]} ${TOKENS.space[6]} ${TOKENS.space[4]} ${TOKENS.space[6]}`;
+// No padding below: the artwork's own box already leaves about 45px of blank there.
+const LOGO_SECTION_PADDING = `${TOKENS.space[6]} ${TOKENS.space[6]} 0 ${TOKENS.space[6]}`;
 const CARD_SIDES = `${TOKENS.space[6]} ${TOKENS.space[8]} ${TOKENS.space[6]}`;
 
 const DOCUMENT = `<mjml>
@@ -86,16 +87,6 @@ ${Object.entries(WEB_FONTS)
   </mj-head>
   <mj-body css-class="t-bg-page" background-color="${TOKENS.light.bgPage}" width="${TOKENS.layout.contentWidth}">
     <mj-section css-class="t-bg-page" background-color="${TOKENS.light.bgPage}" padding="${TOKENS.space[6]} 0 0 0"></mj-section>
-    <mj-section css-class="t-logo-light-section t-bg-card" background-color="${TOKENS.light.bgCard}" padding="${LOGO_SECTION_PADDING}">
-      <mj-column>
-        <mj-image src="{{logoUrl}}" alt="Scene Ready" width="240px" align="center" padding="0" />
-      </mj-column>
-    </mj-section>
-    <mj-section css-class="t-logo-dark-section" background-color="${TOKENS.dark.bgCard}" padding="${LOGO_SECTION_PADDING}">
-      <mj-column>
-        <mj-image src="{{logoDarkUrl}}" alt="Scene Ready" width="240px" align="center" padding="0" />
-      </mj-column>
-    </mj-section>
     [[body]]
     <mj-section css-class="t-bg-page" background-color="${TOKENS.light.bgPage}" padding="${TOKENS.space[6]} ${TOKENS.space[6]}">
       <mj-column>
@@ -109,6 +100,20 @@ ${Object.entries(WEB_FONTS)
     </mj-section>
   </mj-body>
 </mjml>`;
+
+// The lockup. Messages and digests open with it; an incident alert closes with it, so the
+// status strip and the button are on the first screen of a phone (§11.1).
+const LOGO = `
+    <mj-section css-class="t-logo-light-section t-bg-card" background-color="${TOKENS.light.bgCard}" padding="${LOGO_SECTION_PADDING}">
+      <mj-column>
+        <mj-image src="{{logoUrl}}" alt="Scene Ready" width="240px" align="center" padding="0" />
+      </mj-column>
+    </mj-section>
+    <mj-section css-class="t-logo-dark-section" background-color="${TOKENS.dark.bgCard}" padding="${LOGO_SECTION_PADDING}">
+      <mj-column>
+        <mj-image src="{{logoDarkUrl}}" alt="Scene Ready" width="240px" align="center" padding="0" />
+      </mj-column>
+    </mj-section>`;
 
 const card = (paddingTop) => `
     <mj-section css-class="t-bg-card" background-color="${TOKENS.light.bgCard}" padding="${paddingTop} ${CARD_SIDES}">
@@ -168,8 +173,9 @@ const sectionHeading = (paddingTop) => `
 // in a card's [[children]] or the footer's [[support]]. A plain object groups variants.
 export const SOURCE = {
   document: { level: "document", mjml: DOCUMENT },
-  // Cards differ only in top padding: 16px under the logo, 24px under the status strip.
-  cardUnderLogo: { level: "section", mjml: card(TOKENS.space[4]) },
+  logo: { level: "section", mjml: LOGO },
+  // Cards differ only in top padding: none under the logo, 24px under the status strip.
+  cardUnderLogo: { level: "section", mjml: card("0") },
   cardUnderStrip: { level: "section", mjml: card(TOKENS.space[6]) },
   severityStrip: Object.fromEntries(SEVERITIES.map((s) => [s, { level: "section", mjml: severityStrip(s) }])),
   supportLine: {
@@ -221,7 +227,8 @@ export const SOURCE = {
           <a href="{{url}}" style="color:${TOKENS.light.accent};text-decoration:underline;">{{label}}</a>
         </mj-text>`,
   },
-  factsTable: { level: "column", mjml: table(`0 0 ${TOKENS.space[6]} 0`) },
+  // Under the alert's button; with no button, digestTable's zero padding does.
+  factsTable: { level: "column", mjml: table(`${TOKENS.space[6]} 0 0 0`) },
   digestTable: { level: "column", mjml: table("0") },
   firstSectionHeading: { level: "column", mjml: sectionHeading("0") },
   sectionHeading: { level: "column", mjml: sectionHeading(TOKENS.space[6]) },

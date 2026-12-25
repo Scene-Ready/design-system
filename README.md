@@ -20,7 +20,7 @@ Pin a release tag through GitHub's tarball URL. It needs no git, SSH key or `ins
 ```json
 {
   "dependencies": {
-    "@scene-ready/design-system": "https://codeload.github.com/Scene-Ready/design-system/tar.gz/refs/tags/v0.20.0"
+    "@scene-ready/design-system": "https://codeload.github.com/Scene-Ready/design-system/tar.gz/refs/tags/v0.30.0"
   }
 }
 ```
@@ -49,7 +49,7 @@ Then reference the tokens in your component CSS — never hardcode hex codes or 
   color: var(--text-primary);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: var(--space-4);
+  padding: var(--space-6);
   box-shadow: var(--shadow-md);
 }
 ```
@@ -75,12 +75,13 @@ Every mapped utility compiles to a `var()` of its token (`bg-navy-700` is `backg
 | `bg-page`, `bg-card`, `bg-elevated`, `bg-sidebar`, `bg-input`, `bg-hover`, `bg-disabled`, `bg-input-disabled`, `bg-secondary-fill`, `bg-secondary-fill-hover` | `--bg-*` |
 | `bg-overlay` | `--overlay`: modal and drawer backdrops (`backdrop:bg-overlay` on a `<dialog>`). Use it, not `bg-black/50`, which a palette reset removes |
 | `text-primary`, `text-secondary`, `text-secondary-elevated`, `text-secondary-on-status`, `text-tertiary`, `text-inverse`, `text-brand`, `text-brand-hover`, `text-disabled-fg` | `--text-*` (`hover:text-brand-hover` is a brand link's hover) |
-| `border-border`, `border-border-input`, `border-border-secondary` | `--border`, `--border-input`, `--border-secondary` (the secondary button's border). Never `border-input` (the input's white fill), `bg-secondary` (grey text colour; the button fill is `bg-secondary-fill`) or `text-disabled` (the disabled background; text is `text-disabled-fg`) |
+| `border-border`, `border-input`, `border-secondary` | `--border`, `--border-input`, `--border-secondary` (the secondary button's border) |
+| `bg-secondary`, `bg-brand`, `text-disabled`, `text-accent` | `--bg-secondary`, `--navy-mark`, `--text-disabled`, `--text-accent`: a name shared by several properties reads the right token for each. The longer names (`border-border-input`, `bg-secondary-fill`, `text-disabled-fg`, `text-accent-fg`) still work |
 | `accent`, `accent-hover`, `danger-hover`, `focus-ring` | the same names (`accent` is the fill: buttons, active bars) |
-| `accent-fg`, `accent-fg-hover` | `--text-accent`, `--text-accent-hover`: red text and links, and a red link's hover (`hover:text-accent-fg-hover`). Use `text-accent-fg`, never `text-accent`, for text |
+| `accent-fg`, `accent-fg-hover` | `--text-accent`, `--text-accent-hover`: red text and links, and a red link's hover (`hover:text-accent-fg-hover`). `text-accent` reads the same token |
 | `success-fg`, `success-surface`, `success-mark` (and `warning`, `danger`, `info`, `neutral`) | mode-aware status: text, tint, and dots/bars/icons |
 | `brand-surface`, `brand-mark` | the Brand status (ON SCENE): `bg-brand-surface text-brand`, dot `bg-brand-mark` |
-| `navy-mark` | `--navy-mark`: brand marks with no status (progress bars, timeline dots and rails, step indicators): `bg-navy-mark`, `border-navy-mark`. Navy 700, Navy 200 in dark. Not `bg-brand` (a text colour, white in dark) and not `brand-mark` (the red ON SCENE dot) |
+| `navy-mark` | `--navy-mark`: brand marks with no status (progress bars, timeline dots and rails, step indicators): `bg-navy-mark`, `border-navy-mark`. Navy 700, Navy 200 in dark. `bg-brand` is the same. Not `brand-mark` (the red ON SCENE dot) |
 | `font-sans`, `font-condensed`, `font-mono`; `text-xs`…`text-5xl` | type tokens; each size sets its §5.3 line height (`--leading-*`) |
 | `tracking-caps`, `tracking-eyebrow` | `--tracking-*`: letter-spacing for uppercase text (Tailwind's `tracking-wide` … stay available; don't use them for caps) |
 | `rounded-none`…`rounded-full`, `shadow-sm`…`shadow-2xl`, `ease-out`, `ease-in-out` | the same names |
@@ -98,20 +99,28 @@ Spacing needs no mapping: Tailwind's `0.25rem` step equals `--space-1`, so `p-4`
 
 | Classes | Element |
 |---|---|
-| `btn-primary`, `btn-secondary`, `btn-outline`, `btn-ghost`, `btn-danger` | a button (or a link styled as one). A variant alone is md |
+| `btn-primary`, `btn-secondary`, `btn-outline`, `btn-ghost`, `btn-danger`, `btn-danger-confirm` | a button (or a link styled as one). A variant alone is md. `btn-danger` is outlined and starts a destructive action; `btn-danger-confirm` is solid and finishes it. `aria-busy="true"` shows a spinner |
 | `btn-sm`, `btn-md`, `btn-lg` | the button size, next to a variant: `btn-outline btn-sm` |
-| `field-label` | an input's label (switches to primary text inside a `modal-panel`) |
+| `field-label` | an input's label (switches to `--text-secondary-elevated` inside a `modal-panel`) |
 | `field-input` (+ `field-sm` for 32px, `field-lg` for 48px) | `<input>`, `<select>` or `<textarea>`. Set `aria-invalid="true"` for the error state. `field-sm` is for dense desktop tables, not forms |
 | `field-file` | `<input type="file">`; its picker button is an md `btn-outline`. Use it instead of `file:btn-outline`, which compiles without its hover and disabled rules |
 | `field-error` | the error message below an input, with its icon |
+| `field-help` | help text below an input |
+| `field-choice`, `field-check` | the label around a checkbox or radio button, and the `<input>` itself |
 | `modal-backdrop` | the fixed overlay; it centers the panel inside it |
 | `modal-panel` (+ `modal-sm`, `modal-md`, `modal-lg`) | the panel; md alone. On a `<dialog>` opened with `showModal()`, its `::backdrop` takes the overlay, so no `modal-backdrop` is needed, and its `margin: auto` keeps the dialog centred (preflight removes the browser's), so no `m-auto` is needed |
-| `modal-header`, `modal-footer` | the panel's first and last children; they run edge to edge |
+| `modal-header`, `modal-footer` | the panel's header and footer; they run edge to edge and stay in view while the panel scrolls |
 | `card`, `card-header`, `card-footer` | a card and its optional header and footer |
+| `card-interactive` | in place of `card`, on a link or button |
 | `segmented`, `segmented-item` | a segmented control: the group and each `<button>` in it. An item is selected by `aria-pressed="true"`, `aria-checked="true"` or `data-state="on"` |
 | `segmented-grid` | add to `segmented` to lay the items out as a grid: `segmented segmented-grid grid-cols-3`. No `!` needed |
 | `switch` | `<button role="switch" aria-checked>` or `<input type="checkbox" role="switch">`; on when `aria-checked="true"` or checked. Put its label beside it |
 | `count`, `count-info`, `count-warning`, `count-danger` | a count on a tab, nav item or outline or ghost button; `count` is neutral, `count-danger` is solid. Above 99, show `99+` |
+| `status-success`, `status-warning`, `status-danger`, `status-info`, `status-neutral`, `status-brand` | a status badge ([§7](./BRANDING.md#7-status-language)), dot included |
+| `banner-success` … `banner-neutral` | a notice in the page: an icon, then the text |
+| `toast-region`, `toast-success` … `toast-info` | the one container for toasts, and a toast |
+| `spinner`, `skeleton` | loading |
+| `on-navy` | navy chrome (sidebar, navy bars): gives everything inside a focus ring that shows on navy |
 | `env-strip`, `env-chip` | non-prod only ([§9.8](./BRANDING.md#98-environment-marking)): the hazard strip pinned across the top of the viewport, on an empty `aria-hidden` element, and the `LOCAL` / `DEV` label beside the app's name. See [Marking a non-prod environment](#marking-a-non-prod-environment) |
 
 ```html
@@ -126,15 +135,15 @@ Spacing needs no mapping: Tailwind's `0.25rem` step equals `--space-1`, so `p-4`
     <p id="reason-error" class="field-error"><svg>…</svg>Enter a reason for the crew record.</p>
     <div class="modal-footer">
       <button class="btn-outline">Cancel</button>
-      <button class="btn-danger">Remove</button>
+      <button class="btn-danger-confirm">Remove</button>
     </div>
   </div>
 </div>
 ```
 
 - **Theme**: each class reads semantic tokens only, so it follows light and dark with no `dark:` utilities.
-- **States**: interactive classes carry the §9.5 focus ring on `:focus-visible`, a disabled state (`disabled`, or `aria-disabled="true"` on a button-styled link), and no transitions under `prefers-reduced-motion`. A modal enters with fade and scale, and appears at once under reduced motion.
-- **Touch targets**: on touch screens (`pointer: coarse`) the hit area of a button, a segmented item or a switch grows to 44×44px around it; its visible size stays as §9.2 sets it (§6). An input can't carry that hit area, so always give it a visible `field-label` tied to it (`for`, or wrapping it): tapping the label focuses the input.
+- **States**: interactive classes carry the §9.5 focus ring on `:focus-visible`, a pressed state, hover only where the pointer can hover, a disabled state (`disabled`, or `aria-disabled="true"` on a button-styled link, which must also drop its `href`: the class stops clicks, not Enter), and no transitions under `prefers-reduced-motion`. A modal enters with fade and scale, and appears at once under reduced motion.
+- **Touch targets**: wherever any input is touch (`any-pointer: coarse`) the hit area of a button, a segmented item or a switch grows to 44×44px around it; its visible size stays as §9.2 sets it (§6), except in a `segmented-grid`, whose items grow to 44px tall so their hit areas can't overlap. An input can't carry that hit area, so always give it a visible `field-label` tied to it (`for`, or wrapping it): tapping the label focuses the input.
 - **Icons**: icons in a button or `field-error` are 16px (§6); a utility on the icon overrides it, as for the modal's 20px close X (`size-5`).
 - **Adding to them**: utilities and variants still apply on top, and win over a variant or panel class: `btn-primary w-full`, `modal-panel max-w-(--modal-width-lg)`, `md:btn-lg`. Don't pair a size class with a utility for the same property (`modal-sm max-w-lg`): pick one.
 - **Not here**: behaviour. Focus trapping, Escape to close and scroll locking stay in the app (a `<dialog>` with `showModal()` gives you the first two). The design system ships no React components ([ADR 0002](./docs/adr/0002-component-classes-in-tailwind-css.md)).
@@ -282,9 +291,19 @@ const html = wrapSimpleMessage({
 
 Three wrappers are available — `wrapSimpleMessage`, `wrapIncidentAlert`, `wrapDigest` — each returning a complete HTML document string. Light + dark themes activate automatically via `prefers-color-scheme`. Pass plain text: the wrappers escape it and validate URLs. See [`emails/README.md`](./emails/README.md) for full API and dark-mode client matrix.
 
+## Upgrading to 0.30.0
+
+- **`btn-danger` is now outlined.** Change the button that finishes a destructive action, and any emergency action that must stand out (Mayday), to `btn-danger-confirm`.
+- **`aria-busy="true"` on a button now draws a spinner.** Remove the app's own spinner from it.
+- **Focus rings on a navy sidebar or bar** need `on-navy` on that element.
+- **`--space-*` are in rem.** Nothing changes at the default font size; code that parses the px values must convert.
+- `card-header` and `card-footer` are flex rows: wrap a stacked title and subtitle in one element.
+- `field-input` placeholders are `--text-secondary`; disabled controls and the dark focus ring changed colour.
+- The incident email puts the status strip first, its buttons above the facts, and the logo last.
+
 ## Versioning
 
-This package is consumed via git, not the npm registry. Versions are tracked as git tags (`v0.1.0`, …, `v0.20.0`) on this repo. Merging a version bump to `main` cuts the release: the Release workflow tags `vX.Y.Z` and publishes a GitHub release. Then bump each app's pin by hand.
+This package is consumed via git, not the npm registry. Versions are tracked as git tags (`vX.Y.Z`) on this repo. Merging a version bump to `main` cuts the release: the Release workflow tags `vX.Y.Z` and publishes a GitHub release. Then bump each app's pin by hand.
 
 Always pin to a tag in your `package.json` rather than tracking `main` — token changes can be visually breaking even when they're technically backwards-compatible CSS.
 
@@ -298,6 +317,7 @@ When changing a token value:
 
 1. Update `tokens.css` (the canonical source). Edit dark values in `[data-theme='dark']` only, then run `npm run sync-dark` to regenerate the `prefers-color-scheme` block.
 2. Update any per-section table in `BRANDING.md` that quotes the value inline (the doc and the file must agree).
-3. When adding, renaming or removing a token, update `tailwind.css` to match, and `emails/tokens.js` (email clients can't read CSS variables). After changing `emails/tokens.js`, run `npm run build:emails` to recompile the email pieces. Then run `npm run check`. It fails if `tailwind.css` (theme or component classes) points at a token `tokens.css` doesn't define, if a component class compiles to anything but tokens, if a token pairing falls below its WCAG contrast minimum in either mode, or if a ratio in `BRANDING.md`'s contrast table doesn't match its colors, or if `emails/compiled.js` is out of date.
-4. If you touch a logo SVG, update the matching file in `assets/` and the inline SVG block in `BRANDING.md` together.
-5. Bump `version` in `package.json`. Merging to `main` tags and releases it, so consumers can pin to it.
+3. Run `npm run demo` and open `dist/demo/index.html` to see every component class and state, an app screen and the sample emails, in light or dark.
+4. When adding, renaming or removing a token, update `tailwind.css` to match, and `emails/tokens.js` (email clients can't read CSS variables). After changing `emails/tokens.js`, run `npm run build:emails` to recompile the email pieces. Then run `npm run check`. It fails if `tailwind.css` (theme or component classes) points at a token `tokens.css` doesn't define, if a component class compiles to anything but tokens, if a token pairing falls below its WCAG contrast minimum in either mode, or if a ratio in `BRANDING.md`'s contrast table doesn't match its colors, or if `emails/compiled.js` is out of date.
+5. If you touch a logo SVG, update the matching file in `assets/` and the inline SVG block in `BRANDING.md` together.
+6. Bump `version` in `package.json`, and the version in the install examples here and in `emails/README.md` (`npm run check` compares them). Merging to `main` tags and releases it, so consumers can pin to it.

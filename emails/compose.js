@@ -54,10 +54,11 @@ function mergeOutlookConditionals(html) {
   return html.replace(/(<!\[endif]-->\s*?<!--\[if mso \| IE]>)/gm, "");
 }
 
-// The whole email: logo header, `body` (the composed sections), footer. Reads the fields
+// The whole email: logo header, `body` (the composed sections), footer; `logo: "last"` puts
+// the logo between the body and the footer instead. Reads the fields
 // every wrapper shares from its input: subject, previewText, logoUrl, logoDarkUrl,
 // supportEmail, unsubscribe.
-export function composeDocument(pieces, input, body) {
+export function composeDocument(pieces, input, body, { logo = "first" } = {}) {
   const {
     subject,
     previewText,
@@ -71,13 +72,12 @@ export function composeDocument(pieces, input, body) {
     ? fill(optOut.manageUrl ? pieces.unsubscribeLine.withManage : pieces.unsubscribeLine.only, optOut)
     : "";
   const support = supportEmail ? fill(pieces.supportLine, { email: escapeHtml(supportEmail) }) : "";
+  const lockup = fill(pieces.logo, { logoUrl: safeUrl(logoUrl), logoDarkUrl: safeUrl(logoDarkUrl) });
   const html = fill(pieces.document, {
     title: escapeHtml(subject),
     preview: escapeHtml(previewText ?? subject),
-    logoUrl: safeUrl(logoUrl),
-    logoDarkUrl: safeUrl(logoDarkUrl),
     reason: optOut ? optOut.reason : ACCOUNT_REASON,
-    body,
+    body: logo === "last" ? body + lockup : lockup + body,
     unsubscribe: unsubscribeLine,
     support,
     fonts: fontTags(pieces.document + body + unsubscribeLine + support),

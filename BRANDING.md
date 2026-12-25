@@ -83,7 +83,7 @@
 | Medium | Tone | Example |
 |---|---|---|
 | App UI labels | Terse, imperative | "Save Preplan", "Assign Crew" |
-| App errors | Specific cause and fix | "Certification expired on 3/14. Upload a renewal to restore this member to the roster." |
+| App errors | Specific cause and fix | "Certification expired on 14 Mar 2026. Upload a renewal to restore this member to the roster." |
 | Transactional email | Brief. Say what happened, what to do, and when it expires | "Click the button below to reset your password. This link expires in 1 hour." |
 | Marketing web | Confident and outcome-focused, with short sentences | "Every crew. Every shift. Ready before the tones drop." |
 | Print / training docs | Instructional and procedural, numbered steps | "1. Anchor the main line. 2. Confirm the edge protection." |
@@ -177,12 +177,13 @@ All values below live in [`tokens.css`](./tokens.css). Reference the token, not 
 | Navy 500 `--navy-500` | `#2A3F6A` | 42 63 106 | Focus rings (light), hover states, dark-mode elevated surfaces |
 | Navy 300 `--navy-300` | `#4A6491` | 74 100 145 | Decorative accents, chart secondary; light-mode brand link hover |
 | Navy 200 `--navy-200` | `#879AB8` | 135 154 184 | Dark-mode navy mark (`--navy-mark`): progress bars, timeline dots and rails |
-| Navy 100 `--navy-100` | `#C5D0E0` | 197 208 224 | Tints, tag backgrounds, table zebra (print); dark-mode brand link hover |
+| Navy 100 `--navy-100` | `#C5D0E0` | 197 208 224 | Tints, tag backgrounds, table zebra (print); dark-mode brand link hover; focus ring in dark mode and on navy chrome |
 | Navy 50 `--navy-50` | `#E8ECF2` | 232 236 242 | Subtle panels, callout backgrounds |
 | Red 900 `--red-900` | `#9A0C24` | 154 12 36 | Primary button hover; light-mode accent link hover |
 | **Red 700** ★ `--red-700` | `#C8102E` | 200 16 46 | **Brand accent**: primary buttons (both modes), active indicators, accent rules, light-mode links |
 | Red 500 `--red-500` | `#E8334E` | 232 51 78 | Decorative accent on dark backgrounds; not for text or button fills |
-| Red 300 `--red-300` | `#F28C9A` | 242 140 154 | Dark-mode links and accent text; dark-mode focus ring |
+| Red 400 `--red-400` | `#F0596F` | 240 89 111 | Dark-mode border of the primary button (`--border-accent`); not for text |
+| Red 300 `--red-300` | `#F28C9A` | 242 140 154 | Dark-mode links and accent text; the active nav bar on navy |
 | Red 100 `--red-100` | `#FCE4E8` | 252 228 232 | Subtle red tint; dark-mode accent link hover |
 | Red 50 `--red-50` | `#FFF1F3` | 255 241 243 | Barely-red tint |
 
@@ -194,9 +195,9 @@ All values below live in [`tokens.css`](./tokens.css). Reference the token, not 
 | Gray 700 `--gray-700` | `#374151` | Emphasized secondary text |
 | Gray 650 `--gray-650` | `#4B5563` | Neutral status text on tints; secondary text on status surfaces (light) |
 | Gray 600 `--gray-600` | `#646C79` | Secondary text, labels, timestamps, icons (light) |
-| Gray 550 `--gray-550` | `#7D8696` | Input borders, placeholders and decorative text (light): 3.5:1 on the page, **not for essential text** |
-| Gray 500 `--gray-500` | `#8B95A5` | Input and secondary button borders (dark): 3.4:1 on elevated surfaces |
-| Gray 400 `--gray-400` | `#9CA3AF` | Disabled text (light); secondary and tertiary text (dark) |
+| Gray 550 `--gray-550` | `#7D8696` | Input borders, decorative text and disabled labels (light): 3.5:1 on the page, **not for essential text** |
+| Gray 500 `--gray-500` | `#8B95A5` | Input and secondary button borders, and disabled labels (dark): 3.4:1 on elevated surfaces |
+| Gray 400 `--gray-400` | `#9CA3AF` | Secondary and tertiary text (dark) |
 | Gray 300 `--gray-300` | `#D1D5DB` | Dividers; dark-mode neutral status text, and secondary text on elevated and status surfaces |
 | Gray 200 `--gray-200` | `#E5E7EB` | Card borders, table dividers |
 | Gray 100 `--gray-100` | `#F3F4F6` | Disabled backgrounds, alternate rows; dark-mode primary text |
@@ -305,13 +306,13 @@ These are **semantic aliases**: dark mode flips them automatically (§9.4). Alwa
 | `--text-secondary` | `#646C79` | `#9CA3AF` | Supporting text, descriptions, metadata, **timestamps** |
 | `--text-secondary-elevated` | `#646C79` | `#D1D5DB` | Secondary text on **elevated surfaces** (`--bg-elevated`): menus, popovers, dropdowns, modals, toasts |
 | `--text-secondary-on-status` | `#4B5563` | `#D1D5DB` | Secondary text on a **status surface** (`--*-surface`, `--brand-surface`): tinted rows, banners, panels |
-| `--text-tertiary` | `#7D8696` | `#9CA3AF` | **Placeholders and decorative text only** (3:1 on the page, cards, elevated surfaces and inputs; not 4.5:1). Empty-value markers (`—` in an empty cell or field) carry meaning: use `--text-secondary` |
+| `--text-tertiary` | `#7D8696` | `#9CA3AF` | **Decorative text only** (3:1 on the page, cards, elevated surfaces and inputs; not 4.5:1). Placeholders, and empty-value markers (`—` in an empty cell or field), carry meaning: use `--text-secondary` |
 | `--text-inverse` | `#FFFFFF` | `#FFFFFF` | Text on dark surfaces (sidebar, buttons) |
 | `--text-brand` | `#1B2A4A` | `#FFFFFF` | Branded headings, navigation items |
 | `--text-accent` | `#C8102E` | `#F28C9A` | Links, highlighted terms |
 | `--text-brand-hover` | `#4A6491` | `#C5D0E0` | Hover on a `--text-brand` link |
 | `--text-accent-hover` | `#9A0C24` | `#FCE4E8` | Hover on a `--text-accent` link |
-| `--text-disabled` | `#9CA3AF` | `#646C79` | Disabled controls only |
+| `--text-disabled` | `#7D8696` | `#8B95A5` | Disabled controls only: at least 3:1 on `--bg-disabled`, so crews can read what is unavailable |
 
 On **elevated surfaces** (menus, popovers, dropdowns, modals and toasts on `--bg-elevated`), use `--text-secondary-elevated` for secondary text, not `--text-secondary`: in dark mode `--text-secondary` is Gray 400 on Navy 500, 4.1:1, which fails AA. The elevated alias is Gray 300 there (7.1:1) and the same Gray 600 as `--text-secondary` in light, where `--bg-elevated` is white.
 
@@ -337,7 +338,7 @@ On a **status surface** (a tinted row, banner or panel on `--success-surface` �
 | Style | Outline only, stroke 1.5–2, round caps and joins. **Never filled** |
 | Sizes | 16px in buttons · 20px default (nav, tables) · 24px in cards and headers · 32–48px in empty states |
 | Color | Inherit from text color. Interactive hover goes to `--text-accent` or `--text-brand`, which lift in dark mode. An icon already in one of those colours, or inside a text link, goes to its `-hover` token instead (§5.5) |
-| Touch target | ≥ 44×44px hit area on touch screens (`pointer: coarse`); at least 24×24px elsewhere. Smaller controls (32px and 40px buttons, 40px inputs) extend their hit area with padding or a pseudo-element, not their visible size |
+| Touch target | ≥ 44×44px hit area wherever any input is touch (`any-pointer: coarse`, which includes a vehicle laptop with a touchscreen and a trackpad); at least 24×24px elsewhere. Smaller controls (32px and 40px buttons, 40px inputs) extend their hit area with padding or a pseudo-element, not their visible size |
 
 **Custom domain icons** (SCBA mask, Maltese cross, SAR grid, rope hardware): draw on a 24px grid with a 1.5px stroke, round caps and joins, no fill, so they sit naturally beside Lucide icons.
 
@@ -360,7 +361,9 @@ The Maltese cross and Star of Life are widely used community symbols, but specif
 
 These operational states are shared across every product and every medium. A printed roster, an email digest and the app UI use **the same words and the same colors**.
 
-**Badge anatomy**: a pill with a 6px dot and an UPPERCASE label.
+Classes: `status-success`, `status-warning`, `status-danger`, `status-info`, `status-neutral`, `status-brand`. Each stands alone and draws its own dot: `<span class="status-brand">On Scene</span>`.
+
+**Badge anatomy**: a pill with a 6px dot and an UPPERCASE label. The Brand status draws a small chevron, from the logo, instead of the dot: in dark mode its mark and danger's are 1.2:1 apart, and ON SCENE and OUT OF SERVICE must never differ by the label alone.
 
 ```
 ┌─●──LABEL──┐   (dot + uppercase text inside pill)
@@ -380,7 +383,7 @@ These operational states are shared across every product and every medium. A pri
 
 A row, banner or panel tinted with a status surface keeps its own hierarchy: primary text stays `--text-primary`, the status word uses `--*-fg`, and secondary text (times, units, notes) uses `--text-secondary-on-status` (§5.4).
 
-**`--brand-mark` is a status; `--navy-mark` isn't.** `--brand-mark` is the red ON SCENE dot and means the Brand status, so use it only beside an ON SCENE (or AT PATIENT) label. For brand marks that carry no status (progress bars, timeline dots and rails, step indicators), use `--navy-mark`: Navy 700 in light, Navy 200 in dark, at least 3:1 on the page, cards, elevated surfaces and hovered rows. Never draw a mark with `--text-brand` (`bg-brand`): it's a text colour, and white in dark.
+**`--brand-mark` is a status; `--navy-mark` isn't.** `--brand-mark` is the red ON SCENE dot and means the Brand status, so use it only beside an ON SCENE (or AT PATIENT) label. For brand marks that carry no status (progress bars, timeline dots and rails, step indicators), use `--navy-mark`: Navy 700 in light, Navy 200 in dark, at least 3:1 on the page, cards, elevated surfaces and hovered rows. Never draw a mark with `--text-brand`: it's a text colour, and white in dark. (The `bg-brand` utility reads `--navy-mark`.)
 
 | Domain | State | Label | Status |
 |---|---|---|---|
@@ -392,7 +395,7 @@ A row, banner or panel tinted with a status surface keeps its own hierarchy: pri
 | | Out of Service | OUT OF SERVICE | danger |
 | Equipment / Apparatus | In Service | IN SERVICE | success |
 | | Maintenance Due | MAINT DUE | warning |
-| | Out of Service | OOS | danger |
+| | Out of Service | OUT OF SERVICE | danger |
 | Apparatus on an incident | Dispatched | DISPATCHED | info |
 | | En Route | EN ROUTE | warning |
 | | Staging | STAGING | info |
@@ -408,7 +411,7 @@ A row, banner or panel tinted with a status surface keeps its own hierarchy: pri
 
 An apparatus on an incident takes its tone from what it's doing: **warning** while moving, **brand** while working on scene, **info** while committed but stationary off the scene, **neutral** once done. A new state goes wherever that rule puts it; don't add a hue. Several states share info, so the label tells them apart.
 
-**In print or grayscale**, the label carries the meaning on its own. Optionally add a shape: ● success, ▲ warning, ■ danger, ◆ info, ○ neutral, ▼ brand.
+**In print or grayscale**, the label carries the meaning on its own. Optionally add a shape: ● success, ▲ warning, ■ danger, ◆ info, ○ neutral, and the chevron for brand.
 
 ---
 
@@ -417,7 +420,7 @@ An apparatus on an incident takes its tone from what it's doing: **warning** whi
 Target **WCAG 2.2 Level AA** for all digital output. Apply the same contrast minimums to print.
 
 - **Contrast**: text ≥ **4.5:1**. Large text (≥ 24px, or ≥ 18.66px bold) ≥ **3:1**. UI component boundaries (input borders, a button's border or fill) and focus indicators ≥ **3:1** against the surface they sit on.
-- **Placeholders and empty values**: placeholders and decorative text use `--text-tertiary`, held to **3:1** on the page, cards, elevated surfaces and the input fill in both modes: a placeholder is a hint, never the field's only label. An empty-value marker (`—` for "no value") carries meaning, so it is text: `--text-secondary`, 4.5:1. Decorative separators (breadcrumb chevrons) stay `--text-tertiary`.
+- **Placeholders and empty values**: both are text, so both use `--text-secondary`, 4.5:1. A placeholder is still only a hint, never the field's only label. Decorative text and separators (breadcrumb chevrons) use `--text-tertiary`, held to **3:1** on the page, cards, elevated surfaces and the input fill in both modes.
 - **Color**: never the only signal (§1, principle 3). Errors always pair an icon with a text message.
 - **Focus**: visible on every interactive element (§9.5), and never hidden behind sticky headers or overlays.
 - **Keyboard**: every function is operable, and tab order is logical.
@@ -426,6 +429,8 @@ Target **WCAG 2.2 Level AA** for all digital output. Apply the same contrast min
 - **Authentication**: no cognitive tests to sign in; allow paste and password managers.
 - **Text alternatives**: meaningful images get alt text. Icon-only buttons get `aria-label`. Decorative marks get `aria-hidden`. Form inputs have associated labels.
 - **Motion**: respect `prefers-reduced-motion` (§9.6).
+- **Forced colors** (Windows high contrast): backgrounds and shadows are dropped, so a control drawn with them disappears. The switch, checkbox, radio, selected segment and status dot are redrawn in system colors; do the same for any custom control.
+- **Text size**: spacing tokens are in rem, so controls grow with the browser's default font size. Don't fix a control's height in px.
 
 ### Verified contrast pairings
 Computed with the WCAG 2.x relative-luminance formula. `npm run check` recomputes every row and every token pairing in both modes, and fails if either drifts.
@@ -460,23 +465,31 @@ Computed with the WCAG 2.x relative-luminance formula. `npm run check` recompute
 | Gray 650 `#4B5563` | Gray 100 `#F3F4F6` | 6.9:1 | ✅ AA | Neutral status text (light) |
 | Gray 650 `#4B5563` | Danger bg `#FEF2F2` | 6.9:1 | ✅ AA | Secondary text on status surfaces (light), `--text-secondary-on-status` |
 | White `#FFFFFF` | Danger `#DC2626` | 4.8:1 | ✅ AA | Danger button |
-| Gray 550 `#7D8696` | Gray 50 `#F9FAFB` | 3.5:1 | ✅ UI (3:1) | Input border, placeholders and decorative text (light), on the page |
-| Gray 550 `#7D8696` | White `#FFFFFF` | 3.7:1 | ✅ UI (3:1) | Input border, placeholders and decorative text (light), on cards, elevated surfaces and inputs |
+| Gray 550 `#7D8696` | Gray 50 `#F9FAFB` | 3.5:1 | ✅ UI (3:1) | Input border and decorative text (light), on the page |
+| Gray 550 `#7D8696` | White `#FFFFFF` | 3.7:1 | ✅ UI (3:1) | Input border and decorative text (light), on cards, elevated surfaces and inputs |
 | Gray 500 `#8B95A5` | Navy 500 `#2A3F6A` | 3.4:1 | ✅ UI (3:1) | Input and secondary button border (dark), on elevated surfaces |
 | Gray 500 `#8B95A5` | Navy 700 `#1B2A4A` | 4.7:1 | ✅ UI (3:1) | Input and secondary button border (dark), on cards |
 | Gray 500 `#8B95A5` | Navy 900 `#0F1A30` | 5.7:1 | ✅ UI (3:1) | Input border (dark), on the page |
 | Navy 500 `#2A3F6A` | White `#FFFFFF` | 10.4:1 | ✅ UI (3:1) | Focus ring (light) |
-| Red 300 `#F28C9A` | Navy 500 `#2A3F6A` | 4.5:1 | ✅ UI (3:1) | Focus ring (dark), on elevated surfaces |
+| Navy 100 `#C5D0E0` | Navy 500 `#2A3F6A` | 6.7:1 | ✅ UI (3:1) | Focus ring (dark), on elevated surfaces |
+| Navy 100 `#C5D0E0` | Navy 700 `#1B2A4A` | 9.1:1 | ✅ UI (3:1) | Focus ring on navy chrome (`on-navy`), both modes |
+| Red 400 `#F0596F` | Navy 500 `#2A3F6A` | 3.2:1 | ✅ UI (3:1) | Primary button border (dark), on elevated surfaces |
+| Danger light `#F87171` | Navy 500 `#2A3F6A` | 3.8:1 | ✅ UI (3:1) | Danger button border (dark), on elevated surfaces |
+| Danger pale `#FCA5A5` | Navy 500 `#2A3F6A` | 5.5:1 | ✅ AA | Outlined danger button label (dark), on elevated surfaces |
+| Gray 550 `#7D8696` | Gray 100 `#F3F4F6` | 3.3:1 | ✅ UI (3:1) | Disabled label on its fill (light) |
 | Navy 700 `#1B2A4A` | Gray 50 `#F9FAFB` | 13.6:1 | ✅ UI (3:1) | Navy mark (light), on the page |
 | Navy 200 `#879AB8` | Navy 900 `#0F1A30` | 6.1:1 | ✅ UI (3:1) | Navy mark (dark), on the page |
 | Navy 200 `#879AB8` | Navy 700 `#1B2A4A` | 5.0:1 | ✅ UI (3:1) | Navy mark (dark), on cards |
 | Navy 200 `#879AB8` | Navy 500 `#2A3F6A` | 3.6:1 | ✅ UI (3:1) | Navy mark (dark), on elevated surfaces |
 | Navy 900 `#0F1A30` | Environment amber `#FBBF24` | 10.4:1 | ✅ AAA | Environment chip text (§9.8) |
 | Environment amber `#FBBF24` | Navy 700 `#1B2A4A` | 8.5:1 | ✅ UI (3:1) | Environment strip and favicon ring, on navy |
-| Gray 400 `#9CA3AF` | White `#FFFFFF` | 2.5:1 | ❌ Not for text | Gray 400 as light text, even placeholders: don't; use `--text-tertiary` |
+| Gray 400 `#9CA3AF` | White `#FFFFFF` | 2.5:1 | ❌ Not for text | Gray 400 as light text, even placeholders: don't; use `--text-secondary` |
 | Gray 400 `#9CA3AF` | Navy 500 `#2A3F6A` | 4.1:1 | ❌ Not for text | `--text-secondary` on elevated (dark): don't; use `--text-secondary-elevated`. `--text-tertiary` (decorative, 3:1) may sit there |
 | Navy 500 `#2A3F6A` | Navy 500 `#2A3F6A` | 1.0:1 | ❌ Not a boundary | Secondary button fill on elevated (dark): it needs its `--border-secondary` |
 | Navy 700 `#1B2A4A` | Navy 700 `#1B2A4A` | 1.0:1 | ❌ Not a mark | Navy 700 as a mark on cards (dark): use `--navy-mark`, which lifts |
+| Navy 500 `#2A3F6A` | Navy 700 `#1B2A4A` | 1.4:1 | ❌ Not a focus ring | The light focus ring on the sidebar: put `on-navy` on navy chrome |
+| Red 700 `#C8102E` | Navy 500 `#2A3F6A` | 1.8:1 | ❌ Not a boundary | The primary fill on elevated (dark): it needs its `--border-accent` |
+| Red 700 `#C8102E` | Danger `#DC2626` | 1.2:1 | ❌ Not a distinction | Brand red beside danger red: tell them apart by form (`btn-danger` is outlined) |
 | Red 700 `#C8102E` | Navy 700 `#1B2A4A` | 2.4:1 | ❌ Not for text | Red text on navy: never |
 | Success `#059669` | Success bg `#ECFDF5` | 3.6:1 | ❌ Not for text | Base tone as text: icons and dots only |
 | Warning `#D97706` | Warning bg `#FFFBEB` | 3.1:1 | ❌ Not for text | Base tone as text: icons and dots only |
@@ -518,7 +531,9 @@ Dark-mode status text on its surface (all ≥ 4.5:1), text on a dark hovered row
 | Nav item | 44px tall, padding 0 `--space-4` (centered when collapsed), `--text-sm` Barlow 500, white at 70% |
 | Nav icon | 20px, white at 70% |
 | Hover | White at 10% background |
-| Active | White text at 100%, 3px `--accent` (Red 700) left border, white at 10% background |
+| Active | White text at 100%, weight 600, 3px `--red-300` left border (4.5:1 on the active row; Red 700 is 1.8:1), white at 10% background |
+| Focus | Put `on-navy` on the sidebar (and on any navy bar): the light focus ring is 1.4:1 on Navy 700 (§9.5) |
+| Collapsed | Each icon keeps its label as `aria-label`, and shows it in a tooltip on hover and focus |
 | Section divider | 1px white at 10% |
 | Logo area | `--topbar-height` tall, vertically centered |
 
@@ -527,16 +542,17 @@ Dark-mode status text on its surface (all ≥ 4.5:1), text on a dark hovered row
 Apps on Tailwind use the component classes in `tailwind.css`, named under each heading below, instead of building these specs from utilities (README, Components; [ADR 0002](./docs/adr/0002-component-classes-in-tailwind-css.md)). Each class carries its focus, disabled, touch-target and reduced-motion states. Apps not on Tailwind follow the tables.
 
 #### Buttons
-Classes: `btn-primary`, `btn-secondary`, `btn-outline`, `btn-ghost`, `btn-danger`, sized with `btn-sm`, `btn-md` (the default), `btn-lg`. On touch screens each button's hit area grows to 44×44px around it, at its visible size (§6).
+Classes: `btn-primary`, `btn-secondary`, `btn-outline`, `btn-ghost`, `btn-danger`, `btn-danger-confirm`, sized with `btn-sm`, `btn-md` (the default), `btn-lg`. On touch screens each button's hit area grows to 44×44px around it, at its visible size (§6).
 
 | Variant | Background | Text | Border | Hover | Use |
 |---|---|---|---|---|---|
-| Primary | `--accent` (Red 700, both modes) | `--text-inverse` | None | `--accent-hover` (Red 900) | Main CTAs: Save, Submit, Confirm. One per view region |
+| Primary | `--accent` (Red 700, both modes) | `--text-inverse` | 1px `--border-accent` (none in light; Red 400 in dark, where the fill is under 3:1) | `--accent-hover` (Red 900) | Main CTAs: Save, Submit, Confirm. One per view region |
 | Secondary | `--bg-secondary` (Navy 700; dark Navy 500) | `--text-inverse` | 1px `--border-secondary` (none in light; Gray 500 in dark, where the fill matches `--bg-elevated`) | `--bg-secondary-hover` | Secondary actions: View, Details |
-| Outline | Transparent | `--text-brand` | 1px `--text-brand` | `--bg-secondary` bg, `--text-inverse` | Tertiary: Cancel, Back, Filter |
+| Outline | Transparent | `--text-brand` | 1px `--text-brand`, kept on hover | `--bg-secondary` bg, `--text-inverse` | Tertiary: Cancel, Back, Filter |
 | Ghost | Transparent | `--text-brand` | None | `--bg-hover` | Inline actions, icon buttons |
-| Danger | `--danger` | `--text-inverse` | None | `--danger-hover` | Destructive: Delete, Remove |
-| Disabled | `--bg-disabled` | `--text-disabled` | None | No change (`cursor: default`) | Any inactive button |
+| Danger | Transparent | `--danger-fg` | 1px `--danger-mark` | `--danger-surface` | Starts a destructive action: Delete, Remove |
+| Danger, confirm | `--danger` | `--text-inverse` | 1px `--border-danger` (none in light) | `--danger-hover` | The last step of one, in its confirmation. Also an emergency action that must stand out (Mayday) |
+| Disabled | `--bg-disabled` | `--text-disabled` | 1px `--border` | No change (`cursor: default`) | Any inactive button |
 
 | Size | Height | Horizontal padding | Font | Radius |
 |---|---|---|---|---|
@@ -545,6 +561,16 @@ Classes: `btn-primary`, `btn-secondary`, `btn-outline`, `btn-ghost`, `btn-danger
 | lg | 48px | `--space-6` | `--text-base` / 600 | `--radius-lg` |
 
 All buttons use `--font-sans` at weight 600. Icon + text buttons have a `--space-2` gap; icons in buttons are 16px.
+
+**Danger is told by form, not hue.** The primary's brand red and danger red are 1.2:1 apart, so a crew member can't tell Save from Remove by colour. A destructive action is outlined until the confirmation, whose one solid button does it. Never put `btn-danger-confirm` beside `btn-primary` ([ADR 0003](./docs/adr/0003-interaction-states.md)).
+
+**Pressed**: every button takes its hover tone and shrinks to 97% while held. Hover styles apply only where the pointer can hover, so none sticks after a tap.
+
+**Busy**: set `aria-busy="true"` while the action runs. A spinner takes the icon's place, or leads the label; change the label to say what is happening ("Saving…", "Acknowledging…"). Give a button that can be busy an icon, so its width holds. The class stops a second click but not Enter, so the app ignores repeat submits. Don't use `disabled` for this: it drops the keyboard focus.
+
+**Why it's disabled**: say so beside the button ("Add a reason to remove this unit."), or leave it enabled and explain on press.
+
+**Disabled links**: `aria-disabled="true"` on a link stops clicks only. Leave out its `href` too, or Enter still follows it.
 
 #### Form inputs
 Classes: `field-label`, `field-input` (md; add `field-sm` for sm or `field-lg` for lg), `field-file`, `field-error`. The error state is `aria-invalid="true"` on the input. The label, tied to the input, extends its touch target (§6).
@@ -559,16 +585,30 @@ A file input (`<input type="file">`) takes `field-file`, which draws its picker 
 | Radius | `--radius-md` |
 | Padding | 0 `--space-3` (sm: 0 `--space-2`) |
 | Font | `--text-base` Barlow 400, `--text-primary` (sm: `--text-sm`, back to `--text-base` on touch screens) |
-| Placeholder | `--text-tertiary` (3:1 on the input fill; a hint, never the only label) |
+| Placeholder | `--text-secondary` (4.5:1 on the input fill; a hint, never the only label) |
 | Focus | 2px solid `--focus-ring` + `0 0 0 4px var(--focus-ring-shadow)` (§9.5) |
-| Error | 2px solid `--danger-mark` + `0 0 0 3px var(--danger-ring-shadow)`; message below in `--text-sm` `--danger-fg`, `--space-1` top margin, with an icon |
+| Error | 2px solid `--danger-mark` + `0 0 0 3px var(--danger-ring-shadow)`; message below in `--text-sm` `--danger-fg`, `--space-1` top margin, with an icon aligned to its first line |
+| Help text | `field-help`: `--text-sm` `--text-secondary`, `--space-1` top margin, tied to the input with `aria-describedby`. Errors go below it |
 | Disabled | `--bg-input-disabled`, `--text-disabled` |
 | Label | `--text-sm` Barlow 500, `--text-secondary` (`--text-secondary-elevated` on elevated surfaces such as modals, §5.4), `--space-1` above the input; always visible, never placeholder-only |
 
-**Small inputs** (`field-sm`) are for dense desktop tables and inline editors, never for forms. iOS zooms into an input whose text is under 16px when it takes the focus, so on touch screens (`pointer: coarse`) a small input keeps `--text-base`. At 32px it stays above the 24px target minimum (§8).
+**Small inputs** (`field-sm`) are for dense desktop tables and inline editors, never for forms. iOS zooms into an input whose text is under 16px when it takes the focus, so with touch (`any-pointer: coarse`) a small input keeps `--text-base`. At 32px it stays above the 24px target minimum (§8).
+
+#### Checkboxes and radio buttons
+Classes: `field-check` on the `<input type="checkbox">` or `type="radio"`, inside a `<label class="field-choice">` with its text. Use them in a form that is saved with a button; a setting that takes effect at once is a switch.
+
+| Property | Value |
+|---|---|
+| Box | 20px, `--bg-input`, 1px `--border-input`, `--radius-sm` (radio: `--radius-full`) |
+| Checked | `--bg-secondary`, 1px `--border-secondary`, `--text-inverse` check, bar (indeterminate) or dot (radio) |
+| Label | `--text-base` Barlow 400, `--text-primary`, `--space-2` from the box |
+| Invalid, focus, disabled | As an input: `aria-invalid="true"`, the §9.5 ring, `--bg-disabled` |
+| Touch | The label is the target, 44px tall |
+
+Group related ones in a `<fieldset>` with a `<legend class="field-label">`.
 
 #### Segmented controls
-Classes: `segmented` (the group), `segmented-grid` (a layout modifier for the group) and `segmented-item` (each button). Use one for a choice among a few options shown at once: day-of-week pickers, view switchers, filter toggles. An item is selected by its own state, never by a class the app toggles: `aria-pressed="true"` on a toggle button, `aria-checked="true"` on a `role="radio"` item in a `role="radiogroup"`, or `data-state="on"` (Radix and similar libraries).
+Classes: `segmented` (the group), `segmented-grid` (a layout modifier for the group) and `segmented-item` (each button). Use one for a choice among up to six options shown at once: view switchers, filter toggles, incident types; seven for days of the week. Past that, use a select or a searchable list. An item is selected by its own state, never by a class the app toggles: `aria-pressed="true"` on a toggle button, `aria-checked="true"` on a `role="radio"` item in a `role="radiogroup"`, or `data-state="on"` (Radix and similar libraries).
 
 | Property | Value |
 |---|---|
@@ -578,9 +618,9 @@ Classes: `segmented` (the group), `segmented-grid` (a layout modifier for the gr
 | Selected | `--bg-secondary`, 1px `--border-secondary`, `--text-inverse`, Barlow **600**: the fill and the weight both change, so selection doesn't rely on colour (WCAG 1.4.1). The fill (light) or border (dark) is at least 3:1 against `--bg-input` |
 | Focus | §9.5 ring on the item |
 | Disabled | `--text-disabled` on no fill; a selected disabled item keeps a `--bg-disabled` fill |
-| Touch | each item's hit area grows to 44×44px (§6) |
+| Touch | each item's hit area grows to 44×44px (§6); in a `segmented-grid` the item itself grows to 44px tall, so a tap near its edge can't pick the row below |
 
-For many options (incident types, unit lists), add `segmented-grid` and the app's columns: `class="segmented segmented-grid grid-cols-2 sm:grid-cols-3"`. It sets only `display: grid`, so no `!` is needed: the group keeps its surface, boundary, radius, padding and `--space-1` gap (between rows too), and each item fills its cell with every state above. Keep labels short enough for the narrowest column; items don't wrap.
+A row too long for its container wraps. To keep columns aligned (incident types, or a week on a phone with `grid-cols-4 sm:grid-cols-7`), add `segmented-grid` and the app's columns: `class="segmented segmented-grid grid-cols-2 sm:grid-cols-3"`. It sets only `display: grid`, so no `!` is needed: the group keeps its surface, boundary, radius, padding and `--space-1` gap (between rows too), and each item fills its cell with every state above. Keep labels short enough for the narrowest column; items don't wrap.
 
 #### Switches
 Class: `switch`, on a `<button role="switch" aria-checked="false">` or an `<input type="checkbox" role="switch">`. On is `aria-checked="true"` or `:checked`. Use a switch for a setting that takes effect at once (notification preferences, a form builder's Required); in a form that is saved with a button, use a checkbox. Give it a visible label beside it, tied to it (`<label for>` or `aria-labelledby`), never inside it.
@@ -594,7 +634,7 @@ Class: `switch`, on a `<button role="switch" aria-checked="false">` or an `<inpu
 | Disabled | `--bg-disabled` track, no boundary, `--text-disabled` thumb | Same, thumb at the end |
 | Motion | the thumb slides in `--duration-fast`; at once under reduced motion | |
 
-On and off differ by the thumb's position, not colour alone. The track's boundary and the thumb are each at least 3:1 against what's behind them in both modes. The off boundary is `--neutral-mark`, the same colour as the thumb, not `--border-input`: a switch can sit in a hovered menu or modal row, where the dark input border is 2.9:1. On touch screens the hit area grows to 44×44px (§6).
+On and off differ by the thumb's position, not colour alone. The track's boundary and the thumb are each at least 3:1 against what's behind them in both modes. The off boundary is `--neutral-mark`, the same colour as the thumb, not `--border-input`: a switch can sit in a hovered menu or modal row, where the dark input border is 2.9:1. On touch screens the hit area grows to 44×44px (§6). In forced colors the switch is drawn in system colors.
 
 #### Count pills
 Classes: `count` (neutral), `count-info`, `count-warning`, `count-danger`; each stands alone. A count is a number on a tab, a nav item, or an outline or ghost button: unread messages, open alerts, items in a list.
@@ -613,7 +653,7 @@ Only these tones. White on `--warning` is 3.2:1, so a warning count is always th
 Show at most two digits: above 99, show `99+`, and give the full number to screen readers (`<span class="count-danger"><span aria-hidden="true">99+</span><span class="sr-only">120 unread alerts</span></span>`). A count of 0 is hidden, not shown.
 
 #### Cards
-Classes: `card`, `card-header`, `card-footer`.
+Classes: `card`, `card-header`, `card-footer`, and `card-interactive` for a card that is itself a link or button (in place of `card`; nest no other controls in it). The header puts a title and its action at opposite ends; the footer right-aligns its buttons.
 
 | Property | Value |
 |---|---|
@@ -621,7 +661,8 @@ Classes: `card`, `card-header`, `card-footer`.
 | Border | 1px solid `--border` |
 | Radius | `--radius-lg` |
 | Padding | `--space-6` body / `--space-4` `--space-6` header and footer |
-| Shadow | `--shadow-md`; interactive hover `--shadow-lg` |
+| Shadow | `--shadow-md` |
+| Interactive | Hover: `--shadow-lg` and a `--border-input` border, since a shadow barely shows on navy; pressed: `--text-brand` border; §9.5 focus ring |
 | Header | `--text-lg` Barlow 600, `--text-brand`, bottom 1px `--border` |
 | Section divider | 1px `--border`, `--space-4` vertical margin |
 
@@ -632,8 +673,18 @@ Classes: `card`, `card-header`, `card-footer`.
 | Rows | Bottom 1px `--border`; hover `--bg-hover` |
 | Cells | `--space-3` `--space-4` padding; `--text-sm` Barlow 400, `--text-primary`; numbers in JetBrains Mono 500 |
 | Empty value | `—` in `--text-secondary`, not `--text-tertiary`, which is for decoration |
-| Selected row | `--brand-surface` background + 3px `--text-brand` left border |
+| Selected row | `--brand-surface` background + 3px `--navy-mark` left border |
 | Empty state | Centered, `--text-sm` `--text-secondary`, optional 32px icon above |
+
+#### Tabs, menus and tooltips
+Behaviour stays in the app; these are the looks.
+
+| Part | Spec |
+|---|---|
+| Tab | `--text-sm` Barlow 500, `--text-secondary`, 44px tall; selected `--text-brand` 600 with a 2px `--navy-mark` underline, on a 1px `--border` rail |
+| Menu, popover | `--bg-elevated`, 1px `--border`, `--radius-lg`, `--shadow-lg`, `--space-1` padding, `--z-dropdown` |
+| Menu item | 40px tall (44px on touch), `--space-3` horizontal padding, `--text-sm`, `--text-primary`; hover and focus `--bg-hover`. A destructive item is `--danger-fg`, last, after a divider |
+| Tooltip | `--navy-900` with `--white` `--text-xs`, `--radius-sm`, `--space-1` `--space-2` padding, 1px `--border`. Shows on hover and focus, closes on Escape, and never holds what a touch user needs |
 
 #### Modals
 Classes: `modal-backdrop`, `modal-panel` (md; `modal-sm`, `modal-md`, `modal-lg`), `modal-header`, `modal-footer`. On a `<dialog>`, `modal-panel` styles its `::backdrop` as the overlay and sets `margin: auto`, which Tailwind's preflight removes from `<dialog>`, so the panel stays centred.
@@ -642,22 +693,49 @@ Classes: `modal-backdrop`, `modal-panel` (md; `modal-sm`, `modal-md`, `modal-lg`
 |---|---|
 | Overlay | `--overlay` (black at 50%; 70% in dark mode) |
 | Layer | `modal-backdrop` at `--z-modal` (§9.3); a `<dialog>` needs none |
-| Panel | `--bg-elevated`, `--radius-xl`, `--space-6` padding, `--shadow-2xl` |
+| Panel | `--bg-elevated`, `--radius-xl`, `--space-6` padding, `--shadow-2xl`; at least `--space-4` from the viewport's sides |
+| Long content | The panel scrolls; its header and footer stay in view, so Close and the action are always in reach |
 | Max widths | `--modal-width-sm` 480px / `--modal-width-md` 640px / `--modal-width-lg` 800px |
 | Header | `--text-xl` Barlow 600, `--text-brand`, bottom 1px `--border`, `--space-4` `--space-6` padding |
 | Footer | Top 1px `--border`, `--space-4` `--space-6` padding, right-aligned buttons |
 | Enter | Fade + scale 95% → 100%, `--duration-normal` `--ease-out` |
 | Close | Top right, ghost button, 20px X icon |
 
-#### Toasts
+#### Banners
+Classes: `banner-success`, `banner-warning`, `banner-danger`, `banner-info`, `banner-neutral`. A notice that stays in the page: an expiring certification, a closed station, a failed sync.
+
 | Property | Value |
 |---|---|
-| Position | Fixed, top right, `--space-4` from the edges |
-| Size | 360px max width, `--radius-lg`, `--shadow-lg` |
+| Surface | `--*-surface`, 1px `--*-mark` border, `--radius-lg`, `--space-4` padding |
+| Icon | First child, 20px, `--*-mark` |
+| Text | `--text-sm`: a 600 title in `--text-primary`, detail in `--text-secondary-on-status` |
+| Role | `role="alert"` only when it appears in answer to an action or an emergency; otherwise `role="status"` or none |
+
+#### Toasts
+Classes: `toast-region` (one per app, holding every toast) and `toast-success`, `toast-warning`, `toast-danger`, `toast-info`.
+
+| Property | Value |
+|---|---|
+| Position | Fixed, `--space-4` from the right edge and below the top bar (`--topbar-height`). Under 640px, across the bottom, in reach of a thumb |
+| Stack | At most three, newest last; the oldest goes first |
+| Size | `--toast-width` (360px) max width, `--radius-lg`, `--shadow-lg` |
 | Style | `--bg-elevated` with a 4px left border in the status mark (`--*-mark`) |
 | Content | 20px status icon + `--text-sm` bold title + `--text-sm` `--text-secondary-elevated` description (toasts are elevated, §5.4); X to dismiss |
-| Dismiss | Success and info after 5s; warning and danger persist |
-| Enter | Slide in from the right, `--duration-slow` `--ease-out` |
+| Action | One `btn-ghost btn-sm` after the text: **Undo** for anything reversible, Retry for a failure. An action must also be reachable elsewhere |
+| Dismiss | Success and info after 5s, or 10s with an action, paused while hovered or focused; warning and danger persist |
+| Enter | Slide in from the right (up from the bottom on phones), `--duration-slow` `--ease-out` |
+
+#### Loading
+Classes: `spinner`, `skeleton`, and `aria-busy="true"` on a button (Buttons, above).
+
+| Wait | Show |
+|---|---|
+| An action the user took | `aria-busy` on its button |
+| Content whose shape is known (a roster, a card) | `skeleton` blocks sized to it |
+| Content of unknown shape | `spinner` with a text label: "Loading crew…" |
+| Longer than 10 seconds, or offline | Say so, with Retry; never leave a spinner running alone |
+
+Show nothing for the first 300ms, so a fast answer doesn't flash. Put `aria-busy="true"` on the region that is loading; the spinner and skeleton are decoration (`aria-hidden`).
 
 #### Empty states
 | Property | Value |
@@ -669,7 +747,7 @@ Classes: `modal-backdrop`, `modal-panel` (md; `modal-sm`, `modal-md`, `modal-lg`
 | Action | Primary or outline button, centered below |
 
 ### 9.3 Spacing, radius, elevation
-- **Spacing**: 4px base: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96 (`--space-1` … `--space-24`). Use only these values for margin, padding and gap. The one exception is the badge's `3px 10px` padding (§7), which keeps a 12px label at 24px tall.
+- **Spacing**: 4px base, set in rem (`--space-1` is 0.25rem): 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96 (`--space-1` … `--space-24`). Use only these values for margin, padding and gap. The one exception is the badge's `3px 10px` padding (§7), which keeps a 12px label at 24px tall.
 - **Radius**: `--radius-none` (tables) · `--radius-sm` 4 (tags) · `--radius-md` 6 (sm and md buttons, inputs) · `--radius-lg` 8 (cards, lg buttons) · `--radius-xl` 12 (modals, hero) · `--radius-full` (avatars, badges and other pills). Don't mix rounded and sharp corners within one card.
 - **Shadow**: `--shadow-sm` → `--shadow-2xl`. In dark mode surfaces get lighter as they rise (page Navy 900 → card Navy 700 → elevated Navy 500), and shadows deepen.
 
@@ -720,9 +798,11 @@ Set it before first paint (an inline script in `<head>` or server-rendered) so t
 | Borders | `--border` | `#E5E7EB` | `rgba(255,255,255,0.10)` |
 | Input border | `--border-input` | `#7D8696` Gray 550 | `#8B95A5` Gray 500 |
 | Primary button | `--accent` / `--accent-hover` | `#C8102E` / `#9A0C24` | `#C8102E` / `#9A0C24` |
+| Primary and danger button borders | `--border-accent` / `--border-danger` | `transparent` (none) | `#F0596F` Red 400 / `#F87171` Danger lifted: 3:1 on every dark surface |
 | Secondary button | `--bg-secondary` / `--bg-secondary-hover` | `#1B2A4A` / `#0F1A30` | `#2A3F6A` / `#4A6491` |
 | Secondary button border | `--border-secondary` | `transparent` (none) | `#8B95A5` Gray 500: 3:1 on every dark surface |
-| Focus ring | `--focus-ring` | `#2A3F6A` Navy 500 | `#F28C9A` Red 300 |
+| Focus ring | `--focus-ring` | `#2A3F6A` Navy 500 | `#C5D0E0` Navy 100: neutral, so it can't be taken for the red error border |
+| Focus ring on navy chrome | `--focus-ring-on-navy` | `#C5D0E0` Navy 100 | `#C5D0E0` Navy 100 |
 | Input error glow | `--danger-ring-shadow` | `rgba(220,38,38,0.15)` Danger at 15% | `rgba(248,113,113,0.25)` Danger lifted at 25% |
 | Status text | `--success-fg` … `--neutral-fg` | Text tones (§4.3) | Lifted / pale tones (§4.3) |
 | Status surfaces | `--success-surface` … | `-bg` tints | Lifted color at 14% opacity |
@@ -732,8 +812,8 @@ Set it before first paint (an inline script in `<head>` or server-rendered) so t
 | Neutral surface | `--neutral-surface` | `#F3F4F6` | `rgba(255,255,255,0.08)` |
 | Hover overlay | `--bg-hover` | `#F3F4F6` | `rgba(255,255,255,0.06)`: at 8%, Gray 400 text on a hovered card row is 4.4:1 |
 | Modal / drawer backdrop | `--overlay` | `rgba(0,0,0,0.5)` black at 50% | `rgba(0,0,0,0.7)` black at 70%: deepens like the shadows |
-| Disabled button / input | `--bg-disabled` / `--bg-input-disabled` | `#E5E7EB` / `#F3F4F6` | white at 8% / 5% |
-| Disabled text | `--text-disabled` | `#9CA3AF` | `#646C79` |
+| Disabled button / input | `--bg-disabled` / `--bg-input-disabled` | `#F3F4F6` | white at 4% |
+| Disabled text | `--text-disabled` | `#7D8696` Gray 550 | `#8B95A5` Gray 500 |
 | Shadows | `--shadow-sm` … `-2xl` | 5–20% black | 30–50% black |
 
 **Rules**
@@ -746,7 +826,9 @@ Set it before first paint (an inline script in `<head>` or server-rendered) so t
 - Test every state in both modes, especially focus rings, errors and disabled inputs.
 
 ### 9.5 Focus ring
-One rule; `--focus-ring` and `--focus-ring-shadow` flip in dark mode.
+One rule; `--focus-ring` and `--focus-ring-shadow` flip in dark mode. The component classes carry it; an app adds the rule below for its own links and controls.
+
+**Navy chrome is dark in both modes.** Put the `on-navy` class on the sidebar, a navy top bar or a navy marketing band: it points both tokens at `--focus-ring-on-navy` for everything inside.
 
 ```css
 :focus-visible {
@@ -761,13 +843,14 @@ One rule; `--focus-ring` and `--focus-ring-shadow` flip in dark mode.
 |---|---|---|
 | `--duration-fast` | 100ms | Hover color changes |
 | `--duration-normal` | 200ms | Dropdowns, tooltips, modals, sidebar |
-| `--duration-slow` | 300ms | Toasts, drawers (**maximum** for any animation) |
+| `--duration-slow` | 300ms | Toasts, drawers (**maximum** for any animation that isn't a loading loop) |
+| `--duration-spin` | 800ms | One turn of a `spinner`, and the skeleton's fade: the only looping animations |
 | `--ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` | Entrances |
 | `--ease-in-out` | `cubic-bezier(0.4, 0, 0.2, 1)` | Two-way transitions |
 
 - Animate only `transform` and `opacity`.
 - **No entrance animations on page load.** Content must be visible immediately.
-- Under `prefers-reduced-motion: reduce`, cut durations to about 0 and replace slides with fades.
+- Under `prefers-reduced-motion: reduce`, cut durations to about 0 and replace slides with fades. A spinner fades in place instead of turning.
 - Sidebar expand/collapse: `--duration-normal`. Modal enter: fade + scale, `--duration-normal`. Toast enter: slide, `--duration-slow`. Hover: `--duration-fast` on background, color and border color.
 
 ### 9.7 Responsive breakpoints
@@ -823,25 +906,31 @@ Keep the product-UI restraint: no gradients on the brand colors, no glassmorphis
 ## 11. Email
 
 ### 11.1 Layout: the design-system wrappers
-Transactional email uses the wrappers in [`emails/`](./emails/README.md): `wrapSimpleMessage` (password reset, verification, notices), `wrapIncidentAlert` (callouts, apparatus OOS, expiring certifications) and `wrapDigest` (daily and weekly summaries). They produce:
+Transactional email uses the wrappers in [`emails/`](./emails/README.md): `wrapSimpleMessage` (password reset, verification, notices), `wrapIncidentAlert` (callouts, apparatus out of service, expiring certifications) and `wrapDigest` (daily and weekly summaries). They produce:
 
 ```
 Gray 50 page background, 600px column
 ├─ Header — white card section, the brandmark lockup centered (240px image, so the
 │     artwork clears the 160px minimum);
-│     the reversed lockup swaps in for dark-mode clients
+│     the reversed lockup swaps in for dark-mode clients.
+│     Incident alerts have no header: the status strip comes first and the lockup
+│     closes the card, so the status and the button are on a phone's first screen
 ├─ Body — white card
 │     Headline: Barlow 600, 24px / 1.3, Navy 700
 │     Paragraphs: 16px, primary text, line-height 1.6 (§5.3)
-│     Incident alerts: a status strip (status surface, 4px base-tone left bar,
-│       Barlow Condensed uppercase label in the status text tone) + facts table
 │     CTA button: Red 700, white 16px 600, 12px × 24px padding, 8px radius,
 │       48px tall; its URL shows below it as a fallback link
+│     Incident alerts: a status strip above the headline (status surface, 4px
+│       base-tone left bar, Barlow Condensed uppercase label in the status text
+│       tone), and a facts table below the button
+│     Digest items with a URL: the title is an underlined Red 700 link
 └─ Footer — Gray 50, centered 12px secondary text:
       "Scene Ready · sceneready.tech", why-you-got-this line, support address;
       Policy email gives its own reason and adds "Unsubscribe · Manage
       notifications" links above the support address
 ```
+
+**A strip or badge takes its state's §7 tone**: a dispatched callout is info, as in the app; danger is for out of service, expired and failed. Urgency comes from the headline and the button, not a second colour for the same state.
 
 Light is the default (inline styles). Dark activates in clients that honor `prefers-color-scheme` or Outlook's `[data-ogsc]`: surfaces flip to Navy 900 / 700, links lift to Red 300 and status text to its dark-mode `--*-fg` tones (the lifted and pale colours, §4.3). New email goes through these wrappers; product-specific templates move to them.
 
@@ -1021,12 +1110,14 @@ Product icons (`product-icon.svg`, a product's own `favicon.ico`) live in their 
 - ✓ Self-host the fonts; use Arial / Arial Narrow where Barlow can't load
 - ✓ Stick to the type scale (the marketing hero H1, §10, is the one size above it)
 - ✗ Don't add weights outside the type scale and component specs, essential text below 14px (screen) or 9pt (print), italics for emphasis, or gray headings
-- ✗ Don't set essential text, including timestamps and empty-value markers (`—`), in `--text-tertiary`
+- ✗ Don't set essential text, including timestamps, placeholders and empty-value markers (`—`), in `--text-tertiary`
 
 ### Layout and components
 - ✓ Use the 4px spacing scale, keep radius consistent within a component, and show loading states for async work
 - ✓ Pair every status with a text label
-- ✗ Don't mix rounded and sharp corners in one card, animate layout properties, use page-load entrance animations, or run any animation longer than 300ms
+- ✓ Show that a press registered: `aria-busy` on the button until the answer comes
+- ✓ Outline destructive actions; keep the solid `btn-danger-confirm` for the last step
+- ✗ Don't mix rounded and sharp corners in one card, animate layout properties, use page-load entrance animations, or run any animation longer than 300ms (loading loops aside)
 
 ### Voice
 - ✓ Be direct, specific and actionable, in the crew's own language

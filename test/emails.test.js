@@ -60,6 +60,17 @@ describe("wrapIncidentAlert", () => {
   });
 });
 
+describe("wrapIncidentAlert order", () => {
+  it("leads with the status, then the button, the facts and the logo", () => {
+    const input = FIXTURES.incident;
+    const html = wrapIncidentAlert(input);
+    const body = html.slice(html.indexOf("<body"));
+    const order = [input.badgeLabel.toUpperCase(), input.headline, input.cta.label, input.facts[0].label, 'alt="Scene Ready"'].map((w) => body.indexOf(`${w}`));
+    expect(order.every((i) => i > 0)).toBe(true);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+  });
+});
+
 describe("wrapSimpleMessage", () => {
   it("renders the greeting, body, button and footnote inside the card", () => {
     const input = FIXTURES.simple;
@@ -222,9 +233,19 @@ describe("wrapSimpleMessage order", () => {
 
 const badgeIn = (html, label) => elements(parse(html)).find((el) => el.tagName === "span" && text(el).trim() === label);
 
+describe("wrapDigest links", () => {
+  it("makes a linked title look like a link, unlike a plain one", () => {
+    const els = elements(parse(wrapDigest(FIXTURES.digest)));
+    const link = els.find((el) => el.tagName === "a" && text(el) === FIXTURES.digest.sections[0].items[0].title);
+    expect(styleOf(link)).toContain("text-decoration:underline");
+    expect(styleOf(link)).toContain(`color:${TOKENS.light.link}`);
+    expect(classOf(link)).toBe("t-link");
+  });
+});
+
 describe("wrapDigest badges", () => {
   it("draw a 6px status dot in the mark colour (§7)", () => {
-    const badge = badgeIn(wrapDigest(FIXTURES.digest), "OOS");
+    const badge = badgeIn(wrapDigest(FIXTURES.digest), "Out of service");
     const dot = badge.childNodes.find((c) => c.tagName === "span");
     expect(styleOf(dot).toLowerCase()).toContain(`background-color:${TOKENS.light.severity.danger.base.toLowerCase()}`);
     expect(px(styleOf(dot), "width")).toBe(6);

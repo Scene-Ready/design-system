@@ -22,7 +22,7 @@ export const FIXTURES = {
   incident: {
     subject: "Callout dispatched — 1421 Birch St",
     previewText: "Structure fire. Engine 12 dispatched at 14:03. Acknowledge to confirm response.",
-    severity: "danger",
+    severity: "info", // DISPATCHED is info in §7
     badgeLabel: "Callout dispatched",
     headline: "Structure fire — 1421 Birch St",
     summary: "Engine 12 has been dispatched. Acknowledge to confirm your response or open the incident for full details.",
@@ -82,7 +82,7 @@ export const FIXTURES = {
           {
             title: "Ladder 4 — out of service",
             description: "Pump pressure fault flagged at end of shift. Service appointment scheduled for May 5, 08:00.",
-            badge: { label: "OOS", severity: "danger" },
+            badge: { label: "Out of service", severity: "danger" },
           },
         ],
       },

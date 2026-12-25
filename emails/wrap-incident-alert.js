@@ -43,13 +43,16 @@ export function composeIncidentAlert(input, pieces) {
   const children = [
     fill(pieces.headline, { text: escapeHtml(headline) }),
     fill(pieces.bodyText, { text: escapeHtml(summary) }),
-    safeFacts.length > 0 ? fill(pieces.factsTable, { rows: factsRows(safeFacts) }) : "",
+    // The actions come before the facts, so the button is on a phone's first screen.
     safeCta ? fill(pieces.button, safeCta) + fill(pieces.fallbackLink, safeCta) : "",
     safeSecondary ? fill(pieces.link, safeSecondary) : "",
+    safeFacts.length > 0
+      ? fill(safeCta || safeSecondary ? pieces.factsTable : pieces.digestTable, { rows: factsRows(safeFacts) })
+      : "",
   ].join("");
 
   const body =
     fill(pieces.severityStrip[severity], { label: escapeHtml(badgeLabel.toUpperCase()) }) +
     fill(pieces.cardUnderStrip, { children });
-  return composeDocument(pieces, input, body);
+  return composeDocument(pieces, input, body, { logo: "last" });
 }

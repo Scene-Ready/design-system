@@ -108,3 +108,12 @@ describe("color-scheme", () => {
     expect(css).toMatch(/@media \(prefers-color-scheme: dark\) \{\s*:root:not\(\[data-theme='light'\]\) \{[^{}]*color-scheme: dark;/);
   });
 });
+
+describe("install examples", () => {
+  it.each(["../README.md", "../emails/README.md"])("%s pins the version in package.json", (file) => {
+    const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+    const pins = [...readFileSync(new URL(file, import.meta.url), "utf8").matchAll(/refs\/tags\/v(\d+\.\d+\.\d+)/g)].map((m) => m[1]);
+    expect(pins.length).toBeGreaterThan(0);
+    expect(new Set(pins)).toEqual(new Set([version]));
+  });
+});

@@ -60,6 +60,7 @@
   --color-red-900: var(--red-900);
   --color-red-700: var(--red-700);
   --color-red-500: var(--red-500);
+  --color-red-400: var(--red-400);
   --color-red-300: var(--red-300);
   --color-red-100: var(--red-100);
   --color-red-50: var(--red-50);
@@ -107,9 +108,9 @@
 
   /* ---------- Semantic aliases (switch with the theme: OS or data-theme) ---------- */
 
-  /* Surfaces: bg-page, bg-card … These names are for bg- only: border-input is
-     the input's white fill, not --border-input (use border-border-input), and
-     the secondary button's navy fill is bg-secondary-fill, not bg-secondary. */
+  /* Surfaces: bg-page, bg-card … Some names mean a different token per property
+     (input, secondary, disabled, accent, brand); the overrides at the end of this block
+     make each utility read the right one. */
   --color-page: var(--bg-page);
   --color-card: var(--bg-card);
   --color-elevated: var(--bg-elevated);
@@ -122,8 +123,7 @@
   --color-secondary-fill-hover: var(--bg-secondary-hover);
   --color-overlay: var(--overlay);   /* bg-overlay, backdrop:bg-overlay: modal and drawer backdrops */
 
-  /* Text: text-primary, text-secondary … Disabled text is text-disabled-fg;
-     text-disabled is the disabled background colour. */
+  /* Text: text-primary, text-secondary … */
   --color-primary: var(--text-primary);
   --color-secondary: var(--text-secondary);
   --color-secondary-elevated: var(--text-secondary-elevated);   /* secondary text on bg-elevated */
@@ -139,9 +139,8 @@
   --color-border-input: var(--border-input);
   --color-border-secondary: var(--border-secondary);   /* the secondary button's border */
 
-  /* Accent and focus. accent is the fill (bg-accent: buttons, active bars);
-     accent-fg is red text (links), which lifts to Red 300 in dark mode. Never
-     use text-accent for text: in dark mode it is Red 700 on navy (2.4:1). */
+  /* Accent and focus. accent is the fill (bg-accent: buttons); accent-fg is red text
+     (links), which lifts to Red 300 in dark mode. */
   --color-accent: var(--accent);
   --color-accent-fg: var(--text-accent);
   --color-accent-fg-hover: var(--text-accent-hover);
@@ -170,13 +169,26 @@
   --color-brand-surface: var(--brand-surface);
   --color-brand-mark: var(--brand-mark);
   /* Non-status brand marks: progress bars, timeline dots and rails, step indicators
-     (bg-navy-mark, border-navy-mark). Navy 700, lifting to Navy 200 in dark. Never
-     bg-brand: that is text-brand's colour, white in dark. */
+     (bg-navy-mark, border-navy-mark). Navy 700, lifting to Navy 200 in dark. */
   --color-navy-mark: var(--navy-mark);
   /* Environment marking (§9.8), non-prod only: bg-env-mark text-env-on-mark. Prefer
      the env-strip and env-chip classes. Not a status colour. */
   --color-env-mark: var(--env-mark);
   --color-env-on-mark: var(--env-on-mark);
+
+  /* ---------- One name, one meaning per property ----------
+     Tailwind reads --background-color-*, --text-color-* and --border-color-* before
+     --color-*. Without these, border-input is the input's white fill, bg-secondary is grey
+     text, text-disabled is a background, text-accent is 2.4:1 in dark and bg-brand is
+     white in dark. The long names (border-border-input, bg-secondary-fill …) still work. */
+  --background-color-secondary: var(--bg-secondary);
+  --background-color-secondary-hover: var(--bg-secondary-hover);
+  --background-color-brand: var(--navy-mark);
+  --text-color-disabled: var(--text-disabled);
+  --text-color-accent: var(--text-accent);
+  --text-color-accent-hover: var(--text-accent-hover);
+  --border-color-input: var(--border-input);
+  --border-color-secondary: var(--border-secondary);
 }
 
 @theme inline reference {
@@ -246,10 +258,19 @@
  * utility, comes later in the CSS and wins. Decided in ADR 0002.
  *
  * Interactive classes carry the §9.5 focus ring, a disabled state (:disabled or
- * aria-disabled="true"), and no transitions under prefers-reduced-motion. On
- * touch screens a button's hit area grows to 44px; its visible size doesn't (§6). Sizes are tokens; the only
- * literals are stroke widths (as §9.5 writes them) and the 44px target.
+ * aria-disabled="true"), a pressed state (:active), and no transitions under
+ * prefers-reduced-motion. Hover sits inside @media (hover: hover), so it can't stick after
+ * a tap. Where any input is touch (any-pointer: coarse, which includes a laptop with a
+ * touchscreen) a button's hit area grows to 44px; its visible size doesn't (§6). Sizes are
+ * tokens; the only literals are stroke widths (as §9.5 writes them) and the 44px target.
  */
+
+/* Put on-navy on navy chrome (the sidebar, a navy top bar): everything inside it, app
+   markup included, gets a focus ring that shows on navy in light mode too (§9.5). */
+@utility on-navy {
+  --focus-ring: var(--focus-ring-on-navy);
+  --focus-ring-shadow: var(--focus-ring-on-navy-shadow);
+}
 
 /* Buttons. btn is the base every variant includes; use a variant, not btn alone. */
 @utility btn {
@@ -283,16 +304,34 @@
   &:disabled,
   &[aria-disabled='true'] {
     background-color: var(--bg-disabled);
-    border-color: transparent;
+    border-color: var(--border);
     color: var(--text-disabled);
     cursor: default;
   }
-  /* A link styled as a button has no disabled attribute; stop it navigating. */
+  /* A link styled as a button has no disabled attribute. This stops clicks only: Enter
+     still follows a focused link, so the app must also leave out its href. */
   &[aria-disabled='true'] {
     pointer-events: none;
   }
+  /* Pressed: the only feedback a touch gets, since hover needs a hovering pointer. */
+  &:active:not(:disabled, [aria-disabled='true'], [aria-busy='true']) {
+    transform: scale(0.97);
+  }
+  /* Busy (§9.2): a spinner takes the icon's place, or leads the label. The button keeps its
+     colours and focus; a second click does nothing, but the app must ignore Enter. */
+  &[aria-busy='true'] {
+    cursor: progress;
+    pointer-events: none;
+  }
+  &[aria-busy='true']::before {
+    @apply spinner;
+    content: '';
+  }
+  :where(&[aria-busy='true']) > svg {
+    display: none;
+  }
   /* §6: on touch screens, a centred 44px hit area around the visible button. */
-  @media (pointer: coarse) {
+  @media (any-pointer: coarse) {
     position: relative;
     &::after {
       content: '';
@@ -308,6 +347,9 @@
   }
   @media (prefers-reduced-motion: reduce) {
     transition-duration: 0s;
+    &:active:not(:disabled, [aria-disabled='true'], [aria-busy='true']) {
+      transform: none;
+    }
   }
 }
 
@@ -333,12 +375,20 @@
   border-radius: var(--radius-lg);
 }
 
-/* Hover applies only to an enabled button, so a disabled one shows no change. */
+/* Hover and pressed apply only to an enabled button, so a disabled one shows no change.
+   Filled buttons carry a border that is transparent in light and a lifted tone in dark,
+   where the fills are under 3:1 on cards and elevated surfaces (§8). */
 @utility btn-primary {
   @apply btn btn-md;
   background-color: var(--accent);
+  border-color: var(--border-accent);
   color: var(--text-inverse);
-  &:hover:not(:disabled, [aria-disabled='true']) {
+  @media (hover: hover) {
+    &:hover:not(:disabled, [aria-disabled='true']) {
+      background-color: var(--accent-hover);
+    }
+  }
+  &:active:not(:disabled, [aria-disabled='true']) {
     background-color: var(--accent-hover);
   }
 }
@@ -347,18 +397,30 @@
   background-color: var(--bg-secondary);
   border-color: var(--border-secondary);
   color: var(--text-inverse);
-  &:hover:not(:disabled, [aria-disabled='true']) {
+  @media (hover: hover) {
+    &:hover:not(:disabled, [aria-disabled='true']) {
+      background-color: var(--bg-secondary-hover);
+    }
+  }
+  &:active:not(:disabled, [aria-disabled='true']) {
     background-color: var(--bg-secondary-hover);
   }
 }
+/* The border stays --text-brand on hover: in dark the hover fill is Navy 500, the same as
+   --bg-elevated, so in a modal the border is all that shows the button. */
 @utility btn-outline {
   @apply btn btn-md;
   background-color: transparent;
   border-color: var(--text-brand);
   color: var(--text-brand);
-  &:hover:not(:disabled, [aria-disabled='true']) {
+  @media (hover: hover) {
+    &:hover:not(:disabled, [aria-disabled='true']) {
+      background-color: var(--bg-secondary);
+      color: var(--text-inverse);
+    }
+  }
+  &:active:not(:disabled, [aria-disabled='true']) {
     background-color: var(--bg-secondary);
-    border-color: var(--bg-secondary);
     color: var(--text-inverse);
   }
 }
@@ -366,15 +428,42 @@
   @apply btn btn-md;
   background-color: transparent;
   color: var(--text-brand);
-  &:hover:not(:disabled, [aria-disabled='true']) {
+  @media (hover: hover) {
+    &:hover:not(:disabled, [aria-disabled='true']) {
+      background-color: var(--bg-hover);
+    }
+  }
+  &:active:not(:disabled, [aria-disabled='true']) {
     background-color: var(--bg-hover);
   }
 }
+/* Danger red and the primary's brand red are 1.2:1 apart, so form tells them apart: a
+   destructive action is outlined until btn-danger-confirm, the last step (ADR 0003). */
 @utility btn-danger {
   @apply btn btn-md;
+  background-color: transparent;
+  border-color: var(--danger-mark);
+  color: var(--danger-fg);
+  @media (hover: hover) {
+    &:hover:not(:disabled, [aria-disabled='true']) {
+      background-color: var(--danger-surface);
+    }
+  }
+  &:active:not(:disabled, [aria-disabled='true']) {
+    background-color: var(--danger-surface);
+  }
+}
+@utility btn-danger-confirm {
+  @apply btn btn-md;
   background-color: var(--danger);
+  border-color: var(--border-danger);
   color: var(--text-inverse);
-  &:hover:not(:disabled, [aria-disabled='true']) {
+  @media (hover: hover) {
+    &:hover:not(:disabled, [aria-disabled='true']) {
+      background-color: var(--danger-hover);
+    }
+  }
+  &:active:not(:disabled, [aria-disabled='true']) {
     background-color: var(--danger-hover);
   }
 }
@@ -413,7 +502,7 @@
   transition-timing-function: var(--ease-in-out);
 
   &::placeholder {
-    color: var(--text-tertiary);
+    color: var(--text-secondary);
     opacity: 1;
   }
   /* A textarea grows with its rows instead of keeping the input height. */
@@ -452,7 +541,7 @@
   height: var(--space-8);
   padding-inline: var(--space-2);
   font-size: var(--text-sm);
-  @media (pointer: coarse) {
+  @media (any-pointer: coarse) {
     font-size: var(--text-base);
   }
 }
@@ -465,7 +554,9 @@
    its picker as an md btn-outline, with the states read from the input. */
 @utility field-file {
   display: block;
-  max-width: 100%;
+  /* width, not max-width: a percentage width lets the input shrink in a grid or flex cell. */
+  width: 100%;
+  min-width: 0;
   border-radius: var(--radius-md);
   font-family: var(--font-sans);
   font-size: var(--text-sm);
@@ -495,9 +586,14 @@
     transition-duration: var(--duration-fast);
     transition-timing-function: var(--ease-in-out);
   }
-  &:enabled:hover::file-selector-button {
+  @media (hover: hover) {
+    &:enabled:hover::file-selector-button {
+      background-color: var(--bg-secondary);
+      color: var(--text-inverse);
+    }
+  }
+  &:enabled:active::file-selector-button {
     background-color: var(--bg-secondary);
-    border-color: var(--bg-secondary);
     color: var(--text-inverse);
   }
   /* The ring goes on the input, which takes the focus, around button and file name. */
@@ -512,12 +608,12 @@
   }
   &:disabled::file-selector-button {
     background-color: var(--bg-disabled);
-    border-color: transparent;
+    border-color: var(--border);
     color: var(--text-disabled);
     cursor: default;
   }
   /* §6: the whole input opens the picker, so it carries the 44px hit area. */
-  @media (pointer: coarse) {
+  @media (any-pointer: coarse) {
     min-height: 44px;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -528,7 +624,7 @@
 }
 @utility field-error {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-1);
   margin-top: var(--space-1);
   font-size: var(--text-sm);
@@ -539,7 +635,129 @@
   :where(&) > svg {
     width: var(--space-4);
     height: var(--space-4);
+    /* Centres the icon on the message's first line. */
+    margin-top: calc(var(--space-1) / 2);
     flex-shrink: 0;
+  }
+}
+/* Help text below an input, tied to it with aria-describedby. */
+@utility field-help {
+  margin-top: var(--space-1);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--text-secondary);
+  :where(.modal-panel) & {
+    color: var(--text-secondary-elevated);
+  }
+}
+/* A checkbox or radio button with its label: <label class="field-choice"><input
+   type="checkbox" class="field-check"> Label</label>. Tapping the label toggles it, so on
+   touch the label carries the 44px target. */
+@utility field-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+  color: var(--text-primary);
+  cursor: pointer;
+  &:has(:disabled) {
+    color: var(--text-disabled);
+    cursor: default;
+  }
+  @media (any-pointer: coarse) {
+    min-height: 44px;
+    padding-block: var(--space-2);
+  }
+}
+/* The box itself, on <input type="checkbox"> or type="radio". Checked takes the secondary
+   button's fill, as the switch does, and a mark drawn with clip-path. */
+@utility field-check {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex-shrink: 0;
+  width: var(--space-5);
+  height: var(--space-5);
+  /* Centres the 20px box on a label's first 16px / 1.6 line. */
+  margin: calc(var(--space-1) / 2) 0 0;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+
+  &:is([type='radio']) {
+    border-radius: var(--radius-full);
+  }
+  &::before {
+    content: '';
+    width: var(--space-3);
+    height: var(--space-3);
+    background-color: var(--text-inverse);
+    clip-path: polygon(14% 47%, 0 61%, 39% 100%, 100% 22%, 85% 9%, 37% 71%);
+    transform: scale(0);
+  }
+  &:is([type='radio'])::before {
+    width: var(--space-2);
+    height: var(--space-2);
+    border-radius: var(--radius-full);
+    clip-path: none;
+  }
+  &:indeterminate:not([type='radio'])::before {
+    clip-path: inset(40% 0);
+  }
+  &:checked,
+  &:indeterminate:not([type='radio']) {
+    background-color: var(--bg-secondary);
+    border-color: var(--border-secondary);
+  }
+  &:checked::before,
+  &:indeterminate:not([type='radio'])::before {
+    transform: scale(1);
+  }
+  &[aria-invalid='true'] {
+    border-color: var(--danger-mark);
+    box-shadow: inset 0 0 0 1px var(--danger-mark), 0 0 0 3px var(--danger-ring-shadow);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--focus-ring-shadow);
+  }
+  &:disabled {
+    background-color: var(--bg-disabled);
+    border-color: var(--border);
+    color: var(--text-disabled);
+    cursor: default;
+  }
+  &:disabled::before {
+    background-color: var(--text-disabled);
+  }
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background-color: Canvas;
+    border-color: ButtonText;
+    &:checked,
+    &:indeterminate:not([type='radio']) {
+      background-color: Highlight;
+      border-color: Highlight;
+    }
+    &::before {
+      background-color: HighlightText;
+    }
+    &:focus-visible {
+      outline-color: CanvasText;
+      box-shadow: none;
+    }
+    &:disabled {
+      background-color: Canvas;
+      border-color: GrayText;
+    }
+    &:disabled::before {
+      background-color: GrayText;
+    }
   }
 }
 
@@ -553,12 +771,22 @@
    shadow, so 32px items in 4px of padding make 40px, the height of an md input. */
 @utility segmented {
   display: inline-flex;
+  /* A row too long for its container wraps instead of widening the page. */
+  flex-wrap: wrap;
+  max-width: 100%;
   align-items: center;
   gap: var(--space-1);
   padding: var(--space-1);
   background-color: var(--bg-input);
   box-shadow: inset 0 0 0 1px var(--border-input);
   border-radius: var(--radius-md);
+  /* 32px items 12px apart, so the 44px hit areas of two wrapped rows meet, not overlap. */
+  @media (any-pointer: coarse) {
+    row-gap: var(--space-3);
+    &:where(.segmented-grid) {
+      row-gap: var(--space-1);
+    }
+  }
 }
 /* segmented-grid: add it to a segmented group with many options (incident types) to
    lay the items out in a grid, columns from the app's grid-cols-*. It sets only the
@@ -589,7 +817,12 @@
   transition-duration: var(--duration-fast);
   transition-timing-function: var(--ease-in-out);
 
-  &:hover:not(:disabled, [aria-pressed='true'], [aria-checked='true'], [data-state='on']) {
+  @media (hover: hover) {
+    &:hover:not(:disabled, [aria-pressed='true'], [aria-checked='true'], [data-state='on']) {
+      background-color: var(--bg-hover);
+    }
+  }
+  &:active:not(:disabled, [aria-pressed='true'], [aria-checked='true'], [data-state='on']) {
     background-color: var(--bg-hover);
   }
   &[aria-pressed='true'],
@@ -600,9 +833,16 @@
     color: var(--text-inverse);
     font-weight: 600;
   }
-  &[aria-pressed='true']:hover:not(:disabled),
-  &[aria-checked='true']:hover:not(:disabled),
-  &[data-state='on']:hover:not(:disabled) {
+  @media (hover: hover) {
+    &[aria-pressed='true']:hover:not(:disabled),
+    &[aria-checked='true']:hover:not(:disabled),
+    &[data-state='on']:hover:not(:disabled) {
+      background-color: var(--bg-secondary-hover);
+    }
+  }
+  &[aria-pressed='true']:active:not(:disabled),
+  &[aria-checked='true']:active:not(:disabled),
+  &[data-state='on']:active:not(:disabled) {
     background-color: var(--bg-secondary-hover);
   }
   &:focus-visible {
@@ -621,9 +861,12 @@
     border-color: transparent;
     color: var(--text-disabled);
   }
-  /* §6: on touch screens, a centred 44px hit area around the visible item. */
-  @media (pointer: coarse) {
+  /* §6: on touch, a centred 44px hit area around the visible item, at least 44px wide so
+     two neighbours' areas don't overlap. In a grid, rows sit 4px apart, so a 44px area
+     would take taps from the row above: there the item itself grows to 44px instead. */
+  @media (any-pointer: coarse) {
     position: relative;
+    min-width: 44px;
     &::after {
       content: '';
       position: absolute;
@@ -634,6 +877,27 @@
       min-width: 44px;
       min-height: 44px;
       transform: translate(-50%, -50%);
+    }
+    :where(.segmented-grid) > & {
+      min-width: 0;
+      min-height: 44px;
+      &::after {
+        content: none;
+      }
+    }
+  }
+  /* Forced colours drop the fill; keep the selection visible in system colours. */
+  @media (forced-colors: active) {
+    &[aria-pressed='true'],
+    &[aria-checked='true'],
+    &[data-state='on'] {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      border-color: Highlight;
+      color: HighlightText;
+    }
+    &:focus-visible {
+      outline-color: CanvasText;
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -683,7 +947,12 @@
     transition-duration: var(--duration-fast);
     transition-timing-function: var(--ease-in-out);
   }
-  &:hover:not(:disabled, [aria-checked='true'], :checked) {
+  @media (hover: hover) {
+    &:hover:not(:disabled, [aria-checked='true'], :checked) {
+      background-color: var(--bg-hover);
+    }
+  }
+  &:active:not(:disabled, [aria-checked='true'], :checked) {
     background-color: var(--bg-hover);
   }
   &[aria-checked='true'],
@@ -701,8 +970,14 @@
   &:checked:dir(rtl)::before {
     transform: translateX(calc(-1 * var(--space-4)));
   }
-  &[aria-checked='true']:hover:not(:disabled),
-  &:checked:hover:not(:disabled) {
+  @media (hover: hover) {
+    &[aria-checked='true']:hover:not(:disabled),
+    &:checked:hover:not(:disabled) {
+      background-color: var(--bg-secondary-hover);
+    }
+  }
+  &[aria-checked='true']:active:not(:disabled),
+  &:checked:active:not(:disabled) {
     background-color: var(--bg-secondary-hover);
   }
   &:focus-visible {
@@ -723,7 +998,7 @@
     background-color: var(--text-disabled);
   }
   /* §6: on touch screens, a centred 44px hit area around the visible track. */
-  @media (pointer: coarse) {
+  @media (any-pointer: coarse) {
     &::after {
       content: '';
       position: absolute;
@@ -740,6 +1015,35 @@
     transition-duration: 0s;
     &::before {
       transition-duration: 0s;
+    }
+  }
+  /* Forced colours drop box-shadows and backgrounds, which is the whole switch: draw it in
+     system colours. */
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background-color: Canvas;
+    box-shadow: inset 0 0 0 1px ButtonText;
+    &::before {
+      background-color: ButtonText;
+    }
+    &[aria-checked='true'],
+    &:checked {
+      background-color: Highlight;
+      box-shadow: inset 0 0 0 1px Highlight;
+    }
+    &[aria-checked='true']::before,
+    &:checked::before {
+      background-color: HighlightText;
+    }
+    &:focus-visible {
+      outline-color: CanvasText;
+    }
+    &:disabled {
+      background-color: Canvas;
+      box-shadow: inset 0 0 0 1px GrayText;
+    }
+    &:disabled::before {
+      background-color: GrayText;
     }
   }
 }
@@ -784,6 +1088,260 @@
   @apply count;
   background-color: var(--danger);
   color: var(--text-inverse);
+}
+
+/* Status badge (§7): <span class="status-success">On Duty</span>. The dot is drawn by the
+   class. Brand (ON SCENE) draws a chevron instead, because its dark-mode mark is 1.2:1 from
+   danger's: working and broken can't differ by the label alone. Use a tone, not status alone. */
+@utility status {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: calc(var(--space-3) / 2);
+  min-height: var(--space-6);
+  padding-inline: calc(var(--space-5) / 2);
+  border-radius: var(--radius-full);
+  font-family: var(--font-condensed);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  white-space: nowrap;
+  &::before {
+    content: '';
+    flex-shrink: 0;
+    width: calc(var(--space-3) / 2);
+    height: calc(var(--space-3) / 2);
+    border-radius: var(--radius-full);
+  }
+  @media (forced-colors: active) {
+    &::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
+}
+@utility status-success {
+  @apply status;
+  background-color: var(--success-surface);
+  color: var(--success-fg);
+  &::before {
+    background-color: var(--success-mark);
+  }
+}
+@utility status-warning {
+  @apply status;
+  background-color: var(--warning-surface);
+  color: var(--warning-fg);
+  &::before {
+    background-color: var(--warning-mark);
+  }
+}
+@utility status-danger {
+  @apply status;
+  background-color: var(--danger-surface);
+  color: var(--danger-fg);
+  &::before {
+    background-color: var(--danger-mark);
+  }
+}
+@utility status-info {
+  @apply status;
+  background-color: var(--info-surface);
+  color: var(--info-fg);
+  &::before {
+    background-color: var(--info-mark);
+  }
+}
+@utility status-neutral {
+  @apply status;
+  background-color: var(--neutral-surface);
+  color: var(--neutral-fg);
+  &::before {
+    background-color: var(--neutral-mark);
+  }
+}
+@utility status-brand {
+  @apply status;
+  background-color: var(--brand-surface);
+  color: var(--text-brand);
+  &::before {
+    width: calc(var(--space-5) / 2);
+    height: var(--space-2);
+    border-radius: var(--radius-none);
+    background-color: var(--brand-mark);
+    clip-path: polygon(50% 0, 100% 62%, 100% 100%, 50% 42%, 0 100%, 0 62%);
+  }
+}
+
+/* Banner (§9.2): a notice in the page. Icon first, then the text; secondary text inside is
+   text-secondary-on-status. Use a tone, not banner alone. */
+@utility banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--text-primary);
+  :where(&) > svg {
+    width: var(--space-5);
+    height: var(--space-5);
+    flex-shrink: 0;
+  }
+}
+@utility banner-success {
+  @apply banner;
+  background-color: var(--success-surface);
+  border-color: var(--success-mark);
+  :where(&) > svg {
+    color: var(--success-mark);
+  }
+}
+@utility banner-warning {
+  @apply banner;
+  background-color: var(--warning-surface);
+  border-color: var(--warning-mark);
+  :where(&) > svg {
+    color: var(--warning-mark);
+  }
+}
+@utility banner-danger {
+  @apply banner;
+  background-color: var(--danger-surface);
+  border-color: var(--danger-mark);
+  :where(&) > svg {
+    color: var(--danger-mark);
+  }
+}
+@utility banner-info {
+  @apply banner;
+  background-color: var(--info-surface);
+  border-color: var(--info-mark);
+  :where(&) > svg {
+    color: var(--info-mark);
+  }
+}
+@utility banner-neutral {
+  @apply banner;
+  background-color: var(--neutral-surface);
+  border-color: var(--neutral-mark);
+  :where(&) > svg {
+    color: var(--neutral-mark);
+  }
+}
+
+/* Toasts (§9.2). One toast-region per app holds them: below the top bar at the top right,
+   and across the bottom, in reach of a thumb, on phones. It lets clicks through between
+   toasts. As a popover="manual" it also shows over an open <dialog>. */
+@utility toast-region {
+  position: fixed;
+  inset: calc(var(--topbar-height) + var(--space-4)) var(--space-4) auto auto;
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: min(var(--toast-width), calc(100% - 2 * var(--space-4)));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background-color: transparent;
+  pointer-events: none;
+  &:is([popover]):not(:popover-open) {
+    display: none;
+  }
+  @media (width < 40rem) {
+    inset: auto var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom)) var(--space-4);
+    width: auto;
+  }
+}
+/* A toast: icon, text, then an optional btn-ghost btn-sm action (Undo) and Close. */
+@utility toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-inline-start-width: 4px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--text-primary);
+  pointer-events: auto;
+  animation: sr-toast-in var(--duration-slow) var(--ease-out);
+  :where(&) > svg {
+    width: var(--space-5);
+    height: var(--space-5);
+    flex-shrink: 0;
+  }
+  @media (width < 40rem) {
+    animation-name: sr-toast-up;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+@utility toast-success {
+  @apply toast;
+  border-inline-start-color: var(--success-mark);
+  :where(&) > svg {
+    color: var(--success-mark);
+  }
+}
+@utility toast-warning {
+  @apply toast;
+  border-inline-start-color: var(--warning-mark);
+  :where(&) > svg {
+    color: var(--warning-mark);
+  }
+}
+@utility toast-danger {
+  @apply toast;
+  border-inline-start-color: var(--danger-mark);
+  :where(&) > svg {
+    color: var(--danger-mark);
+  }
+}
+@utility toast-info {
+  @apply toast;
+  border-inline-start-color: var(--info-mark);
+  :where(&) > svg {
+    color: var(--info-mark);
+  }
+}
+
+/* Loading (§9.2). spinner is a 16px ring in the text colour, for work with no size to show;
+   skeleton is a placeholder block the app sizes to the content that will replace it. Both
+   are decoration: put aria-busy on the region and say what is loading in text. */
+@utility spinner {
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--space-4);
+  height: var(--space-4);
+  border: 2px solid currentcolor;
+  border-inline-end-color: transparent;
+  border-radius: var(--radius-full);
+  animation: sr-spin var(--duration-spin) linear infinite;
+  /* Reduced motion: it fades in place instead of turning. */
+  @media (prefers-reduced-motion: reduce) {
+    animation: sr-pulse calc(2 * var(--duration-spin)) var(--ease-in-out) infinite alternate;
+  }
+}
+@utility skeleton {
+  border-radius: var(--radius-sm);
+  background-color: var(--border);
+  animation: sr-pulse var(--duration-spin) var(--ease-in-out) infinite alternate;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 }
 
 /* Environment marking (§9.8), rendered only outside prod. env-strip is a hazard-tape
@@ -847,6 +1405,8 @@
   margin: auto;
   overflow-y: auto;
   padding: var(--space-6);
+  /* A focused field scrolls clear of the sticky header and footer. */
+  scroll-padding-block: var(--space-20);
   background-color: var(--bg-elevated);
   color: var(--text-primary);
   border: 0;
@@ -854,6 +1414,10 @@
   box-shadow: var(--shadow-2xl);
   animation: sr-modal-in var(--duration-normal) var(--ease-out);
 
+  /* A <dialog> has no modal-backdrop to give it a margin, so it keeps its own on phones. */
+  &:is(dialog) {
+    width: calc(100% - 2 * var(--space-4));
+  }
   &::backdrop {
     background-color: var(--overlay);
     animation: sr-fade-in var(--duration-normal) var(--ease-out);
@@ -887,6 +1451,13 @@
   line-height: var(--leading-xl);
   font-weight: 600;
   color: var(--text-brand);
+  /* Stays in view while a long panel scrolls, unless the viewport is too short to spare it. */
+  @media (min-height: 24rem) {
+    position: sticky;
+    top: calc(-1 * var(--space-6));
+    z-index: 1;
+    background-color: var(--bg-elevated);
+  }
 }
 @utility modal-footer {
   display: flex;
@@ -896,9 +1467,17 @@
   margin: var(--space-6) calc(-1 * var(--space-6)) calc(-1 * var(--space-6));
   padding: var(--space-4) var(--space-6);
   border-top: 1px solid var(--border);
+  /* Stays in view while a long panel scrolls, unless the viewport is too short to spare it. */
+  @media (min-height: 24rem) {
+    position: sticky;
+    bottom: calc(-1 * var(--space-6));
+    z-index: 1;
+    background-color: var(--bg-elevated);
+  }
 }
 
-/* Cards. Header and footer run edge to edge, like the modal's. */
+/* Cards. Header and footer run edge to edge and lay out like the modal's: a title with its
+   action at the end, and buttons at the end. */
 @utility card {
   padding: var(--space-6);
   background-color: var(--bg-card);
@@ -907,6 +1486,10 @@
   box-shadow: var(--shadow-md);
 }
 @utility card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
   margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) var(--space-6);
   padding: var(--space-4) var(--space-6);
   border-bottom: 1px solid var(--border);
@@ -916,7 +1499,41 @@
   font-weight: 600;
   color: var(--text-brand);
 }
+/* A card that is itself a link or button. Its border darkens too: a shadow barely shows on
+   navy. Don't nest other controls in it. */
+@utility card-interactive {
+  @apply card;
+  display: block;
+  color: var(--text-primary);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition-property: border-color;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-in-out);
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--border-input);
+      box-shadow: var(--shadow-lg);
+    }
+  }
+  &:active {
+    border-color: var(--text-brand);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--focus-ring-shadow);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 0s;
+  }
+}
 @utility card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
   margin: var(--space-6) calc(-1 * var(--space-6)) calc(-1 * var(--space-6));
   padding: var(--space-4) var(--space-6);
   border-top: 1px solid var(--border);
@@ -932,5 +1549,28 @@
 @keyframes sr-fade-in {
   from {
     opacity: 0;
+  }
+}
+/* Toast enter: from the right, or up from the bottom on phones. */
+@keyframes sr-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+@keyframes sr-toast-up {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+@keyframes sr-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes sr-pulse {
+  to {
+    opacity: 0.4;
   }
 }

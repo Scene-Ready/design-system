@@ -63,16 +63,23 @@ const tokens = new Set(
   ),
 );
 
-const BUTTONS = ["btn-primary", "btn-secondary", "btn-outline", "btn-ghost", "btn-danger"];
+const BUTTONS = ["btn-primary", "btn-secondary", "btn-outline", "btn-ghost", "btn-danger", "btn-danger-confirm"];
 const SIZES = ["btn-sm", "btn-md", "btn-lg"];
-const FIELDS = ["field-label", "field-input", "field-sm", "field-lg", "field-file", "field-error"];
+const FIELDS = ["field-label", "field-input", "field-sm", "field-lg", "field-file", "field-error", "field-help", "field-choice", "field-check"];
 const MODALS = ["modal-backdrop", "modal-panel", "modal-sm", "modal-md", "modal-lg", "modal-header", "modal-footer"];
-const CARDS = ["card", "card-header", "card-footer"];
+const CARDS = ["card", "card-interactive", "card-header", "card-footer"];
 const SEGMENTED = ["segmented", "segmented-grid", "segmented-item"];
 const COUNTS = ["count", "count-info", "count-warning", "count-danger"];
+const TONES = ["success", "warning", "danger", "info"];
+const STATUSES = ["brand", "neutral", ...TONES].map((t) => `status-${t}`);
+const NOTICES = [...["neutral", ...TONES].map((t) => `banner-${t}`), "toast-region", ...TONES.map((t) => `toast-${t}`)];
+const LOADING = ["spinner", "skeleton"];
 const ENV = ["env-strip", "env-chip"];
-const ALL = [...BUTTONS, ...SIZES, ...FIELDS, ...MODALS, ...CARDS, ...SEGMENTED, "switch", ...COUNTS, ...ENV];
+const ALL = [...BUTTONS, ...SIZES, ...FIELDS, ...MODALS, ...CARDS, ...SEGMENTED, "switch", ...COUNTS, ...STATUSES, ...NOTICES, ...LOADING, "on-navy", ...ENV];
 const INTERACTIVE = [...BUTTONS, "field-input", "field-file"];
+const inHover = (r) => r.media.some((m) => m.includes("hover: hover"));
+// Rules outside any @media but the hover query, so states can be read whatever the device.
+const plain = (r) => !r.media.some((m) => m.startsWith("@media") && !m.includes("hover: hover"));
 
 // Stroke widths are literals, as §9.5 writes them: 1px borders, 2px outlines and their
 // offset, the 3px error and 4px focus glows. 44px is the touch target. Everything else
@@ -140,7 +147,7 @@ describe("component classes", () => {
     expect(shadow).toContain("var(--focus-ring-shadow)");
   });
 
-  it("stops a disabled link styled as a button from navigating", async () => {
+  it("stops clicks on a disabled link styled as a button", async () => {
     const decls = own(rules(await build(["btn-primary"])), "btn-primary")
       .filter((r) => r.selector.includes("[aria-disabled"))
       .flatMap((r) => r.decls);
@@ -172,7 +179,7 @@ describe("component classes", () => {
     const button = (state) =>
       Object.fromEntries(
         own(all, "field-file")
-          .filter((r) => !r.media.some((m) => m.startsWith("@media")))
+          .filter(plain)
           .filter((r) => r.selector === `.field-file${state}::file-selector-button`)
           .flatMap((r) => r.decls)
           .map((d) => [d.prop, d.value]),
@@ -213,8 +220,92 @@ describe("component classes", () => {
     expect(value("btn-outline", "color", ":hover")).toBe("var(--text-inverse)");
     expect(value("btn-ghost", "color")).toBe("var(--text-brand)");
     expect(value("btn-ghost", "background-color", ":hover")).toBe("var(--bg-hover)");
-    expect(value("btn-danger", "background-color")).toBe("var(--danger)");
-    expect(value("btn-danger", "background-color", ":hover")).toBe("var(--danger-hover)");
+    // Its border shows it on a dark --bg-elevated, where the hover fill matches the surface.
+    expect(value("btn-outline", "border-color", ":hover")).toBeUndefined();
+    // ADR 0003: outlined until the last step, so it can't be mistaken for the red primary.
+    expect(value("btn-danger", "background-color")).toBe("transparent");
+    expect(value("btn-danger", "border-color")).toBe("var(--danger-mark)");
+    expect(value("btn-danger", "color")).toBe("var(--danger-fg)");
+    expect(value("btn-danger", "background-color", ":hover")).toBe("var(--danger-surface)");
+    expect(value("btn-danger-confirm", "background-color")).toBe("var(--danger)");
+    expect(value("btn-danger-confirm", "background-color", ":hover")).toBe("var(--danger-hover)");
+    // Dark-mode boundaries: the red fills are under 3:1 on dark cards and elevated surfaces.
+    expect(value("btn-primary", "border-color")).toBe("var(--border-accent)");
+    expect(value("btn-danger-confirm", "border-color")).toBe("var(--border-danger)");
+  });
+
+  it("keeps every hover style behind @media (hover: hover), so none sticks after a tap", async () => {
+    const hovers = rules(await build(ALL)).filter((r) => /:hover/.test(r.selector));
+    expect(hovers.length).toBeGreaterThan(8);
+    expect(hovers.filter((r) => !inHover(r)).map((r) => r.selector)).toEqual([]);
+  });
+
+  it.each([...BUTTONS, "segmented-item", "switch", "card-interactive"])("%s has a pressed state", async (cls) => {
+    const pressed = own(rules(await build([cls])), cls).filter((r) => r.selector.includes(":active") && r.media.every((m) => m.startsWith("@layer")));
+    expect(pressed.flatMap((r) => r.decls).length).toBeGreaterThan(0);
+  });
+
+  it("shows a spinner on an aria-busy button, keeping its label and swallowing clicks", async () => {
+    const all = rules(await build(["btn-primary"]));
+    const busy = (r) => r.selector.includes('[aria-busy="true"]') && !r.selector.includes(":not(");
+    const at = (pred) => all.filter((r) => busy(r) && pred(r)).flatMap((r) => r.decls);
+    expect(at((r) => r.selector.endsWith("]"))).toContainEqual({ prop: "pointer-events", value: "none" });
+    expect(at((r) => r.selector.endsWith("]")).map((d) => d.prop)).not.toContain("color");
+    const ring = at((r) => r.selector.endsWith(":before"));
+    expect(ring.find((d) => d.prop === "animation")?.value).toContain("sr-spin");
+    expect(ring).toContainEqual({ prop: "content", value: '""' });
+    // The icon gives up its place to the spinner, so a button with one keeps its width.
+    expect(at((r) => r.selector.endsWith("> svg"))).toContainEqual({ prop: "display", value: "none" });
+  });
+
+  it("draws the switch, checkbox and selected segment in system colours under forced colours", async () => {
+    for (const cls of ["switch", "field-check", "segmented-item"]) {
+      const forced = own(rules(await build([cls])), cls).filter((r) => r.media.some((m) => m.includes("forced-colors: active")));
+      const decls = forced.flatMap((r) => r.decls);
+      expect(decls, cls).toContainEqual({ prop: "forced-color-adjust", value: "none" });
+      expect(decls.filter((d) => d.prop === "background-color").map((d) => d.value.toLowerCase()), cls).toContain("highlight");
+    }
+  });
+
+  it("gives navy chrome its own focus ring", async () => {
+    const decls = own(rules(await build(["on-navy"])), "on-navy").flatMap((r) => r.decls);
+    expect(decls).toContainEqual({ prop: "--focus-ring", value: "var(--focus-ring-on-navy)" });
+  });
+
+  it("keeps a long modal's header and footer in view", async () => {
+    const all = rules(await build(["modal-header", "modal-footer"]));
+    for (const [cls, side] of [["modal-header", "top"], ["modal-footer", "bottom"]]) {
+      const decls = own(all, cls).flatMap((r) => r.decls);
+      expect(decls, cls).toContainEqual({ prop: "position", value: "sticky" });
+      expect(decls.map((d) => d.prop), cls).toContain(side);
+      expect(decls, cls).toContainEqual({ prop: "background-color", value: "var(--bg-elevated)" });
+    }
+  });
+
+  // §7: the badge the guide used to leave as prose.
+  it.each(STATUSES)("draws %s from its own tone, with a dot", async (cls) => {
+    const tone = cls.replace("status-", "");
+    const mine = own(rules(await build([cls])), cls).filter(plain);
+    const decls = mine.filter((r) => r.selector === `.${cls}`).flatMap((r) => r.decls);
+    const dot = mine.filter((r) => r.selector === `.${cls}:before`).flatMap((r) => r.decls);
+    expect(decls).toContainEqual({ prop: "background-color", value: `var(--${tone}-surface)` });
+    expect(decls).toContainEqual({ prop: "color", value: tone === "brand" ? "var(--text-brand)" : `var(--${tone}-fg)` });
+    expect(dot).toContainEqual({ prop: "background-color", value: `var(--${tone}-mark)` });
+    // ON SCENE differs from OUT OF SERVICE by shape: their dark marks are 1.2:1 apart.
+    expect(dot.some((d) => d.prop === "clip-path")).toBe(tone === "brand");
+  });
+
+  it("gives names shared by several properties the token for each property", async () => {
+    const all = rules(await build(["border-input", "border-secondary", "bg-secondary", "bg-brand", "bg-accent", "text-disabled", "text-accent", "text-secondary"]));
+    const value = (cls) => all.find((r) => r.selector.split(",").some((x) => x.trim() === `.${cls}`))?.decls[0].value;
+    expect(value("border-input")).toBe("var(--border-input)");
+    expect(value("border-secondary")).toBe("var(--border-secondary)");
+    expect(value("bg-secondary")).toBe("var(--bg-secondary)");
+    expect(value("bg-brand")).toBe("var(--navy-mark)");
+    expect(value("bg-accent")).toBe("var(--accent)");
+    expect(value("text-disabled")).toBe("var(--text-disabled)");
+    expect(value("text-accent")).toBe("var(--text-accent)");
+    expect(value("text-secondary")).toBe("var(--text-secondary)");
   });
 
   it("lets a size class and app utilities override a variant's defaults", async () => {
@@ -247,9 +338,7 @@ describe("component classes", () => {
     ["aria-pressed", "aria-checked", "data-state"].every((a) => selector.includes(`.segmented-item[${a}=`));
 
   it("draws a segmented item's selected state from its ARIA, with more than colour", async () => {
-    const mine = own(rules(await build(["segmented-item"])), "segmented-item").filter(
-      (r) => !r.media.some((m) => m.startsWith("@media")),
-    );
+    const mine = own(rules(await build(["segmented-item"])), "segmented-item").filter(plain);
     const decls = (pred) => Object.fromEntries(mine.filter(pred).flatMap((r) => r.decls).map((d) => [d.prop, d.value]));
     const base = decls((r) => r.selector === ".segmented-item");
     const selected = decls((r) => selectedIn(r.selector) && !r.selector.includes(":"));
@@ -305,7 +394,7 @@ describe("component classes", () => {
     expect(display("segmented")).toBe("inline-flex");
     expect(display("segmented-grid")).toBe("grid");
     // Same specificity, so the later rule wins: segmented-grid must come after segmented.
-    const at = (cls) => css.search(new RegExp(`\\.${cls}(?![\\w-])[^{]*\\{`));
+    const at = (cls) => css.search(new RegExp(`^\\s*\\.${cls}\\s*\\{`, "m"));
     expect(at("segmented-grid")).toBeGreaterThan(at("segmented"));
     // It changes the layout only: the group's surface, boundary, radius, padding and gap stay
     // segmented's, and the columns stay the app's grid-cols-*.
@@ -317,12 +406,20 @@ describe("component classes", () => {
     expect(own(all, "segmented-item").some((r) => r.selector.includes("[aria-pressed='true']") || r.selector.includes('[aria-pressed="true"]'))).toBe(true);
   });
 
+  it("grows grid items to 44px on touch instead of overlapping their hit areas", async () => {
+    const coarse = rules(await build(["segmented-item"])).filter(
+      (r) => r.media.some((m) => m.includes("any-pointer: coarse")) && r.selector.startsWith(":where(.segmented-grid)"),
+    );
+    expect(coarse.filter((r) => !r.selector.endsWith("after")).flatMap((r) => r.decls)).toContainEqual({ prop: "min-height", value: "44px" });
+    expect(coarse.filter((r) => r.selector.endsWith("after")).flatMap((r) => r.decls)).toContainEqual({ prop: "content", value: "none" });
+  });
+
   describe("switch", () => {
     // Both on selectors, and each starting a selector, not inside the off hover's :not().
     const isOn = (selector) =>
       [/(^|,\s*)\.switch\[aria-checked=.true.\]/, /(^|,\s*)\.switch:checked/].every((re) => re.test(selector));
     async function states() {
-      const mine = own(rules(await build(["switch"])), "switch").filter((r) => !r.media.some((m) => m.startsWith("@media")));
+      const mine = own(rules(await build(["switch"])), "switch").filter(plain);
       return (pred) => Object.fromEntries(mine.filter(pred).flatMap((r) => r.decls).map((d) => [d.prop, d.value]));
     }
 

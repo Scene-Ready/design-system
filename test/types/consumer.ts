@@ -18,7 +18,7 @@ const html: string = wrapSimpleMessage({
 
 wrapIncidentAlert({
   subject: "Callout dispatched",
-  severity: "danger",
+  severity: "info",
   badgeLabel: "Callout dispatched",
   headline: "Structure fire",
   summary: "Engine 12 dispatched.",
@@ -34,7 +34,7 @@ wrapDigest({
   sections: [
     {
       title: "Apparatus",
-      items: [{ title: "Ladder 4", description: "Pump fault.", url: "https://x.test", meta: "08:00", badge: { label: "OOS", severity: "danger" } }],
+      items: [{ title: "Ladder 4", description: "Pump fault.", url: "https://x.test", meta: "08:00", badge: { label: "Out of service", severity: "danger" } }],
     },
   ],
   cta: { label: "Open Dashboard", url: "https://platform.sceneready.app" },
