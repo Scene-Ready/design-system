@@ -49,7 +49,11 @@ function cut(html) {
 const FONT_LINKS = /<!--\[if !mso\]><!-->\s*<link [\s\S]*?<!--<!\[endif\]-->/g;
 
 function compileDocument() {
-  const html = compile(DOCUMENT);
+  // mjml writes the images' mobile styles into the head only for a document that has an
+  // image, so compile it with the logo in place, then cut the logo out: it's its own piece.
+  const slot = "<mj-raw>{{body}}</mj-raw>";
+  const withLogo = compile(DOCUMENT.replace(slot, marked(SOURCE.logo.mjml) + slot));
+  const html = withLogo.slice(0, withLogo.indexOf(BEGIN)) + withLogo.slice(withLogo.indexOf(END) + END.length);
   if (html.match(FONT_LINKS)?.length !== 1) throw new Error("font links not found in the document");
   return html.replace(FONT_LINKS, "{{fonts}}");
 }

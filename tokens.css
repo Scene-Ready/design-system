@@ -35,6 +35,7 @@
   --red-900:  #9A0C24;   /* Red Dark — primary button hover */
   --red-700:  #C8102E;
   --red-500:  #E8334E;
+  --red-400:  #F0596F;   /* dark-mode border of the primary button: 3.2:1 on Navy 500 */
   --red-300:  #F28C9A;
   --red-100:  #FCE4E8;
   --red-50:   #FFF1F3;
@@ -113,14 +114,15 @@
   --tracking-caps:    0.05em;
   --tracking-eyebrow: 0.1em;
 
-  /* Spacing */
+  /* Spacing. In rem, like the type scale and Tailwind's own steps, so a control grows
+     with its text when someone raises the browser's default font size. */
   --space-0:  0;
-  --space-1:  4px;   --space-2:  8px;
-  --space-3:  12px;  --space-4:  16px;
-  --space-5:  20px;  --space-6:  24px;
-  --space-8:  32px;  --space-10: 40px;
-  --space-12: 48px;  --space-16: 64px;
-  --space-20: 80px;  --space-24: 96px;
+  --space-1:  0.25rem;  --space-2:  0.5rem;   /* 4px, 8px */
+  --space-3:  0.75rem;  --space-4:  1rem;     /* 12px, 16px */
+  --space-5:  1.25rem;  --space-6:  1.5rem;   /* 20px, 24px */
+  --space-8:  2rem;     --space-10: 2.5rem;   /* 32px, 40px */
+  --space-12: 3rem;     --space-16: 4rem;     /* 48px, 64px */
+  --space-20: 5rem;     --space-24: 6rem;     /* 80px, 96px */
 
   /* Radius */
   --radius-none: 0;
@@ -141,6 +143,7 @@
   --duration-fast:   100ms;
   --duration-normal: 200ms;
   --duration-slow:   300ms;
+  --duration-spin:   800ms;   /* one turn of a loading spinner: the one looping animation (§9.6) */
   --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
 
@@ -152,6 +155,7 @@
   --modal-width-sm:    480px;   /* modal max widths (BRANDING §9.2) */
   --modal-width-md:    640px;
   --modal-width-lg:    800px;
+  --toast-width:       360px;   /* toast max width (BRANDING §9.2) */
 
   /* Layering (BRANDING §9.3): one z-index order for every app. Steps of 10 leave
      room for an app's own layer between two. */
@@ -178,7 +182,7 @@
   --text-secondary: var(--gray-600);
   --text-secondary-elevated: var(--gray-600);   /* secondary text on --bg-elevated (menus, popovers, modals, toasts) */
   --text-secondary-on-status: var(--gray-650);  /* secondary text on any --*-surface or --brand-surface: Gray 600 is 4.4:1 on the Brand surface over the page */
-  --text-tertiary:  var(--gray-550);   /* placeholders and decorative text: 3:1 on page, card, elevated and input surfaces */
+  --text-tertiary:  var(--gray-550);   /* decorative text only: 3:1 on page, card, elevated and input surfaces */
   --text-inverse:   var(--white);
   --text-brand:     var(--navy-700);
   --text-accent:    var(--red-700);
@@ -193,18 +197,24 @@
   --accent:            var(--red-700);
   --focus-ring:        var(--navy-500);
   --focus-ring-shadow: rgba(42, 63, 106, 0.2);
+  /* Navy chrome (sidebar, navy bars) in either mode: Navy 500 is 1.4:1 on Navy 700. The
+     on-navy class points --focus-ring here for everything inside it. */
+  --focus-ring-on-navy:        var(--navy-100);
+  --focus-ring-on-navy-shadow: rgba(197, 208, 224, 0.3);
   --danger-ring-shadow: rgba(220, 38, 38, 0.15);   /* input error glow: --danger at 15% */
 
   /* Interaction states */
   --accent-hover:        var(--red-900);   /* primary button hover */
+  --border-accent:       transparent;      /* primary button border: none in light */
   --danger-hover:        var(--danger-dark);
+  --border-danger:       transparent;      /* solid danger button border: none in light */
   --bg-secondary:        var(--navy-700);  /* secondary (navy) button fill */
   --bg-secondary-hover:  var(--navy-900);
   --border-secondary:    transparent;      /* secondary button border: none in light */
   --bg-hover:            var(--gray-100);  /* ghost button / nav item hover */
-  --bg-disabled:         var(--gray-200);  /* disabled button */
+  --bg-disabled:         var(--gray-100);  /* disabled button */
   --bg-input-disabled:   var(--gray-100);
-  --text-disabled:       var(--gray-400);
+  --text-disabled:       var(--gray-550);  /* 3.3:1 on --bg-disabled: exempt from AA, but crews still need to read it */
   --overlay:             rgba(0, 0, 0, 0.5);   /* modal and drawer backdrop: black at 50% */
 
   /* Mode-aware semantic status text (lifts in dark mode). Light mode uses the
@@ -275,20 +285,22 @@
 
   /* Accent / focus */
   --accent:            var(--red-700);   /* fills stay Red 700: white text on Red 500 is 4.2:1 */
-  --focus-ring:        var(--red-300);   /* 3:1 on every dark surface; Red 500 is 2.5:1 on elevated */
-  --focus-ring-shadow: rgba(242, 140, 154, 0.25);
+  --focus-ring:        var(--navy-100);  /* neutral: a red ring reads as the red error border (1.2:1 apart) */
+  --focus-ring-shadow: rgba(197, 208, 224, 0.3);
   --danger-ring-shadow: rgba(248, 113, 113, 0.25);   /* --danger-light: the base tone barely shows on navy */
 
   /* Interaction states */
   --accent-hover:        var(--red-900);
+  --border-accent:       var(--red-400);   /* the Red 700 fill is 1.8:1 on elevated; this is 3.2:1 there */
   --danger-hover:        var(--danger-dark);
+  --border-danger:       var(--danger-light);   /* the fill is 2.2:1 on elevated; this is 3.8:1 there */
   --bg-secondary:        var(--navy-500);  /* navy-700 would vanish on cards */
   --bg-secondary-hover:  var(--navy-300);
   --border-secondary:    var(--gray-500);  /* the fill is 1.0:1 on elevated; this is 3.4:1 there */
   --bg-hover:            rgba(255, 255, 255, 0.06);   /* 8% puts Gray 400 text at 4.4:1 on a card */
-  --bg-disabled:         rgba(255, 255, 255, 0.08);
-  --bg-input-disabled:   rgba(255, 255, 255, 0.05);
-  --text-disabled:       var(--gray-600);
+  --bg-disabled:         rgba(255, 255, 255, 0.04);
+  --bg-input-disabled:   rgba(255, 255, 255, 0.04);
+  --text-disabled:       var(--gray-500);
   --overlay:             rgba(0, 0, 0, 0.7);   /* deepens like the shadows: 50% barely dims a navy page */
 
   /* Lifted semantic status */
@@ -358,20 +370,22 @@
 
     /* Accent / focus */
     --accent:            var(--red-700);   /* fills stay Red 700: white text on Red 500 is 4.2:1 */
-    --focus-ring:        var(--red-300);   /* 3:1 on every dark surface; Red 500 is 2.5:1 on elevated */
-    --focus-ring-shadow: rgba(242, 140, 154, 0.25);
+    --focus-ring:        var(--navy-100);  /* neutral: a red ring reads as the red error border (1.2:1 apart) */
+    --focus-ring-shadow: rgba(197, 208, 224, 0.3);
     --danger-ring-shadow: rgba(248, 113, 113, 0.25);   /* --danger-light: the base tone barely shows on navy */
 
     /* Interaction states */
     --accent-hover:        var(--red-900);
+    --border-accent:       var(--red-400);   /* the Red 700 fill is 1.8:1 on elevated; this is 3.2:1 there */
     --danger-hover:        var(--danger-dark);
+    --border-danger:       var(--danger-light);   /* the fill is 2.2:1 on elevated; this is 3.8:1 there */
     --bg-secondary:        var(--navy-500);  /* navy-700 would vanish on cards */
     --bg-secondary-hover:  var(--navy-300);
     --border-secondary:    var(--gray-500);  /* the fill is 1.0:1 on elevated; this is 3.4:1 there */
     --bg-hover:            rgba(255, 255, 255, 0.06);   /* 8% puts Gray 400 text at 4.4:1 on a card */
-    --bg-disabled:         rgba(255, 255, 255, 0.08);
-    --bg-input-disabled:   rgba(255, 255, 255, 0.05);
-    --text-disabled:       var(--gray-600);
+    --bg-disabled:         rgba(255, 255, 255, 0.04);
+    --bg-input-disabled:   rgba(255, 255, 255, 0.04);
+    --text-disabled:       var(--gray-500);
     --overlay:             rgba(0, 0, 0, 0.7);   /* deepens like the shadows: 50% barely dims a navy page */
 
     /* Lifted semantic status */

@@ -77,17 +77,17 @@ const STATUSES = ["success", "warning", "danger", "info", "neutral"];
 
 // Each entry: [modes, foreground, backgrounds, minimum].
 // Exempt by decision (design-system#10), so not listed:
-// - --text-disabled: disabled controls are exempt from 1.4.3;
 // - --text-secondary on --bg-elevated: secondary text there is
 //   --text-secondary-elevated (design-system#42).
-// --text-tertiary is held to 3:1, not 4.5:1, by decision (design-system#56): it is for
-// placeholders and decorative text only; empty-value markers are --text-secondary.
+// --text-tertiary is held to 3:1, not 4.5:1: it is for decorative text only. Placeholders
+// and empty-value markers are --text-secondary.
 const RULES = [
   [["light", "dark"], "--text-primary", [...surfaces, "--bg-elevated"], TEXT],
   [["light", "dark"], "--text-secondary", surfaces, TEXT],
   [["light", "dark"], "--text-secondary-elevated", ["--bg-elevated"], TEXT],
   [["dark"], "--text-tertiary", surfaces, TEXT],
-  // Placeholders sit on the input fill; decorative text on any surface.
+  // Placeholders sit on the input fill.
+  [["light", "dark"], "--text-secondary", ["--bg-input"], TEXT],
   [["light", "dark"], "--text-tertiary", [...surfaces, "--bg-elevated", "--bg-input"], UI],
   [["light", "dark"], "--text-brand", surfaces, TEXT],
   [["light", "dark"], "--text-accent", surfaces, TEXT],
@@ -109,6 +109,16 @@ const RULES = [
   [["light", "dark"], "--text-brand", ["--brand-surface"], TEXT],
   [["light", "dark"], "--brand-mark", [...surfaces, "--brand-surface"], UI],
   [["light", "dark"], "--focus-ring", [...surfaces, "--bg-elevated"], UI],
+  // Navy chrome (on-navy): the sidebar, plain or with its active row's white tint, and the
+  // navy bars, which are Navy 700 or 900 in both modes.
+  [["light", "dark"], "--focus-ring-on-navy", ["--bg-sidebar", "--navy-700", "--navy-900"], UI],
+  // The active nav bar (§9.1).
+  [["light", "dark"], "--red-300", ["--bg-sidebar"], UI],
+  // The outlined danger button (§9.2): its border and label, at rest and hovered.
+  [["light", "dark"], "--danger-mark", ["--bg-elevated"], UI],
+  [["light", "dark"], "--danger-fg", ["--bg-elevated"], TEXT],
+  // Disabled labels are exempt from 1.4.3, but crews still read what is unavailable.
+  [["light", "dark"], "--text-disabled", [...surfaces, "--bg-elevated"].map((under) => `--bg-disabled on ${under}`), UI],
   // The input border is what makes a field (and the segmented group) identifiable, on
   // every surface one can sit on (design-system#52).
   [["light", "dark"], "--border-input", [...surfaces, "--bg-elevated", "--bg-input"], UI],
@@ -161,6 +171,11 @@ const BOUNDARIES = [
   // item, plain and hovered, on its group's --bg-input.
   [["light", "dark"], "--bg-secondary", "--border-secondary", [...surfaces, "--bg-elevated", "--bg-input"]],
   [["light", "dark"], "--bg-secondary-hover", "--border-secondary", ["--bg-input"]],
+  // The outline button hovered: its fill is --bg-secondary, its border stays --text-brand.
+  [["light", "dark"], "--bg-secondary", "--text-brand", [...surfaces, "--bg-elevated"]],
+  // The red fills, at rest and hovered.
+  ...["--accent", "--accent-hover"].map((fill) => [["light", "dark"], fill, "--border-accent", [...surfaces, "--bg-elevated"]]),
+  ...["--danger", "--danger-hover"].map((fill) => [["light", "dark"], fill, "--border-danger", [...surfaces, "--bg-elevated"]]),
 ];
 
 const failures = [];

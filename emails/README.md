@@ -13,7 +13,7 @@ Each function takes a structured input object and returns a complete HTML docume
 ## Install
 
 ```sh
-npm install https://codeload.github.com/Scene-Ready/design-system/tar.gz/refs/tags/v0.20.0
+npm install https://codeload.github.com/Scene-Ready/design-system/tar.gz/refs/tags/v0.30.0
 ```
 
 The wrappers have no runtime dependencies. They run in a Cloudflare Worker, in Node, or anywhere else with plain JavaScript.
@@ -27,6 +27,8 @@ The templates are MJML (`scripts/email-source.js`), compiled when the package is
 After changing a template or `emails/tokens.js`, run `npm run build:emails` and commit `emails/compiled.js`. `npm run check` fails if it's out of date, and its tests check that each wrapper's output matches what `mjml` makes of the whole document.
 
 ## Usage
+
+`wrapIncidentAlert` opens with the status strip and puts its buttons above the facts, so both are on a phone's first screen; the logo closes the email. The other two open with the logo.
 
 ```js
 import { wrapSimpleMessage, wrapIncidentAlert, wrapDigest } from "@scene-ready/design-system";
@@ -44,7 +46,7 @@ const html = wrapSimpleMessage({
 ```js
 const html = wrapIncidentAlert({
   subject: "Callout dispatched — Engine 12",
-  severity: "danger",                    // "info" | "success" | "warning" | "danger" | "neutral"
+  severity: "info",                      // the state's §7 tone: "info" | "success" | "warning" | "danger" | "neutral"
   badgeLabel: "Callout dispatched",
   headline: "Structure fire — 1421 Birch St",
   summary: "Engine 12 dispatched at 14:03. Acknowledge to confirm response.",
@@ -113,7 +115,7 @@ The default logo URLs point at this repo's git tag — convenient for developmen
 | Field          | Required | Type                                | Notes                                                                |
 | -------------- | -------- | ----------------------------------- | -------------------------------------------------------------------- |
 | `subject`      | yes      | `string`                            |                                                                      |
-| `severity`     | yes      | `"info" \| "success" \| "warning" \| "danger" \| "neutral"` | Drives strip + badge color.                                |
+| `severity`     | yes      | `"info" \| "success" \| "warning" \| "danger" \| "neutral"` | Drives the strip's color. Use the state's tone in BRANDING.md §7: a dispatched callout is `info`, as in the app. |
 | `badgeLabel`   | yes      | `string`                            | Rendered uppercase in Barlow Condensed.                              |
 | `headline`     | yes      | `string`                            |                                                                      |
 | `summary`      | yes      | `string`                            | Lead paragraph.                                                      |
