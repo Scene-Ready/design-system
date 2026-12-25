@@ -15,6 +15,7 @@ BRANDING.md's first principle is that people use our work in gloves and in movin
 - The classes read their size from tokens (`--control-*`, `--check-size`, `--switch-thumb`), and the attribute changes the tokens. An app changes one attribute, not its classes.
 - `data-density="standard"` restores the defaults inside a field-size screen.
 - The default stays 40px.
+- Since v0.32.0 the status badge grows too (`--status-*`). `status-lg` gives the same size without the setting, for boards.
 
 ## Alternatives considered
 

@@ -72,10 +72,11 @@ const SEGMENTED = ["segmented", "segmented-grid", "segmented-item"];
 const COUNTS = ["count", "count-info", "count-warning", "count-danger"];
 const TONES = ["success", "warning", "danger", "info"];
 const STATUSES = ["brand", "neutral", ...TONES].map((t) => `status-${t}`);
+const STATUS_SIZE = ["status-lg"];
 const NOTICES = [...["neutral", ...TONES].map((t) => `banner-${t}`), "toast-region", ...TONES.map((t) => `toast-${t}`)];
 const LOADING = ["spinner", "skeleton"];
 const ENV = ["env-strip", "env-chip"];
-const ALL = [...BUTTONS, ...SIZES, ...FIELDS, ...MODALS, ...CARDS, ...SEGMENTED, "switch", ...COUNTS, ...STATUSES, ...NOTICES, ...LOADING, "on-navy", ...ENV];
+const ALL = [...BUTTONS, ...SIZES, ...FIELDS, ...MODALS, ...CARDS, ...SEGMENTED, "switch", ...COUNTS, ...STATUSES, ...STATUS_SIZE, ...NOTICES, ...LOADING, "on-navy", ...ENV];
 const INTERACTIVE = [...BUTTONS, "field-input", "field-file"];
 const inHover = (r) => r.media.some((m) => m.includes("hover: hover"));
 // Rules outside any @media but the hover query, so states can be read whatever the device.
@@ -279,8 +280,22 @@ describe("component classes", () => {
     }
   });
 
+  // Navy chrome is dark in both themes, so its controls must look as they do in the dark one.
+  it("gives controls on navy chrome exactly their dark-theme colours", async () => {
+    const css = readFileSync(join(root, "tokens.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const read = (selector) =>
+      Object.fromEntries([...css.slice(css.indexOf(`${selector} {`)).match(/\{([^}]*)\}/)[1].matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+    const [base, dark] = [read(":root"), read("[data-theme='dark']")];
+    const value = (v) => { const ref = v.match(/^var\((--[\w-]+)\)$/); return ref ? value(base[ref[1]]) : v; };
+    const controls = rules(await build(["on-navy"])).filter((r) => r.selector.includes(".btn-ghost"));
+    expect(controls).toHaveLength(1);
+    expect(controls[0].decls.map((d) => d.prop)).toContain("--text-brand");
+    for (const { prop, value: v } of controls[0].decls) expect(value(v), prop).toBe(value(dark[prop]));
+    for (const cls of BUTTONS) expect(controls[0].selector).toContain(`.${cls}`);
+  });
+
   it("gives the usual focus ring back to what sits on a light surface inside navy chrome", async () => {
-    const reset = rules(await build(["on-navy"])).filter((r) => r.selector.includes(".bg-elevated"));
+    const reset = rules(await build(["on-navy"])).filter((r) => r.selector.includes(".bg-elevated") && !r.selector.includes(".btn-ghost"));
     expect(reset.flatMap((r) => r.decls)).toContainEqual({ prop: "--focus-ring", value: "var(--focus-ring-on-surface)" });
     // Its children only: the surface's own ring is drawn on the navy around it.
     for (const r of reset) expect(r.selector).toMatch(/> :where\(:not\(\.on-navy\)\)$/);

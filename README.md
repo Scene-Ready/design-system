@@ -20,7 +20,7 @@ Pin a release tag through GitHub's tarball URL. It needs no git, SSH key or `ins
 ```json
 {
   "dependencies": {
-    "@scene-ready/design-system": "https://codeload.github.com/Scene-Ready/design-system/tar.gz/refs/tags/v0.31.0"
+    "@scene-ready/design-system": "https://codeload.github.com/Scene-Ready/design-system/tar.gz/refs/tags/v0.32.0"
   }
 }
 ```
@@ -117,10 +117,11 @@ Spacing needs no mapping: Tailwind's `0.25rem` step equals `--space-1`, so `p-4`
 | `switch` | `<button role="switch" aria-checked>` or `<input type="checkbox" role="switch">`; on when `aria-checked="true"` or checked. Put its label beside it |
 | `count`, `count-info`, `count-warning`, `count-danger` | a count on a tab, nav item or outline or ghost button; `count` is neutral, `count-danger` is solid. Above 99, show `99+` |
 | `status-success`, `status-warning`, `status-danger`, `status-info`, `status-neutral`, `status-brand` | a status badge ([§7](./BRANDING.md#7-status-language)), dot included |
+| `status-lg` | beside a tone, on boards: `status-brand status-lg`, a 16px label in a 32px pill |
 | `banner-success` … `banner-neutral` | a notice in the page: an icon, then the text |
 | `toast-region`, `toast-success` … `toast-info` | the one container for toasts, and a toast. While a `<dialog>` is open the region must be inside it ([Toasts over a dialog](#toasts-over-a-dialog)) |
 | `spinner`, `skeleton` | loading |
-| `on-navy` | navy chrome (sidebar, navy bars): gives everything inside a focus ring that shows on navy, except on a light surface in it, such as a menu |
+| `on-navy` | navy chrome (sidebar, navy bars): buttons, checkboxes, switches and the focus ring inside show on navy in light mode too. A light surface in it, such as a menu, keeps the page's theme |
 | `env-strip`, `env-chip` | non-prod only ([§9.8](./BRANDING.md#98-environment-marking)): the hazard strip pinned across the top of the viewport, on an empty `aria-hidden` element, and the `LOCAL` / `DEV` label beside the app's name. See [Marking a non-prod environment](#marking-a-non-prod-environment) |
 
 ```html
@@ -150,7 +151,7 @@ Spacing needs no mapping: Tailwind's `0.25rem` step equals `--space-1`, so `p-4`
 
 #### Field size
 
-`data-density="field"` on `<html>`, or on one screen, makes every control inside glove-sized: md buttons and inputs go from 40 to 56px, sm from 32 to 48px, with larger labels, checkboxes and switches. No class changes. `data-density="standard"` inside it puts a dense table back. See [BRANDING.md §9.2](./BRANDING.md#92-components).
+`data-density="field"` on `<html>`, or on one screen, makes every control inside glove-sized: md buttons and inputs go from 40 to 56px, sm from 32 to 48px, with larger labels, checkboxes, switches and status badges. No class changes. `data-density="standard"` inside it puts a dense table back. See [BRANDING.md §9.2](./BRANDING.md#92-components).
 
 #### Toasts over a dialog
 
@@ -309,6 +310,11 @@ const html = wrapSimpleMessage({
 ```
 
 Three wrappers are available — `wrapSimpleMessage`, `wrapIncidentAlert`, `wrapDigest` — each returning a complete HTML document string. Light + dark themes activate automatically via `prefers-color-scheme`. Pass plain text: the wrappers escape it and validate URLs. See [`emails/README.md`](./emails/README.md) for full API and dark-mode client matrix.
+
+## Upgrading to 0.32.0
+
+- `on-navy` now styles the buttons, checkboxes, switches and labels in it for navy. Remove colour overrides an app added to make them show there.
+- New: `status-lg`, for boards. Under `data-density="field"` every badge is that size, so check the width of status columns.
 
 ## Upgrading to 0.31.0
 
