@@ -157,6 +157,16 @@
   --modal-width-lg:    800px;
   --toast-width:       360px;   /* toast max width (BRANDING §9.2) */
 
+  /* Control sizes (BRANDING §9.2). [data-density='field'], below, makes them glove-sized. */
+  --control-sm:        var(--space-8);    /* 32px: btn-sm, field-sm, segmented-item */
+  --control-md:        var(--space-10);   /* 40px */
+  --control-lg:        var(--space-12);   /* 48px */
+  --control-text:      var(--text-sm);    /* sm and md button, segmented and file-picker labels */
+  --control-icon:      var(--space-4);
+  --control-min-width: 0;                 /* keeps an icon-only button square-ish for gloves */
+  --check-size:        var(--space-5);    /* checkbox and radio box */
+  --switch-thumb:      var(--space-4);    /* the 40x24 track follows from it */
+
   /* Layering (BRANDING §9.3): one z-index order for every app. Steps of 10 leave
      room for an app's own layer between two. */
   --z-dropdown: 10;   /* menus, pickers and popovers in page content */
@@ -197,6 +207,9 @@
   --accent:            var(--red-700);
   --focus-ring:        var(--navy-500);
   --focus-ring-shadow: rgba(42, 63, 106, 0.2);
+  /* The same ring under a second name, for a light surface (a menu) inside on-navy. */
+  --focus-ring-on-surface:        var(--navy-500);
+  --focus-ring-on-surface-shadow: rgba(42, 63, 106, 0.2);
   /* Navy chrome (sidebar, navy bars) in either mode: Navy 500 is 1.4:1 on Navy 700. The
      on-navy class points --focus-ring here for everything inside it. */
   --focus-ring-on-navy:        var(--navy-100);
@@ -287,6 +300,8 @@
   --accent:            var(--red-700);   /* fills stay Red 700: white text on Red 500 is 4.2:1 */
   --focus-ring:        var(--navy-100);  /* neutral: a red ring reads as the red error border (1.2:1 apart) */
   --focus-ring-shadow: rgba(197, 208, 224, 0.3);
+  --focus-ring-on-surface:        var(--navy-100);
+  --focus-ring-on-surface-shadow: rgba(197, 208, 224, 0.3);
   --danger-ring-shadow: rgba(248, 113, 113, 0.25);   /* --danger-light: the base tone barely shows on navy */
 
   /* Interaction states */
@@ -372,6 +387,8 @@
     --accent:            var(--red-700);   /* fills stay Red 700: white text on Red 500 is 4.2:1 */
     --focus-ring:        var(--navy-100);  /* neutral: a red ring reads as the red error border (1.2:1 apart) */
     --focus-ring-shadow: rgba(197, 208, 224, 0.3);
+    --focus-ring-on-surface:        var(--navy-100);
+    --focus-ring-on-surface-shadow: rgba(197, 208, 224, 0.3);
     --danger-ring-shadow: rgba(248, 113, 113, 0.25);   /* --danger-light: the base tone barely shows on navy */
 
     /* Interaction states */
@@ -425,3 +442,26 @@
   }
 }
 /* END GENERATED: OS dark mode */
+
+/* Glove-sized controls (BRANDING §9.2, Field size): data-density="field" on <html>, or on one
+   screen. data-density="standard" inside it puts a dense desktop table back. */
+[data-density='field'] {
+  --control-sm:        var(--space-12);   /* 48px */
+  --control-md:        3.5rem;            /* 56px */
+  --control-lg:        var(--space-16);   /* 64px */
+  --control-text:      var(--text-base);
+  --control-icon:      var(--space-5);
+  --control-min-width: var(--space-12);
+  --check-size:        1.75rem;           /* 28px */
+  --switch-thumb:      var(--space-6);    /* a 56x32 track */
+}
+[data-density='standard'] {
+  --control-sm:        var(--space-8);
+  --control-md:        var(--space-10);
+  --control-lg:        var(--space-12);
+  --control-text:      var(--text-sm);
+  --control-icon:      var(--space-4);
+  --control-min-width: 0;
+  --check-size:        var(--space-5);
+  --switch-thumb:      var(--space-4);
+}

@@ -185,7 +185,7 @@ describe("component classes", () => {
           .map((d) => [d.prop, d.value]),
       );
     expect(button("")).toMatchObject({
-      height: "var(--space-10)",
+      height: "var(--control-md)",
       border: "1px solid var(--text-brand)",
       color: "var(--text-brand)",
       "background-color": "transparent",
@@ -263,8 +263,39 @@ describe("component classes", () => {
       const forced = own(rules(await build([cls])), cls).filter((r) => r.media.some((m) => m.includes("forced-colors: active")));
       const decls = forced.flatMap((r) => r.decls);
       expect(decls, cls).toContainEqual({ prop: "forced-color-adjust", value: "none" });
-      expect(decls.filter((d) => d.prop === "background-color").map((d) => d.value.toLowerCase()), cls).toContain("highlight");
+      expect(decls.filter((d) => d.prop === "background-color").map((d) => d.value.toLowerCase().replace(/ ?!important/, "")), cls).toContain("highlight");
     }
+  });
+
+  it("keeps the selected fill under forced colours when hovered or pressed", async () => {
+    // The hover fills are more specific, and a tinted one is 3.5:1 under HighlightText.
+    for (const cls of ["switch", "segmented-item"]) {
+      const fills = own(rules(await build([cls])), cls)
+        .filter((r) => r.media.some((m) => m.includes("forced-colors: active")) && !r.selector.includes(":before"))
+        .flatMap((r) => r.decls)
+        .filter((d) => d.prop === "background-color");
+      expect(fills.length, cls).toBeGreaterThan(0);
+      for (const { value } of fills) expect(value, cls).toContain("!important");
+    }
+  });
+
+  it("gives the usual focus ring back to what sits on a light surface inside navy chrome", async () => {
+    const reset = rules(await build(["on-navy"])).filter((r) => r.selector.includes(".bg-elevated"));
+    expect(reset.flatMap((r) => r.decls)).toContainEqual({ prop: "--focus-ring", value: "var(--focus-ring-on-surface)" });
+    // Its children only: the surface's own ring is drawn on the navy around it.
+    for (const r of reset) expect(r.selector).toMatch(/> :where\(:not\(\.on-navy\)\)$/);
+  });
+
+  it.each(["modal-footer", "card-footer"])("wraps %s buttons, and never pushes one off the start edge", async (cls) => {
+    const decls = own(rules(await build([cls])), cls).flatMap((r) => r.decls);
+    expect(decls).toContainEqual({ prop: "flex-wrap", value: "wrap" });
+    expect(decls).toContainEqual({ prop: "justify-content", value: "safe flex-end" });
+  });
+
+  it("moves phone toasts to the top while a modal is open, off its actions", async () => {
+    const moved = rules(await build(["toast-region"])).filter((r) => r.selector.includes(":has(dialog:modal, .modal-backdrop)"));
+    expect(moved).toHaveLength(1);
+    expect(moved[0].decls.find((d) => d.prop === "inset")?.value).toMatch(/^calc\(var\(--topbar-height\)/);
   });
 
   it("gives navy chrome its own focus ring", async () => {
@@ -314,7 +345,7 @@ describe("component classes", () => {
     // A variant alone is md; later rules win, so sizes and utilities must come after it.
     expect(own(rules(css), "btn-primary").flatMap((r) => r.decls)).toContainEqual({
       prop: "height",
-      value: "var(--space-10)",
+      value: "var(--control-md)",
     });
     expect(at("btn-sm")).toBeGreaterThan(at("btn-primary"));
     expect(at("w-full")).toBeGreaterThan(at("btn-primary"));
@@ -325,7 +356,7 @@ describe("component classes", () => {
     const css = await build(["field-input", "field-sm"]);
     const mine = own(rules(css), "field-sm");
     const plain = mine.filter((r) => !r.media.some((m) => m.startsWith("@media"))).flatMap((r) => r.decls);
-    expect(plain).toContainEqual({ prop: "height", value: "var(--space-8)" });
+    expect(plain).toContainEqual({ prop: "height", value: "var(--control-sm)" });
     expect(plain).toContainEqual({ prop: "font-size", value: "var(--text-sm)" });
     // iOS zooms into an input whose text is under 16px when it takes the focus.
     const coarse = mine.filter((r) => r.media.some((m) => m.includes("pointer: coarse"))).flatMap((r) => r.decls);
@@ -382,7 +413,7 @@ describe("component classes", () => {
       "background-color": "var(--bg-input)",
       "box-shadow": "inset 0 0 0 1px var(--border-input)",
     });
-    expect(of("segmented-item")).toMatchObject({ height: "var(--space-8)" });
+    expect(of("segmented-item")).toMatchObject({ height: "var(--control-sm)" });
   });
 
   // design-system#49: a picker with many options lays the group out as a grid, columns
@@ -427,8 +458,8 @@ describe("component classes", () => {
       const at = await states();
       const plain = (r) => !/[:[]/.test(r.selector);
       expect(at((r) => plain(r) && r.selector === ".switch")).toMatchObject({
-        width: "var(--space-10)",
-        height: "var(--space-6)",
+        width: "calc(2 * var(--switch-thumb) + 2 * var(--space-1))",
+        height: "calc(var(--switch-thumb) + 2 * var(--space-1))",
         padding: "var(--space-1)",
         "background-color": "var(--bg-input)",
         "box-shadow": "inset 0 0 0 1px var(--neutral-mark)",
@@ -436,19 +467,19 @@ describe("component classes", () => {
       // display: block, so the thumb keeps its size where an <input> isn't a flex container.
       expect(at((r) => r.selector === ".switch:before")).toMatchObject({
         display: "block",
-        width: "var(--space-4)",
-        height: "var(--space-4)",
+        width: "var(--switch-thumb)",
+        height: "var(--switch-thumb)",
         "background-color": "var(--neutral-mark)",
       });
       // On differs by the thumb's position, not colour alone.
       const on = at((r) => isOn(r.selector) && !r.selector.includes(":before") && !/:(hover|disabled|focus)/.test(r.selector));
       expect(on).toMatchObject({ "background-color": "var(--bg-secondary)", "box-shadow": "inset 0 0 0 1px var(--border-secondary)" });
       const thumbOn = at((r) => isOn(r.selector) && r.selector.includes(":before") && !/:(disabled|dir)/.test(r.selector));
-      expect(thumbOn).toMatchObject({ "background-color": "var(--text-inverse)", transform: "translateX(var(--space-4))" });
+      expect(thumbOn).toMatchObject({ "background-color": "var(--text-inverse)", transform: "translateX(var(--switch-thumb))" });
       // "At the end" is the left in right-to-left text.
       for (const on of ['.switch[aria-checked="true"]', ".switch:checked"]) {
         expect(at((r) => r.selector.split(",").some((s) => s.trim() === `${on}:dir(rtl):before`)), on).toMatchObject({
-          transform: "translateX(calc(-1 * var(--space-4)))",
+          transform: "translateX(calc(-1 * var(--switch-thumb)))",
         });
       }
     });

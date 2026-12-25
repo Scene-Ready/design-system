@@ -22,7 +22,8 @@ const LINKS = [
 // The theme is a query parameter, so a link can point at one mode. Without it, the OS decides.
 const HEAD_SCRIPT = `
 const theme = new URLSearchParams(location.search).get("theme");
-if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;`;
+if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+if (new URLSearchParams(location.search).get("density") === "field") document.documentElement.dataset.density = "field";`;
 
 const BODY_SCRIPT = `
 const params = new URLSearchParams(location.search);
@@ -33,7 +34,22 @@ themePicker.addEventListener("change", () => {
   else params.delete("theme");
   location.search = params;
 });
-// Keep the chosen theme when moving between the demo's own pages.
+const densityPicker = document.querySelector("#density");
+densityPicker.checked = params.get("density") === "field";
+densityPicker.addEventListener("change", () => {
+  if (densityPicker.checked) params.set("density", "field");
+  else params.delete("density");
+  location.search = params;
+});
+// showModal() makes everything outside the dialog inert, so the toasts move in with it.
+const region = document.querySelector(".toast-region");
+const openDialog = (dialog) => {
+  dialog.showModal();
+  if (!region) return;
+  dialog.append(region);
+  dialog.addEventListener("close", () => document.body.append(region), { once: true });
+};
+// Keep the chosen theme and size when moving between the demo's own pages.
 for (const a of document.querySelectorAll("a[data-page]")) a.search = location.search;
 for (const box of document.querySelectorAll("[data-indeterminate]")) box.indeterminate = true;
 document.addEventListener("click", (event) => {
@@ -43,10 +59,10 @@ document.addEventListener("click", (event) => {
   if (el.matches("[role=switch]")) el.setAttribute("aria-checked", el.getAttribute("aria-checked") !== "true");
   if (el.matches("[aria-pressed]"))
     for (const item of el.parentElement.children) if (item.hasAttribute("aria-pressed")) item.setAttribute("aria-pressed", item === el);
-  if (el.dataset.dialog) document.getElementById(el.dataset.dialog).showModal();
+  if (el.dataset.dialog) openDialog(document.getElementById(el.dataset.dialog));
   if (el.matches("[data-close]")) el.closest("dialog").close();
   if (el.matches("[data-dismiss]")) el.closest("[data-toast]").remove();
-  if (el.dataset.toastFrom) document.querySelector(".toast-region").append(document.getElementById(el.dataset.toastFrom).content.cloneNode(true));
+  if (el.dataset.toastFrom) region.append(document.getElementById(el.dataset.toastFrom).content.cloneNode(true));
   if (el.matches("[data-busy]") && el.getAttribute("aria-busy") !== "true") {
     const label = el.querySelector("[data-label]"), before = label.textContent;
     el.setAttribute("aria-busy", "true");
@@ -60,6 +76,7 @@ const demoBar = (current) => `<div class="flex flex-wrap items-center gap-4 bord
 ${each(LINKS, ([href, label]) => `<a href="${href}" data-page class="text-accent-fg underline hover:text-accent-fg-hover"${href === current ? ' aria-current="page"' : ""}>${label}</a>`)}
 </nav>
 <label class="flex items-center gap-2">Theme <select id="theme" class="field-input field-sm w-auto"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<label class="field-choice"><input id="density" type="checkbox" class="field-check">Field size (gloves)</label>
 </div>`;
 
 const page = (file, title, body) => `<!DOCTYPE html>
@@ -141,8 +158,8 @@ ${field("reason", "Reason", '<input id="reason" class="field-input" aria-invalid
 const removeDialog = modal("remove", "modal-sm", "Remove Tanker 4", REMOVE_BODY, `${cancel}<button class="btn-danger-confirm" data-close>Remove Unit</button>`);
 
 const LONG_FIELDS = ["Unit number", "Type", "Station", "Year", "Make", "Model", "Serial number", "Pump capacity", "Tank size", "Seats", "Radio ID", "Notes"];
-const longDialog = (id, size) =>
-  modal(id, size, "Add Apparatus", `<div class="grid gap-4">${each(LONG_FIELDS, (label, i) => field(`${id}-${i}`, label, `<input id="${id}-${i}" class="field-input">`))}</div>`, `${cancel}<button class="btn-primary" data-close>Add Apparatus</button>`);
+const longDialog = (id, size, toasts = true) =>
+  modal(id, size, "Add Apparatus", `<div class="grid gap-4">${each(LONG_FIELDS, (label, i) => field(`${id}-${i}`, label, `<input id="${id}-${i}" class="field-input">`))}</div>`, `${toasts ? '<button class="btn-ghost" data-toast-from="toast-warning">Save Draft</button>' : ""}${cancel}<button class="btn-primary" data-close>Add Apparatus</button>`);
 
 const components = page("index.html", "Components", `<main class="mx-auto grid max-w-(--content-max-width) grid-cols-[minmax(0,1fr)] gap-6 p-4 sm:p-6">
 <h1 class="text-4xl font-bold text-brand">Components</h1>
@@ -214,7 +231,7 @@ const board = page("board.html", "App screen", `<div class="env-strip" aria-hidd
 </table></div>
 </main></div></div>
 ${removeDialog}
-${longDialog("add", "modal-md")}`);
+${longDialog("add", "modal-md", false)}`);
 
 export const PAGES = { "index.html": components, "board.html": board };
 

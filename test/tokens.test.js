@@ -117,3 +117,16 @@ describe("install examples", () => {
     expect(new Set(pins)).toEqual(new Set([version]));
   });
 });
+
+// data-density="standard" undoes "field" inside it, so its values must stay the defaults.
+it("resets every field-size token to its default under data-density=standard", () => {
+  const css = readFileSync(new URL("../tokens.css", import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const block = (selector) => {
+    const body = css.slice(css.indexOf(`${selector} {`)).match(/\{([^}]*)\}/)[1];
+    return Object.fromEntries([...body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+  };
+  const [root, field, standard] = [":root", "[data-density='field']", "[data-density='standard']"].map(block);
+  expect(Object.keys(field).length).toBeGreaterThan(5);
+  expect(Object.keys(standard)).toEqual(Object.keys(field));
+  for (const [name, value] of Object.entries(standard)) expect(root[name], name).toBe(value);
+});

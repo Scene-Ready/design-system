@@ -39,4 +39,4 @@ A design critique of v0.29.0 found the system strict about contrast at rest and 
 - **Navy as the everyday primary, red for danger only.** The clearest split, but it gives up the brand's red call to action and restyles every screen.
 - **A required icon on danger buttons.** Smallest change, but shape and fill, seen first, would still match.
 - **`data-theme="dark"` on the light-mode sidebar** for its focus ring. It also changes the sidebar's own colour, to Navy 950.
-- **A larger "field" density.** Left open: `btn-lg` and `field-lg` exist, and hit areas already reach 44px.
+- **A larger "field" density.** Added in v0.31.0 ([ADR 0004](./0004-field-size-controls.md)). Left open here: `btn-lg` and `field-lg` exist, and hit areas already reach 44px.

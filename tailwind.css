@@ -262,14 +262,20 @@
  * prefers-reduced-motion. Hover sits inside @media (hover: hover), so it can't stick after
  * a tap. Where any input is touch (any-pointer: coarse, which includes a laptop with a
  * touchscreen) a button's hit area grows to 44px; its visible size doesn't (§6). Sizes are
- * tokens; the only literals are stroke widths (as §9.5 writes them) and the 44px target.
+ * tokens (--control-*, which data-density="field" makes glove-sized); the only literals are stroke widths (as §9.5 writes them) and the 44px target.
  */
 
 /* Put on-navy on navy chrome (the sidebar, a navy top bar): everything inside it, app
-   markup included, gets a focus ring that shows on navy in light mode too (§9.5). */
+   markup included, gets a focus ring that shows on navy in light mode too (§9.5). What sits
+   on a light surface inside it (a menu's items, a segmented group's) gets the usual ring
+   back; the surface itself doesn't, since its own ring is drawn on the navy around it. */
 @utility on-navy {
   --focus-ring: var(--focus-ring-on-navy);
   --focus-ring-shadow: var(--focus-ring-on-navy-shadow);
+  & :where(.card, .modal-panel, .toast-region, .segmented, .bg-page, .bg-card, .bg-elevated) > :where(:not(.on-navy)) {
+    --focus-ring: var(--focus-ring-on-surface);
+    --focus-ring-shadow: var(--focus-ring-on-surface-shadow);
+  }
 }
 
 /* Buttons. btn is the base every variant includes; use a variant, not btn alone. */
@@ -278,6 +284,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
+  min-width: var(--control-min-width);
   border: 1px solid transparent;
   font-family: var(--font-sans);
   font-weight: 600;
@@ -292,8 +299,8 @@
   /* :where() keeps the class out of the specificity, so a utility on the icon
      (size-5 for the modal's 20px close X) wins. */
   :where(&) > svg {
-    width: var(--space-4);
-    height: var(--space-4);
+    width: var(--control-icon);
+    height: var(--control-icon);
     flex-shrink: 0;
   }
   &:focus-visible {
@@ -354,21 +361,21 @@
 }
 
 @utility btn-sm {
-  height: var(--space-8);
+  height: var(--control-sm);
   padding-inline: var(--space-3);
-  font-size: var(--text-sm);
+  font-size: var(--control-text);
   line-height: var(--leading-sm);
   border-radius: var(--radius-md);
 }
 @utility btn-md {
-  height: var(--space-10);
+  height: var(--control-md);
   padding-inline: var(--space-4);
-  font-size: var(--text-sm);
+  font-size: var(--control-text);
   line-height: var(--leading-sm);
   border-radius: var(--radius-md);
 }
 @utility btn-lg {
-  height: var(--space-12);
+  height: var(--control-lg);
   padding-inline: var(--space-6);
   font-size: var(--text-base);
   line-height: var(--leading-base);
@@ -488,7 +495,7 @@
 @utility field-input {
   display: block;
   width: 100%;
-  height: var(--space-10);
+  height: var(--control-md);
   padding: 0 var(--space-3);
   background-color: var(--bg-input);
   border: 1px solid var(--border-input);
@@ -538,7 +545,7 @@
    into an input whose text is under 16px when it takes the focus, so on touch
    screens the text stays at 16px; 32px still holds it. */
 @utility field-sm {
-  height: var(--space-8);
+  height: var(--control-sm);
   padding-inline: var(--space-2);
   font-size: var(--text-sm);
   @media (any-pointer: coarse) {
@@ -546,7 +553,7 @@
   }
 }
 @utility field-lg {
-  height: var(--space-12);
+  height: var(--control-lg);
 }
 /* A file input's picker button can't take the button classes: a pseudo-element
    can't carry :disabled, :not() or ::after, so file:btn-outline compiles without
@@ -570,14 +577,14 @@
   }
 
   &::file-selector-button {
-    height: var(--space-10);
+    height: var(--control-md);
     margin-inline-end: var(--space-3);
     padding-inline: var(--space-4);
     background-color: transparent;
     border: 1px solid var(--text-brand);
     border-radius: var(--radius-md);
     font-family: var(--font-sans);
-    font-size: var(--text-sm);
+    font-size: var(--control-text);
     line-height: var(--leading-sm);
     font-weight: 600;
     color: var(--text-brand);
@@ -668,7 +675,7 @@
     cursor: default;
   }
   @media (any-pointer: coarse) {
-    min-height: 44px;
+    min-height: max(44px, var(--control-md));
     padding-block: var(--space-2);
   }
 }
@@ -679,10 +686,10 @@
   display: inline-grid;
   place-content: center;
   flex-shrink: 0;
-  width: var(--space-5);
-  height: var(--space-5);
-  /* Centres the 20px box on a label's first 16px / 1.6 line. */
-  margin: calc(var(--space-1) / 2) 0 0;
+  width: var(--check-size);
+  height: var(--check-size);
+  /* Centres the box on a label's first 16px / 1.6 line. */
+  margin: calc((var(--leading-base) * var(--text-base) - var(--check-size)) / 2) 0 0;
   background-color: var(--bg-input);
   border: 1px solid var(--border-input);
   border-radius: var(--radius-sm);
@@ -693,15 +700,15 @@
   }
   &::before {
     content: '';
-    width: var(--space-3);
-    height: var(--space-3);
+    width: calc(var(--check-size) * 0.6);
+    height: calc(var(--check-size) * 0.6);
     background-color: var(--text-inverse);
     clip-path: polygon(14% 47%, 0 61%, 39% 100%, 100% 22%, 85% 9%, 37% 71%);
     transform: scale(0);
   }
   &:is([type='radio'])::before {
-    width: var(--space-2);
-    height: var(--space-2);
+    width: calc(var(--check-size) * 0.4);
+    height: calc(var(--check-size) * 0.4);
     border-radius: var(--radius-full);
     clip-path: none;
   }
@@ -800,13 +807,13 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  height: var(--space-8);
+  height: var(--control-sm);
   padding-inline: var(--space-3);
   background-color: transparent;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   font-family: var(--font-sans);
-  font-size: var(--text-sm);
+  font-size: var(--control-text);
   line-height: var(--leading-sm);
   font-weight: 500;
   color: var(--text-primary);
@@ -886,13 +893,16 @@
       }
     }
   }
-  /* Forced colours drop the fill; keep the selection visible in system colours. */
+  /* Forced colours drop the fill; keep the selection visible in system colours. !important,
+     so the hover and pressed fills above can't replace it (3.5:1 under HighlightText). */
   @media (forced-colors: active) {
     &[aria-pressed='true'],
     &[aria-checked='true'],
     &[data-state='on'] {
       forced-color-adjust: none;
-      background-color: Highlight;
+      &:not(:disabled) {
+        background-color: Highlight !important;
+      }
       border-color: Highlight;
       color: HighlightText;
     }
@@ -912,7 +922,7 @@
    boundary and thumb (not --border-input, which is 2.9:1 in a hovered dark
    elevated row, where a switch can sit); on takes the secondary button's fill and border with a
    white thumb. The track's 1px boundary is an inset shadow, so the thumb travels
-   exactly --space-4; the focus glow is added to it, not swapped for it. Its label
+   exactly its own width; the focus glow is added to it, not swapped for it. Its label
    sits beside it, never inside. */
 @utility switch {
   appearance: none;
@@ -920,8 +930,8 @@
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
-  width: var(--space-10);
-  height: var(--space-6);
+  width: calc(2 * var(--switch-thumb) + 2 * var(--space-1));
+  height: calc(var(--switch-thumb) + 2 * var(--space-1));
   margin: 0;
   padding: var(--space-1);
   background-color: var(--bg-input);
@@ -939,8 +949,8 @@
   &::before {
     content: '';
     display: block;
-    width: var(--space-4);
-    height: var(--space-4);
+    width: var(--switch-thumb);
+    height: var(--switch-thumb);
     border-radius: var(--radius-full);
     background-color: var(--neutral-mark);
     transition-property: transform;
@@ -963,12 +973,12 @@
   &[aria-checked='true']::before,
   &:checked::before {
     background-color: var(--text-inverse);
-    transform: translateX(var(--space-4));
+    transform: translateX(var(--switch-thumb));
   }
   /* The end is the left in right-to-left text. */
   &[aria-checked='true']:dir(rtl)::before,
   &:checked:dir(rtl)::before {
-    transform: translateX(calc(-1 * var(--space-4)));
+    transform: translateX(calc(-1 * var(--switch-thumb)));
   }
   @media (hover: hover) {
     &[aria-checked='true']:hover:not(:disabled),
@@ -1018,17 +1028,17 @@
     }
   }
   /* Forced colours drop box-shadows and backgrounds, which is the whole switch: draw it in
-     system colours. */
+     system colours. !important, so the hover and pressed fills above can't replace them. */
   @media (forced-colors: active) {
     forced-color-adjust: none;
-    background-color: Canvas;
+    background-color: Canvas !important;
     box-shadow: inset 0 0 0 1px ButtonText;
     &::before {
       background-color: ButtonText;
     }
     &[aria-checked='true'],
     &:checked {
-      background-color: Highlight;
+      background-color: Highlight !important;
       box-shadow: inset 0 0 0 1px Highlight;
     }
     &[aria-checked='true']::before,
@@ -1039,7 +1049,7 @@
       outline-color: CanvasText;
     }
     &:disabled {
-      background-color: Canvas;
+      background-color: Canvas !important;
       box-shadow: inset 0 0 0 1px GrayText;
     }
     &:disabled::before {
@@ -1237,7 +1247,8 @@
 
 /* Toasts (§9.2). One toast-region per app holds them: below the top bar at the top right,
    and across the bottom, in reach of a thumb, on phones. It lets clicks through between
-   toasts. As a popover="manual" it also shows over an open <dialog>. */
+   toasts. showModal() makes everything outside its <dialog> inert, a popover included:
+   while one is open, move the region into it, or its buttons are dead. */
 @utility toast-region {
   position: fixed;
   inset: calc(var(--topbar-height) + var(--space-4)) var(--space-4) auto auto;
@@ -1258,6 +1269,11 @@
   @media (width < 40rem) {
     inset: auto var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom)) var(--space-4);
     width: auto;
+    /* A modal's actions are at the bottom too: while one is open, toasts sit just under
+       where a tall panel's header ends, clear of its Close and its footer. */
+    :root:has(dialog:modal, .modal-backdrop) & {
+      inset: calc(var(--topbar-height) + var(--space-6)) var(--space-4) auto var(--space-4);
+    }
   }
 }
 /* A toast: icon, text, then an optional btn-ghost btn-sm action (Undo) and Close. */
@@ -1405,8 +1421,12 @@
   margin: auto;
   overflow-y: auto;
   padding: var(--space-6);
-  /* A focused field scrolls clear of the sticky header and footer. */
-  scroll-padding-block: var(--space-20);
+  /* A focused field scrolls into view with its label, and clear of the sticky header and
+     footer when they are sticky: room for a four-line title or three rows of buttons. */
+  scroll-padding-block: var(--space-10);
+  @media (min-height: 30rem) {
+    scroll-padding-block: calc(2 * var(--space-24));
+  }
   background-color: var(--bg-elevated);
   color: var(--text-primary);
   border: 0;
@@ -1451,8 +1471,9 @@
   line-height: var(--leading-xl);
   font-weight: 600;
   color: var(--text-brand);
-  /* Stays in view while a long panel scrolls, unless the viewport is too short to spare it. */
-  @media (min-height: 24rem) {
+  /* Stays in view while a long panel scrolls, unless the viewport is too short to spare it
+     (rem, so large text counts as short too). */
+  @media (min-height: 30rem) {
     position: sticky;
     top: calc(-1 * var(--space-6));
     z-index: 1;
@@ -1462,13 +1483,17 @@
 @utility modal-footer {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  /* Buttons that don't fit wrap; one wider than the row overflows at the end, never off the
+     start, where nothing can scroll to it. */
+  flex-wrap: wrap;
+  justify-content: safe flex-end;
   gap: var(--space-3);
   margin: var(--space-6) calc(-1 * var(--space-6)) calc(-1 * var(--space-6));
   padding: var(--space-4) var(--space-6);
   border-top: 1px solid var(--border);
-  /* Stays in view while a long panel scrolls, unless the viewport is too short to spare it. */
-  @media (min-height: 24rem) {
+  /* Stays in view while a long panel scrolls, unless the viewport is too short to spare it
+     (rem, so large text counts as short too). */
+  @media (min-height: 30rem) {
     position: sticky;
     bottom: calc(-1 * var(--space-6));
     z-index: 1;
@@ -1532,7 +1557,10 @@
 @utility card-footer {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  /* Buttons that don't fit wrap; one wider than the row overflows at the end, never off the
+     start, where nothing can scroll to it. */
+  flex-wrap: wrap;
+  justify-content: safe flex-end;
   gap: var(--space-3);
   margin: var(--space-6) calc(-1 * var(--space-6)) calc(-1 * var(--space-6));
   padding: var(--space-4) var(--space-6);
