@@ -20,7 +20,7 @@ Pin a release tag through GitHub's tarball URL. It needs no git, SSH key or `ins
 ```json
 {
   "dependencies": {
-    "@scene-ready/design-system": "https://codeload.github.com/Scene-Ready/design-system/tar.gz/refs/tags/v0.32.0"
+    "@scene-ready/design-system": "https://codeload.github.com/Scene-Ready/design-system/tar.gz/refs/tags/v0.33.0"
   }
 }
 ```
@@ -205,7 +205,7 @@ Browsers ask for `/favicon.ico` by itself, and `<link>` tags need stable URLs, s
 }
 ```
 
-`scene-ready-brand-assets <dir>` copies all nine files below, flat, into `<dir>` (less any named with `--skip`), replaces `<dir>/fonts/` with the package's fonts, and exits non-zero if anything is missing from the package. Gitignore them in the app:
+`scene-ready-brand-assets <dir>` copies all ten files below, flat, into `<dir>` (less any named with `--skip`), replaces `<dir>/fonts/` with the package's fonts, and exits non-zero if anything is missing from the package. Gitignore them in the app:
 
 ```gitignore
 public/favicon.ico
@@ -287,7 +287,8 @@ import brandmark from "@scene-ready/design-system/assets/scene-ready-brandmark.s
 Available files in `assets/`:
 
 - `scene-ready-brandmark.svg` / `-reversed.svg`: full wordmark
-- `scene-ready-brandmark.png` / `-reversed.png`: the same at 480×240, for email, where SVG doesn't render. An app serving them (via `scene-ready-brand-assets`) gives email senders a URL to pass as `logoUrl` / `logoDarkUrl`
+- `scene-ready-brandmark.png` / `-reversed.png`: the same at 480×240, for email, where SVG doesn't render. An app serving them (via `scene-ready-brand-assets`) gives emails built by hand a URL to use
+- `scene-ready-email-header.png`: the reversed wordmark on solid navy at 576×192, for the email wrappers' `logoUrl`
 - `scene-ready-icon.svg` / `-reversed.svg`: icon mark
 - `scene-ready-appicon.svg`: square app icon
 - `scene-ready-favicon.svg` / `favicon.ico`: favicon
@@ -310,6 +311,11 @@ const html = wrapSimpleMessage({
 ```
 
 Three wrappers are available — `wrapSimpleMessage`, `wrapIncidentAlert`, `wrapDigest` — each returning a complete HTML document string. Light + dark themes activate automatically via `prefers-color-scheme`. Pass plain text: the wrappers escape it and validate URLs. See [`emails/README.md`](./emails/README.md) for full API and dark-mode client matrix.
+
+## Upgrading to 0.33.0
+
+- **Emails open with the reversed logo on a navy panel, in light and dark.** Gmail darkens an email but doesn't switch its logo, so the navy one was unreadable there. Pass your hosted copy of the new `scene-ready-email-header.png` as `logoUrl`, and remove `logoDarkUrl`. Don't keep `scene-ready-brandmark.png` as `logoUrl`: it's navy on transparent, so it would vanish on the panel.
+- `scene-ready-brand-assets` copies the new file too. Nothing else changes for apps that send no email.
 
 ## Upgrading to 0.32.0
 

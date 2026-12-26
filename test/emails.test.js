@@ -25,7 +25,7 @@ function hasClass(el, name) {
   return cls.split(/\s+/).includes(name);
 }
 
-// The card is the t-bg-card section that holds the headline (the logo section shares the class).
+// The card is the t-bg-card section that holds the headline.
 // Its first cell carries the card's padding, so content outside that cell loses the card layout.
 function cardText(html, headline) {
   const cards = elements(parse(html)).filter(
@@ -177,10 +177,19 @@ describe.each(RENDERED)("%s follows BRANDING.md", (_, render, cta) => {
   });
 
   it("shows the logo lockup at least 160px wide (§3)", () => {
-    // The lockup files include clear space: the artwork is about 70% of the image width.
+    // The header image includes clear space: the artwork is about 76% of its width.
     const logo = els.find((el) => el.tagName === "img" && el.attrs.some((a) => a.name === "alt" && a.value === "Scene Ready"));
     const width = Number(logo.attrs.find((a) => a.name === "width").value);
-    expect(width * 0.7).toBeGreaterThanOrEqual(160);
+    expect(width * 0.76).toBeGreaterThanOrEqual(160);
+  });
+
+  it("shows one logo, on navy, that dark mode doesn't change (§11.2)", () => {
+    const logos = els.filter((el) => el.tagName === "img");
+    expect(logos).toHaveLength(1);
+    const panel = els.find((el) => hasClass(el, "t-logo"));
+    expect(elements(panel)).toContain(logos[0]);
+    expect(styleOf(panel)).toContain(`background-color:${TOKENS.logoPanel}`);
+    expect(html).not.toMatch(/\.t-logo[^{]*\{/);
   });
 
   it("keeps the dark-mode button rounded", () => {

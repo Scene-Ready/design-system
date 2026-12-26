@@ -13,7 +13,7 @@ Each function takes a structured input object and returns a complete HTML docume
 ## Install
 
 ```sh
-npm install https://codeload.github.com/Scene-Ready/design-system/tar.gz/refs/tags/v0.32.0
+npm install https://codeload.github.com/Scene-Ready/design-system/tar.gz/refs/tags/v0.33.0
 ```
 
 The wrappers have no runtime dependencies. They run in a Cloudflare Worker, in Node, or anywhere else with plain JavaScript.
@@ -90,14 +90,13 @@ All three functions share these optional fields:
 | Field          | Type     | Default                                                    | Notes                                                       |
 | -------------- | -------- | ---------------------------------------------------------- | ----------------------------------------------------------- |
 | `previewText`  | `string` | falls back to `subject`                                    | Inbox preview snippet.                                      |
-| `logoUrl`      | `string` | pinned-tag SVG on `raw.githubusercontent.com`              | Light-mode brandmark URL. **Self-host in production.**      |
-| `logoDarkUrl`  | `string` | pinned-tag reversed SVG on `raw.githubusercontent.com`     | Dark-mode brandmark URL. **Self-host in production.**       |
+| `logoUrl`      | `string` | pinned-tag PNG on `raw.githubusercontent.com`              | Your copy of `scene-ready-email-header.png`. **Self-host in production.** |
 | `supportEmail` | `string` | `support@sceneready.tech`                                  | Footer support link; pass `""` to omit.                     |
 | `unsubscribe`  | `{ url, reason, manageUrl? }` | none                                  | Policy email only; see below.                               |
 
 `unsubscribe` puts an opt-out in the footer of Policy email (notifications the recipient's Preferences decide). `reason` replaces the footer's "You're receiving this because you have a Scene Ready account." line, for example "You get this because you follow Shift changes in Platform."; under it come an "Unsubscribe" link to `url` (the one-click unsubscribe page) and, when `manageUrl` is given, a "Manage notifications" link to the recipient's settings. Both URLs must be http or https; leave `manageUrl` out (or `null`) to show only Unsubscribe. Leave `unsubscribe` out of Transactional email (verification, password reset, invitations): its footer stays as it is. The wrappers render HTML only; the caller writes the plain-text part and any `List-Unsubscribe` headers.
 
-The default logo URLs point at this repo's git tag — convenient for development, but in production you should host the brandmark on your own CDN and pass both URLs explicitly. `raw.githubusercontent.com` is rate-limited and not optimized for email-client image caching.
+The default logo URL points at this repo's git tag — convenient for development, but in production you should host `scene-ready-email-header.png` yourself and pass its URL. `raw.githubusercontent.com` is rate-limited and not optimized for email-client image caching.
 
 ### `wrapSimpleMessage(input)`
 
@@ -157,10 +156,10 @@ Light is the default (inline styles, full backward compatibility). Dark activate
 | Outlook 2019+ (Windows desktop)       | Honors `prefers-color-scheme` in Outlook 365 modern builds.     |
 | Thunderbird                           | Full `prefers-color-scheme` support.                            |
 | Gmail (web, Android, iOS)             | Partial auto-inversion. `[data-ogsc]` covers Gmail iOS.         |
-| Outlook 2016/2019 (Word renderer)     | Stays light. **SVG logos do not render** — pass a hosted PNG via `logoUrl`/`logoDarkUrl` if you need to support these clients. |
+| Outlook 2016/2019 (Word renderer)     | Stays light. SVG images don't render, so the logo is a PNG. |
 | Older clients                         | Stay light. Acceptable.                                         |
 
-Colors follow the dark-mode table in `BRANDING.md` §9.4: links lift to Red 300 while the button stays Red 700, status text switches to its dark-mode tone, and surfaces flip to Navy 900 / Navy 700. The brandmark logo swaps to its reversed (white-chevron) variant via stacked `<img>` sections.
+Colors follow the dark-mode table in `BRANDING.md` §9.4: links lift to Red 300 while the button stays Red 700, status text switches to its dark-mode tone, and surfaces flip to Navy 900 / Navy 700. The logo doesn't change: it's one opaque image, the reversed lockup on Navy 700, in light and dark. Gmail recolors an email's backgrounds and text but ignores our dark styles and leaves images alone, so a navy logo on a transparent background was unreadable there.
 
 ## Voice
 

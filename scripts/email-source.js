@@ -12,8 +12,6 @@ import { WEB_FONTS } from "../emails/compose.js";
 
 const D = TOKENS.dark;
 const important = (decls) => decls.map((d) => `${d} !important;`).join(" ");
-const HIDE = ["display: none", "max-height: 0", "overflow: hidden"];
-const SHOW = ["display: block", "max-height: none", "overflow: visible"];
 
 // Dark mode, as [selectors, declarations]. Applied twice: under prefers-color-scheme, and
 // under Outlook's [data-ogsc] (which ignores the media query).
@@ -28,8 +26,6 @@ const DARK_RULES = [
   [[".t-divider"], [`border-color: ${D.divider}`]],
   [[".t-cta a"], [`background-color: ${D.accent}`, `color: ${D.accentText}`]],
   [["a", ".t-link", ".t-link a"], [`color: ${D.link}`]],
-  [[".t-logo-light-section"], HIDE],
-  [[".t-logo-dark-section"], SHOW],
   ...SEVERITIES.flatMap((severity) => {
     const sev = D.severity[severity];
     const c = `.t-sev-${severity}`;
@@ -52,7 +48,6 @@ const STYLE_BLOCK = `
 :root { color-scheme: light dark; supported-color-schemes: light dark; }
 body, html { margin: 0; padding: 0; }
 a { color: ${TOKENS.light.link}; text-decoration: underline; }
-.t-logo-dark-section { display: none !important; mso-hide: all; max-height: 0; overflow: hidden; }
 @media (prefers-color-scheme: dark) {
 ${darkRules("", "  ")}
 }
@@ -62,9 +57,6 @@ ${darkRules("[data-ogsc] ", "")}
 }
 `.trim();
 
-// No padding below: the artwork's own box already leaves about 45px of blank there.
-const LOGO_SECTION_PADDING = `${TOKENS.space[6]} ${TOKENS.space[6]} 0 ${TOKENS.space[6]}`;
-const CARD_SIDES = `${TOKENS.space[6]} ${TOKENS.space[8]} ${TOKENS.space[6]}`;
 
 const DOCUMENT = `<mjml>
   <mj-head>
@@ -101,22 +93,20 @@ ${Object.entries(WEB_FONTS)
   </mj-body>
 </mjml>`;
 
-// The lockup. Messages and digests open with it; an incident alert closes with it, so the
-// status strip and the button are on the first screen of a phone (§11.1).
+// The lockup, on the same navy panel in light and dark. The image itself is opaque navy: some
+// clients (Gmail) recolor backgrounds for dark mode and ignore our dark styles, and a navy
+// mark on transparency vanished there. The image carries its own clear space, so no padding.
+// Messages and digests open with it; an incident alert closes with it, so the status strip
+// and the button are on the first screen of a phone (§11.1).
 const LOGO = `
-    <mj-section css-class="t-logo-light-section t-bg-card" background-color="${TOKENS.light.bgCard}" padding="${LOGO_SECTION_PADDING}">
+    <mj-section css-class="t-logo" background-color="${TOKENS.logoPanel}" padding="0">
       <mj-column>
-        <mj-image src="{{logoUrl}}" alt="Scene Ready" width="240px" align="center" padding="0" />
-      </mj-column>
-    </mj-section>
-    <mj-section css-class="t-logo-dark-section" background-color="${TOKENS.dark.bgCard}" padding="${LOGO_SECTION_PADDING}">
-      <mj-column>
-        <mj-image src="{{logoDarkUrl}}" alt="Scene Ready" width="240px" align="center" padding="0" />
+        <mj-image src="{{logoUrl}}" alt="Scene Ready" width="288px" align="center" padding="0" />
       </mj-column>
     </mj-section>`;
 
-const card = (paddingTop) => `
-    <mj-section css-class="t-bg-card" background-color="${TOKENS.light.bgCard}" padding="${paddingTop} ${CARD_SIDES}">
+const CARD = `
+    <mj-section css-class="t-bg-card" background-color="${TOKENS.light.bgCard}" padding="${TOKENS.space[6]} ${TOKENS.space[6]} ${TOKENS.space[8]} ${TOKENS.space[6]}">
       <mj-column>
         [[children]]
       </mj-column>
@@ -174,9 +164,7 @@ const sectionHeading = (paddingTop) => `
 export const SOURCE = {
   document: { level: "document", mjml: DOCUMENT },
   logo: { level: "section", mjml: LOGO },
-  // Cards differ only in top padding: none under the logo, 24px under the status strip.
-  cardUnderLogo: { level: "section", mjml: card("0") },
-  cardUnderStrip: { level: "section", mjml: card(TOKENS.space[6]) },
+  card: { level: "section", mjml: CARD },
   severityStrip: Object.fromEntries(SEVERITIES.map((s) => [s, { level: "section", mjml: severityStrip(s) }])),
   supportLine: {
     level: "column",

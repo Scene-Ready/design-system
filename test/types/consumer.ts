@@ -11,8 +11,7 @@ const html: string = wrapSimpleMessage({
   recipientName: "Capt. Reyes",
   footnote: "Expires in 30 minutes.",
   previewText: "Use this link",
-  logoUrl: "https://auth.sceneready.app/scene-ready-brandmark.png",
-  logoDarkUrl: "https://auth.sceneready.app/scene-ready-brandmark-reversed.png",
+  logoUrl: "https://auth.sceneready.app/scene-ready-email-header.png",
   supportEmail: "",
 });
 
