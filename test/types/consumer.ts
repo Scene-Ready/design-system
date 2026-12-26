@@ -13,6 +13,7 @@ const html: string = wrapSimpleMessage({
   previewText: "Use this link",
   logoUrl: "https://auth.sceneready.app/scene-ready-email-header.png",
   supportEmail: "",
+  reason: "You're receiving this because this address was entered on sceneready.tech.",
 });
 
 wrapIncidentAlert({

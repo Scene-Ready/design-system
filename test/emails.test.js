@@ -336,6 +336,31 @@ describe.each([
   });
 });
 
+describe("reason", () => {
+  const REASON = "You're receiving this because this address was entered on sceneready.tech.";
+
+  it.each([
+    ["wrapSimpleMessage", wrapSimpleMessage, FIXTURES.simple],
+    ["wrapIncidentAlert", wrapIncidentAlert, FIXTURES.incident],
+    ["wrapDigest", wrapDigest, FIXTURES.digest],
+  ])("replaces the account line in %s", (_, wrap, fixture) => {
+    const words = text(footerOf(wrap({ ...fixture, unsubscribe: undefined, reason: REASON })));
+    expect(words).toContain(REASON);
+    expect(words).not.toContain("Scene Ready account");
+  });
+
+  it("gives way to the unsubscribe reason", () => {
+    const words = text(footerOf(wrapSimpleMessage({ ...FIXTURES.simple, reason: REASON, unsubscribe: UNSUBSCRIBE })));
+    expect(words).toContain(UNSUBSCRIBE.reason);
+    expect(words).not.toContain(REASON);
+  });
+
+  it("is escaped, and must be a non-empty string", () => {
+    expect(wrapSimpleMessage({ ...FIXTURES.simple, reason: "<b>Crew</b>" })).toContain("&lt;b&gt;Crew&lt;/b&gt;");
+    expect(() => wrapSimpleMessage({ ...FIXTURES.simple, reason: "" })).toThrow(TypeError);
+  });
+});
+
 describe("unsubscribe input", () => {
   it("escapes the reason", () => {
     const html = wrapSimpleMessage({ ...FIXTURES.simple, unsubscribe: { ...UNSUBSCRIBE, reason: "<b>Crew</b> & {{support}}" } });

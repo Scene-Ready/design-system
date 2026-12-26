@@ -11,7 +11,7 @@ const ASSET_BASE = `https://raw.githubusercontent.com/Scene-Ready/design-system/
 export const DEFAULT_LOGO_URL = `${ASSET_BASE}/scene-ready-email-header.png`;
 export const DEFAULT_SUPPORT_EMAIL = "support@sceneready.tech";
 
-// The footer's why-you-got-this line for Transactional email; Policy email gives its own.
+// The footer's why-you-got-this line, unless the email gives its own.
 const ACCOUNT_REASON = "You're receiving this because you have a Scene Ready account.";
 
 // Web fonts the email loads, by family name, in the weights it uses (§5.5: 400 and 600).
@@ -56,7 +56,7 @@ function mergeOutlookConditionals(html) {
 // The whole email: logo header, `body` (the composed sections), footer; `logo: "last"` puts
 // the logo between the body and the footer instead. Reads the fields
 // every wrapper shares from its input: subject, previewText, logoUrl,
-// supportEmail, unsubscribe.
+// supportEmail, reason, unsubscribe.
 export function composeDocument(pieces, input, body, { logo = "first" } = {}) {
   const {
     subject,
@@ -66,6 +66,7 @@ export function composeDocument(pieces, input, body, { logo = "first" } = {}) {
   } = input;
   requireString(subject, "subject");
   const optOut = input.unsubscribe == null ? null : requireUnsubscribe(input.unsubscribe);
+  const reason = input.reason == null ? ACCOUNT_REASON : requireString(input.reason, "reason");
   const unsubscribeLine = optOut
     ? fill(optOut.manageUrl ? pieces.unsubscribeLine.withManage : pieces.unsubscribeLine.only, optOut)
     : "";
@@ -74,7 +75,7 @@ export function composeDocument(pieces, input, body, { logo = "first" } = {}) {
   const html = fill(pieces.document, {
     title: escapeHtml(subject),
     preview: escapeHtml(previewText ?? subject),
-    reason: optOut ? optOut.reason : ACCOUNT_REASON,
+    reason: optOut ? optOut.reason : escapeHtml(reason),
     body: logo === "last" ? body + lockup : lockup + body,
     unsubscribe: unsubscribeLine,
     support,

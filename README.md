@@ -315,6 +315,7 @@ Three wrappers are available — `wrapSimpleMessage`, `wrapIncidentAlert`, `wrap
 ## Upgrading to 0.33.0
 
 - **Emails open with the reversed logo on a navy panel, in light and dark.** Gmail darkens an email but doesn't switch its logo, so the navy one was unreadable there. Pass your hosted copy of the new `scene-ready-email-header.png` as `logoUrl`, and remove `logoDarkUrl`. Don't keep `scene-ready-brandmark.png` as `logoUrl`: it's navy on transparent, so it would vanish on the panel.
+- New: `reason`, the footer's why-you-got-this line, for an email to someone who may have no account.
 - `scene-ready-brand-assets` copies the new file too. Nothing else changes for apps that send no email.
 
 ## Upgrading to 0.32.0

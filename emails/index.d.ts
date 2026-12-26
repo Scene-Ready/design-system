@@ -32,6 +32,11 @@ export interface EmailShell {
   logoUrl?: string;
   /** Footer support address; `""` leaves the support line out. */
   supportEmail?: string;
+  /**
+   * One line, replacing "You're receiving this because you have a Scene Ready account.", for
+   * people who may not have one. `unsubscribe` brings its own, which wins.
+   */
+  reason?: string;
   unsubscribe?: EmailUnsubscribe | null;
 }
 
