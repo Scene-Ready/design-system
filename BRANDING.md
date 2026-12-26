@@ -994,8 +994,18 @@ Covers reports, letterhead, training handouts, exercise documents (HSEEP situati
 |---|---|---|
 | Margins | 0.75in (19mm) all sides; 1in outer for bound docs | 20mm |
 | Grid | 12 columns, 0.25in (6mm) gutter | same |
-| Header | Icon (6–8mm) + typeset "SCENE READY" in Barlow Condensed 700 8–9pt Navy, +0.1em, left; document title in 8–9pt Gray 600, right; 0.5pt Gray 300 rule below |
-| Footer | "Page 3 of 12" right; classification or "Prepared to Perform." left; 8pt Gray 600 |
+| Header, Scene Ready's own documents | Icon (6–8mm) + typeset "SCENE READY" in Barlow Condensed 700 8–9pt Navy, +0.1em, left; document title in 8–9pt Gray 600, right; 0.5pt Gray 300 rule below |
+| Header, a department's documents | Text only, 8–9pt Gray 600: the department or the document's subject left, document title right; 0.5pt Gray 300 rule below |
+| Footer, Scene Ready's own documents | "Page 3 of 12" right; classification or "Prepared to Perform." left; 8pt Gray 600 |
+| Footer, a department's documents | "Page 3 of 12" right; the department or the document's subject left; the credit, a date or a classification centered; 8pt Gray 600 |
+
+**A department leads its own documents.** Anything a department makes with our apps (an exercise manual, an Incident record, a preplan, a roster) belongs to the department, and is not marketing for us:
+
+- The department's logo and name lead page one, and its name runs in the header or footer of every later page.
+- Scene Ready appears only as a credit, "Prepared with Scene Ready", in 8pt Gray 600. On page one it may sit beside the icon-only mark at its 6mm minimum; anywhere else it is text alone.
+- Never put our lockup, "SCENE READY" header or tagline on it.
+
+Scene Ready's own documents, such as proposals and letterhead, use the Scene Ready header. `@scene-ready/commons/pdf` prints department documents in the styles below.
 
 ### 12.2 Print type scale
 | Element | Size / leading | Weight | Color |
@@ -1004,17 +1014,19 @@ Covers reports, letterhead, training handouts, exercise documents (HSEEP situati
 | H1 | 20pt / 24pt | Barlow 700 | Navy 700 |
 | H2 | 14pt / 18pt | Barlow 700 | Navy 700 |
 | H3 / eyebrow | 10pt / 12pt, uppercase, +0.1em | Barlow Condensed 600 | Navy 700 for an H3; Red 700 for an eyebrow above a heading |
+| H4 | Body size and leading | Barlow 700 | Gray 900 |
 | Body | **10–11pt / 14–15pt** | Barlow 400 | Gray 900 |
-| Table text | 9pt / 12pt | Barlow 400; numbers in JetBrains Mono | Gray 900 |
+| Table text | 9pt / 12pt | Barlow 400; numbers in JetBrains Mono, or Barlow with tabular figures (§5.5) | Gray 900 |
 | Table header | 9pt uppercase, +0.05em | Barlow Condensed 600 | White on Navy 700, or Gray 700 on Navy 50 |
 | Captions, footnotes | 8pt / 10pt | Barlow 400 | Gray 600 |
 | Minimum | **8pt** captions / **9pt** essential text | | |
 
 ### 12.3 Page elements
-- **Cover page**: full-bleed Navy 700 or 900 panel on the upper 40–60% with the reversed lockup (≥ 60mm wide), title in white, and document metadata (date, version, org) in Gray 100. The lower portion stays white. A 3pt Red 700 rule may mark the panel's edge.
+- **Cover page** (Scene Ready's own documents): full-bleed Navy 700 or 900 panel on the upper 40–60% with the reversed lockup (≥ 60mm wide), title in white, and document metadata (date, version, org) in Gray 100. The lower portion stays white. A 3pt Red 700 rule may mark the panel's edge.
 - **Letterhead**: parent lockup top left (40–50mm wide), contact block top right in 9pt Gray 600, 0.5pt Red 700 rule under the header, nothing else.
 - **Callouts**: Navy 50 background, 3pt Navy 700 left rule. Warnings use the warning tint with a warning-tone left rule **plus** a "CAUTION" or "WARNING" label.
-- **Tables**: zebra rows in Gray 100 or Navy 50 at 50%, no vertical rules, 0.5pt Gray 300 horizontal rules.
+- **Section rule**: an H2 may sit on a 0.5pt Gray 300 rule.
+- **Tables**: zebra rows in Gray 100 or Navy 50 at 50%, no vertical rules, 0.5pt Gray 300 horizontal rules. Leave the zebra off where cells span rows, or where row shading carries a meaning.
 - **Status in print**: use the §7 labels. Documents are often photocopied in grayscale, so the words carry the meaning on their own.
 
 ### 12.4 Production
