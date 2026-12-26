@@ -25,11 +25,18 @@ export interface EmailShell {
   subject: string;
   /** Inbox preview snippet; defaults to `subject`. */
   previewText?: string;
-  /** Hosted PNGs in production (BRANDING.md §11.2); the defaults are development SVGs. */
+  /**
+   * Your hosted copy of scene-ready-email-header.png (BRANDING.md §11.2). One image for light
+   * and dark, so never a brandmark with a transparent background.
+   */
   logoUrl?: string;
-  logoDarkUrl?: string;
   /** Footer support address; `""` leaves the support line out. */
   supportEmail?: string;
+  /**
+   * One line, replacing "You're receiving this because you have a Scene Ready account.", for
+   * people who may not have one. `unsubscribe` brings its own, which wins.
+   */
+  reason?: string;
   unsubscribe?: EmailUnsubscribe | null;
 }
 

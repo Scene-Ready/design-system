@@ -59,6 +59,8 @@ export const TOKENS = Object.freeze({
     lg: "8px",
     full: "9999px",
   }),
+  // Behind the logo, in light and dark: Navy 700, the same as scene-ready-email-header.png.
+  logoPanel: "#1B2A4A",
   font: Object.freeze({
     // BRANDING §5.2's email stacks: clients don't know system-ui, and Outlook needs Arial named.
     sans: "Barlow, Arial, Helvetica, sans-serif",

@@ -29,5 +29,5 @@ export function composeSimpleMessage(input, pieces) {
     footnote ? fill(pieces.footnote, { text: escapeHtml(footnote) }) : "",
   ].join("");
 
-  return composeDocument(pieces, input, fill(pieces.cardUnderLogo, { children }));
+  return composeDocument(pieces, input, fill(pieces.card, { children }));
 }

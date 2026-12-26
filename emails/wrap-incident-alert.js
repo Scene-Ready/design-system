@@ -53,6 +53,6 @@ export function composeIncidentAlert(input, pieces) {
 
   const body =
     fill(pieces.severityStrip[severity], { label: escapeHtml(badgeLabel.toUpperCase()) }) +
-    fill(pieces.cardUnderStrip, { children });
+    fill(pieces.card, { children });
   return composeDocument(pieces, input, body, { logo: "last" });
 }

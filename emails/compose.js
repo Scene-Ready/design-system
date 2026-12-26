@@ -5,14 +5,13 @@
 import { escapeHtml, requireString, requireUnsubscribe, safeUrl } from "./input.js";
 
 // A released tag that has these files: the email links them, so they must stay reachable.
-const PINNED_TAG = "v0.8.0";
+const PINNED_TAG = "v0.33.0";
 const ASSET_BASE = `https://raw.githubusercontent.com/Scene-Ready/design-system/${PINNED_TAG}/assets`;
 
-export const DEFAULT_LOGO_LIGHT_URL = `${ASSET_BASE}/scene-ready-brandmark.svg`;
-export const DEFAULT_LOGO_DARK_URL = `${ASSET_BASE}/scene-ready-brandmark-reversed.svg`;
+export const DEFAULT_LOGO_URL = `${ASSET_BASE}/scene-ready-email-header.png`;
 export const DEFAULT_SUPPORT_EMAIL = "support@sceneready.tech";
 
-// The footer's why-you-got-this line for Transactional email; Policy email gives its own.
+// The footer's why-you-got-this line, unless the email gives its own.
 const ACCOUNT_REASON = "You're receiving this because you have a Scene Ready account.";
 
 // Web fonts the email loads, by family name, in the weights it uses (§5.5: 400 and 600).
@@ -56,27 +55,27 @@ function mergeOutlookConditionals(html) {
 
 // The whole email: logo header, `body` (the composed sections), footer; `logo: "last"` puts
 // the logo between the body and the footer instead. Reads the fields
-// every wrapper shares from its input: subject, previewText, logoUrl, logoDarkUrl,
-// supportEmail, unsubscribe.
+// every wrapper shares from its input: subject, previewText, logoUrl,
+// supportEmail, reason, unsubscribe.
 export function composeDocument(pieces, input, body, { logo = "first" } = {}) {
   const {
     subject,
     previewText,
-    logoUrl = DEFAULT_LOGO_LIGHT_URL,
-    logoDarkUrl = DEFAULT_LOGO_DARK_URL,
+    logoUrl = DEFAULT_LOGO_URL,
     supportEmail = DEFAULT_SUPPORT_EMAIL,
   } = input;
   requireString(subject, "subject");
   const optOut = input.unsubscribe == null ? null : requireUnsubscribe(input.unsubscribe);
+  const reason = input.reason == null ? ACCOUNT_REASON : requireString(input.reason, "reason");
   const unsubscribeLine = optOut
     ? fill(optOut.manageUrl ? pieces.unsubscribeLine.withManage : pieces.unsubscribeLine.only, optOut)
     : "";
   const support = supportEmail ? fill(pieces.supportLine, { email: escapeHtml(supportEmail) }) : "";
-  const lockup = fill(pieces.logo, { logoUrl: safeUrl(logoUrl), logoDarkUrl: safeUrl(logoDarkUrl) });
+  const lockup = fill(pieces.logo, { logoUrl: safeUrl(logoUrl) });
   const html = fill(pieces.document, {
     title: escapeHtml(subject),
     preview: escapeHtml(previewText ?? subject),
-    reason: optOut ? optOut.reason : ACCOUNT_REASON,
+    reason: optOut ? optOut.reason : escapeHtml(reason),
     body: logo === "last" ? body + lockup : lockup + body,
     unsubscribe: unsubscribeLine,
     support,

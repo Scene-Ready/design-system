@@ -28,7 +28,7 @@ const inBody = (mjml) =>
     "<mj-raw>{{body}}</mj-raw>",
     mjml,
   );
-const inCard = (mjml) => inBody(rawSlots(SOURCE.cardUnderLogo.mjml).replace("<mj-raw>{{children}}</mj-raw>", mjml));
+const inCard = (mjml) => inBody(rawSlots(SOURCE.card.mjml).replace("<mj-raw>{{children}}</mj-raw>", mjml));
 
 function compile(mjml) {
   const { html, errors } = mjml2html(mjml, { validationLevel: "strict", minify: false });

@@ -78,5 +78,5 @@ export function composeDigest(input, pieces) {
     safeCta ? fill(pieces.digestButton, safeCta) + fill(pieces.fallbackLink, safeCta) : "",
   ].join("");
 
-  return composeDocument(pieces, input, fill(pieces.cardUnderLogo, { children }));
+  return composeDocument(pieces, input, fill(pieces.card, { children }));
 }

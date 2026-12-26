@@ -108,6 +108,7 @@ A pair of upward-pointing chevrons, navy over red. They stand for forward motion
 |---|---|---|---|
 | **Parent lockup** | Chevron pair + "SCENE READY" wordmark + red rule + tagline | Website header, letterhead, cover pages, shared materials | `scene-ready-brandmark.svg` |
 | **Parent lockup, reversed** | White upper chevron and wordmark, red lower chevron | Navy/dark backgrounds, dark photos | `scene-ready-brandmark-reversed.svg` |
+| **Email header** | The reversed lockup on a solid Navy 700 panel | Email only (§11) | `scene-ready-email-header.png` |
 | **Icon only** | Chevron pair, no text | App sidebars, patches, tight spaces | `scene-ready-icon.svg` / `-icon-reversed.svg` |
 | **App icon** | Reversed chevrons on a navy rounded square (rx = 96/512) | iOS/Android/PWA icons, desktop shortcuts | `scene-ready-appicon.svg` |
 | **Favicon / avatar** | Reversed chevrons on a navy circle | Browser tabs, social avatars | `scene-ready-favicon.svg`, `favicon.ico` |
@@ -138,7 +139,7 @@ This is the same artwork as `assets/scene-ready-icon.svg`; if one changes, chang
 ### Wordmark lockup
 - Wordmark: Barlow **700**, all caps, letter-spacing ≈ 0.14em (5px at 36px), navy (or white when reversed).
 - Rule: 1.5px Red 700 line under the wordmark, spanning about 60% of its width.
-- Tagline: Barlow **400**, all caps, letter-spacing ≈ 0.27em (3px at 11px), Gray 400 (or white at 50% when reversed).
+- Tagline: Barlow **400**, all caps, letter-spacing ≈ 0.27em (3px at 11px), Gray 400 (or white at 50% when reversed; Gray 300 in the email header, where it's shown small).
 - The icon sits to the left of the wordmark; its height roughly spans the wordmark cap height plus the tagline.
 - The text in the brandmark files is outlined (paths, not `<text>`), so the lockup renders the same in email clients, Office, print RIPs and design tools with no font installed.
 - **Typeset wordmark** (where images are blocked or a lockup won't fit): Barlow Condensed 700, `--text-lg`–`--text-xl` (18–20px), letter-spacing `--tracking-eyebrow` (0.1em), uppercase, navy or white. The lockup's wider spacing (0.14em, 0.27em) is drawn into the artwork; text never copies it.
@@ -937,11 +938,10 @@ Transactional email uses the wrappers in [`emails/`](./emails/README.md): `wrapS
 
 ```
 Gray 50 page background, 600px column
-├─ Header — white card section, the brandmark lockup centered (240px image, so the
-│     artwork clears the 160px minimum);
-│     the reversed lockup swaps in for dark-mode clients.
+├─ Header — Navy 700 panel, the reversed lockup centered (288px image, so the
+│     artwork clears the 160px minimum); the same in light and dark mode.
 │     Incident alerts have no header: the status strip comes first and the lockup
-│     closes the card, so the status and the button are on a phone's first screen
+│     panel comes last, so the status and the button are on a phone's first screen
 ├─ Body — white card
 │     Headline: Barlow 600, 24px / 1.3, Navy 700
 │     Paragraphs: 16px, primary text, line-height 1.6 (§5.3)
@@ -953,6 +953,7 @@ Gray 50 page background, 600px column
 │     Digest items with a URL: the title is an underlined Red 700 link
 └─ Footer — Gray 50, centered 12px secondary text:
       "Scene Ready · sceneready.tech", why-you-got-this line, support address;
+      an email to people who may have no account says why they got it instead;
       Policy email gives its own reason and adds "Unsubscribe · Manage
       notifications" links above the support address
 ```
@@ -963,7 +964,7 @@ Light is the default (inline styles). Dark activates in clients that honor `pref
 
 ### 11.2 Technical rules
 - The wrappers handle table layout, inline styles and bulletproof buttons (MJML). Hand-built email follows the same rules.
-- **Logos are hosted PNGs in production.** Pass `logoUrl` / `logoDarkUrl` pointing at `scene-ready-brandmark.png` and `-reversed.png` (480×240, 2× the header), served by an app that runs `scene-ready-brand-assets`. The default SVGs on GitHub are for development only: Outlook's Word renderer and several webmail clients don't render SVG. Keep `alt="Scene Ready"`.
+- **The logo is a hosted, opaque PNG.** Pass `logoUrl` pointing at your copy of `scene-ready-email-header.png` (576×192, 2× the header). The default on GitHub is for development only. Never use a mark on a transparent background: Gmail darkens the email behind it and doesn't switch images, so the navy mark falls to about 1.2:1. Never use SVG: Outlook's Word renderer and several webmail clients don't render it. Keep `alt="Scene Ready"`.
 - Fonts: Barlow first, falling back to Arial (§5.2). Web fonts load only in Apple Mail and iOS, and that's fine.
 - Always send a plain-text part alongside the HTML, and give every CTA a visible fallback URL.
 - Minimum text is 14px for body copy. 12px is only for the footer, status labels (badges, the status strip) and metadata lines such as timestamps (§5.3). CTA tap targets are at least 44px tall.
@@ -1109,8 +1110,9 @@ All brand files ship in this package under `assets/`. Apps never commit copies: 
 |---|---|---|
 | `scene-ready-brandmark.svg` | 400×200 | Parent lockup, navy; text outlined |
 | `scene-ready-brandmark-reversed.svg` | 400×200 | Parent lockup, reversed; text outlined |
-| `scene-ready-brandmark.png` | 480×240 | Parent lockup for email, 2× the 240px header (§11.2); exported from the SVG |
-| `scene-ready-brandmark-reversed.png` | 480×240 | Reversed lockup for email; exported from the SVG |
+| `scene-ready-brandmark.png` | 480×240 | Parent lockup for places that need PNG; exported from the SVG |
+| `scene-ready-brandmark-reversed.png` | 480×240 | Reversed lockup as PNG; exported from the SVG |
+| `scene-ready-email-header.png` | 576×192 | Reversed lockup centered on solid Navy 700, tagline in Gray 300, 2× the email header (§11.2); exported from the reversed SVG |
 | `scene-ready-icon.svg` | 100×100 | Icon mark, navy |
 | `scene-ready-icon-reversed.svg` | 100×100 | Icon mark, reversed |
 | `scene-ready-appicon.svg` | 512×512 | Navy rounded square, rx 96 |
