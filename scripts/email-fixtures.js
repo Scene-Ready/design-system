@@ -87,7 +87,7 @@ export const FIXTURES = {
         ],
       },
       {
-        title: "Certifications expiring this week",
+        title: "Certifications Expiring This Week",
         items: [
           {
             title: "FF-II — Reyes",

@@ -49,7 +49,7 @@
 
 ### Name usage
 - Write **Scene Ready**: two words, both capitalized. Never "SceneReady", "Scene-Ready", or "SR" in customer-facing copy.
-- The wordmark is set in all caps (**SCENE READY**) with wide letter-spacing. Running text uses title case.
+- The wordmark is set in all caps (**SCENE READY**) with wide letter-spacing. In running text, write the name as **Scene Ready**, not in caps.
 - Product names follow the parent name: "Scene Ready Scheduler", or just "Scheduler" once the context is clear.
 - The tagline always ends with a period: **Prepared to Perform.** In the logo lockup, where it's set in all caps, drop the period: PREPARED TO PERFORM.
 
@@ -90,7 +90,12 @@
 | Social | Direct and respectful of the work. Never exploit real incidents | "Congrats to the 40 members of Station 3 who completed rope ops certification this month." |
 
 ### Mechanics
-- **Case**: Title Case for buttons, page titles and nav items. Sentence case for body text, helper text and email subject lines.
+- **Case**:
+  - **Title Case** for buttons, nav items and nav group headings, and for page, section, card and dialog titles.
+  - In Title Case, these words stay lowercase unless they come first or last: a, an, the, and, or, to, of, for, in, on, at, by, with, from. So "Sign In", "Create an Account", "Assign Crew to Engine 12".
+  - **Sentence case** for body text, helper text, field labels and email subject lines ("Serial number", "Reset your password").
+  - A title or label that reads as a sentence or a message also stays in sentence case, wherever it sits: "Couldn't load user", "No apparatus out of service".
+  - Table headers follow the Tables section (§9.2).
 - **Numbers**: use numerals ("3 crews", "24-hour shift"). Use 24-hour time in operational contexts (`07:00`); 12-hour time is fine in marketing.
 - **Dates**: use unambiguous formats in operational data (`2026-09-13` or `13 Sep 2026`). Avoid bare `9/13` in anything that gets exported or printed.
 - **Emphasis**: use SemiBold or color. **Never italics** in UI. Italics are acceptable in long-form print for titles of publications only.
