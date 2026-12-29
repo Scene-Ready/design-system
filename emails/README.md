@@ -91,7 +91,7 @@ All three functions share these optional fields:
 | -------------- | -------- | ---------------------------------------------------------- | ----------------------------------------------------------- |
 | `previewText`  | `string` | falls back to `subject`                                    | Inbox preview snippet.                                      |
 | `logoUrl`      | `string` | pinned-tag PNG on `raw.githubusercontent.com`              | Your copy of `scene-ready-email-header.png`. **Self-host in production.** |
-| `supportEmail` | `string` | `support@sceneready.tech`                                  | Footer support link; pass `""` to omit.                     |
+| `supportEmail` | `string` | `support@sceneready.app`                                  | Footer support link; pass `""` to omit.                     |
 | `reason`       | `string` | "You're receiving this because you have a Scene Ready account." | The footer's why-you-got-this line. Set it when the recipient may have no account. |
 | `unsubscribe`  | `{ url, reason, manageUrl? }` | none                                  | Policy email only; see below.                               |
 

@@ -9,7 +9,7 @@ const PINNED_TAG = "v0.33.0";
 const ASSET_BASE = `https://raw.githubusercontent.com/Scene-Ready/design-system/${PINNED_TAG}/assets`;
 
 export const DEFAULT_LOGO_URL = `${ASSET_BASE}/scene-ready-email-header.png`;
-export const DEFAULT_SUPPORT_EMAIL = "support@sceneready.tech";
+export const DEFAULT_SUPPORT_EMAIL = "support@sceneready.app";
 
 // The footer's why-you-got-this line, unless the email gives its own.
 const ACCOUNT_REASON = "You're receiving this because you have a Scene Ready account.";

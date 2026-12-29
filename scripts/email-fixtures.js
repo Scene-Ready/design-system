@@ -16,7 +16,7 @@ export const FIXTURES = {
       url: "https://auth.sceneready.app/reset?t=4f2a-9c81-bf07",
     },
     footnote: "This link expires in 30 minutes. If you didn't request a reset, ignore this email or contact support.",
-    supportEmail: "support@sceneready.tech",
+    supportEmail: "support@sceneready.app",
   },
 
   incident: {
@@ -41,7 +41,7 @@ export const FIXTURES = {
       label: "Open incident in Scene Ready",
       url: "https://platform.sceneready.app/c/8821",
     },
-    supportEmail: "support@sceneready.tech",
+    supportEmail: "support@sceneready.app",
   },
 
   digest: {
@@ -112,6 +112,6 @@ export const FIXTURES = {
       reason: "You get this because you follow the Daily digest in Platform.",
       manageUrl: "https://platform.sceneready.app/settings/notifications",
     },
-    supportEmail: "support@sceneready.tech",
+    supportEmail: "support@sceneready.app",
   },
 };
