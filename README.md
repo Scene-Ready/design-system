@@ -76,7 +76,7 @@ Every mapped utility compiles to a `var()` of its token (`bg-navy-700` is `backg
 | `bg-overlay` | `--overlay`: modal and drawer backdrops (`backdrop:bg-overlay` on a `<dialog>`). Use it, not `bg-black/50`, which a palette reset removes |
 | `text-primary`, `text-secondary`, `text-secondary-elevated`, `text-secondary-on-status`, `text-tertiary`, `text-inverse`, `text-brand`, `text-brand-hover`, `text-disabled-fg` | `--text-*` (`hover:text-brand-hover` is a brand link's hover) |
 | `border-border`, `border-input`, `border-secondary` | `--border`, `--border-input`, `--border-secondary` (the secondary button's border) |
-| `bg-secondary`, `bg-brand`, `text-disabled`, `text-accent` | `--bg-secondary`, `--navy-mark`, `--text-disabled`, `--text-accent`: a name shared by several properties reads the right token for each. The longer names (`border-border-input`, `bg-secondary-fill`, `text-disabled-fg`, `text-accent-fg`) still work |
+| `bg-secondary`, `bg-brand`, `text-disabled`, `text-accent`, `text-accent-elevated` | `--bg-secondary`, `--navy-mark`, `--text-disabled`, `--text-accent`, `--text-accent-elevated` (links in menus, popovers and modals): a name shared by several properties reads the right token for each. The longer names (`border-border-input`, `bg-secondary-fill`, `text-disabled-fg`, `text-accent-fg`) still work |
 | `accent`, `accent-hover`, `danger-hover`, `focus-ring` | the same names (`accent` is the fill: buttons, active bars) |
 | `accent-fg`, `accent-fg-hover` | `--text-accent`, `--text-accent-hover`: red text and links, and a red link's hover (`hover:text-accent-fg-hover`). `text-accent` reads the same token |
 | `success-fg`, `success-surface`, `success-mark` (and `warning`, `danger`, `info`, `neutral`) | mode-aware status: text, tint, and dots/bars/icons |
@@ -311,6 +311,12 @@ const html = wrapSimpleMessage({
 ```
 
 Three wrappers are available — `wrapSimpleMessage`, `wrapIncidentAlert`, `wrapDigest` — each returning a complete HTML document string. Light + dark themes activate automatically via `prefers-color-scheme`. Pass plain text: the wrappers escape it and validate URLs. See [`emails/README.md`](./emails/README.md) for full API and dark-mode client matrix.
+
+## Unreleased
+
+- **Links in menus, popovers, dropdowns, modals and toasts**: use `--text-accent-elevated` (`text-accent-elevated`), not `--text-accent`. Red 300 fails AA on a highlighted dark menu item.
+- Red 300 is a shade lighter (`#F3929F`), so dark-mode accent links pass 4.5:1 on elevated surfaces at rest. Nothing to change unless an app hardcodes `#F28C9A`.
+- The email footer's support link defaults to `support@sceneready.app`.
 
 ## Upgrading to 0.33.0
 

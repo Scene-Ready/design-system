@@ -184,7 +184,8 @@ All values below live in [`tokens.css`](./tokens.css). Reference the token, not 
 | **Red 700** ★ `--red-700` | `#C8102E` | 200 16 46 | **Brand accent**: primary buttons (both modes), active indicators, accent rules, light-mode links |
 | Red 500 `--red-500` | `#E8334E` | 232 51 78 | Decorative accent on dark backgrounds; not for text or button fills |
 | Red 400 `--red-400` | `#F0596F` | 240 89 111 | Dark-mode border of the primary button (`--border-accent`); not for text |
-| Red 300 `--red-300` | `#F28C9A` | 242 140 154 | Dark-mode links and accent text; the active nav bar on navy |
+| Red 300 `--red-300` | `#F3929F` | 243 146 159 | Dark-mode links and accent text; the active nav bar on navy |
+| Red 200 `--red-200` | `#F6A8B2` | 246 168 178 | Dark-mode links on elevated surfaces (`--text-accent-elevated`) |
 | Red 100 `--red-100` | `#FCE4E8` | 252 228 232 | Subtle red tint; dark-mode accent link hover |
 | Red 50 `--red-50` | `#FFF1F3` | 255 241 243 | Barely-red tint |
 
@@ -310,12 +311,13 @@ These are **semantic aliases**: dark mode flips them automatically (§9.4). Alwa
 | `--text-tertiary` | `#7D8696` | `#9CA3AF` | **Decorative text only** (3:1 on the page, cards, elevated surfaces and inputs; not 4.5:1). Placeholders, and empty-value markers (`—` in an empty cell or field), carry meaning: use `--text-secondary` |
 | `--text-inverse` | `#FFFFFF` | `#FFFFFF` | Text on dark surfaces (sidebar, buttons) |
 | `--text-brand` | `#1B2A4A` | `#FFFFFF` | Branded headings, navigation items |
-| `--text-accent` | `#C8102E` | `#F28C9A` | Links, highlighted terms |
+| `--text-accent` | `#C8102E` | `#F3929F` | Links, highlighted terms |
 | `--text-brand-hover` | `#4A6491` | `#C5D0E0` | Hover on a `--text-brand` link |
-| `--text-accent-hover` | `#9A0C24` | `#FCE4E8` | Hover on a `--text-accent` link |
+| `--text-accent-hover` | `#9A0C24` | `#FCE4E8` | Hover on a `--text-accent` or `--text-accent-elevated` link |
+| `--text-accent-elevated` | `#C8102E` | `#F6A8B2` | Links and accent text on **elevated surfaces** (`--bg-elevated`): menus, popovers, dropdowns, modals, toasts |
 | `--text-disabled` | `#7D8696` | `#8B95A5` | Disabled controls only: at least 3:1 on `--bg-disabled`, so crews can read what is unavailable |
 
-On **elevated surfaces** (menus, popovers, dropdowns, modals and toasts on `--bg-elevated`), use `--text-secondary-elevated` for secondary text, not `--text-secondary`: in dark mode `--text-secondary` is Gray 400 on Navy 500, 4.1:1, which fails AA. The elevated alias is Gray 300 there (7.1:1) and the same Gray 600 as `--text-secondary` in light, where `--bg-elevated` is white.
+On **elevated surfaces** (menus, popovers, dropdowns, modals and toasts on `--bg-elevated`), use `--text-secondary-elevated` for secondary text, not `--text-secondary`: in dark mode `--text-secondary` is Gray 400 on Navy 500, 4.1:1, which fails AA. The elevated alias is Gray 300 there (7.1:1) and the same Gray 600 as `--text-secondary` in light, where `--bg-elevated` is white. Links there take `--text-accent-elevated` for the same reason: Red 300 is 3.9:1 on a highlighted menu item, and Red 200 is 4.6:1. It is Red 700 in light, like `--text-accent`, and its hover is `--text-accent-hover`.
 
 On a **status surface** (a tinted row, banner or panel on `--success-surface` … `--neutral-surface` or `--brand-surface`), use `--text-secondary-on-status` for secondary text: one token for every tone, and it passes wherever the tint sits (page, card, elevated surface, hovered row). `--text-secondary` fails there: in dark, Gray 400 on a warning tint over a card is 4.2:1 and 3.2:1 over an elevated surface; in light, Gray 600 on the Brand surface over the page is 4.4:1. The on-status alias is Gray 650 in light (at least 5.9:1) and Gray 300 in dark (at least 5.4:1). Don't swap secondary text for the tone's `--*-fg`: that loses the primary/secondary hierarchy. On the neutral surface it matches `--neutral-fg` in both modes; the status label's condensed caps set the two apart.
 
@@ -454,8 +456,9 @@ Computed with the WCAG 2.x relative-luminance formula. `npm run check` recompute
 | White `#FFFFFF` | Red 700 `#C8102E` | 5.9:1 | ✅ AA | Primary button (both modes) |
 | White `#FFFFFF` | Red 900 `#9A0C24` | 8.6:1 | ✅ AAA | Primary button, hover |
 | Red 700 `#C8102E` | White `#FFFFFF` | 5.9:1 | ✅ AA | Links, accent text (light) |
-| Red 300 `#F28C9A` | Navy 700 `#1B2A4A` | 6.1:1 | ✅ AA | Links, accent text (dark), on cards |
-| Red 300 `#F28C9A` | Navy 900 `#0F1A30` | 7.4:1 | ✅ AAA | Links, accent text (dark), on the page |
+| Red 300 `#F3929F` | Navy 700 `#1B2A4A` | 6.4:1 | ✅ AA | Links, accent text (dark), on cards |
+| Red 300 `#F3929F` | Navy 900 `#0F1A30` | 7.8:1 | ✅ AAA | Links, accent text (dark), on the page |
+| Red 300 `#F3929F` | Navy 500 `#2A3F6A` | 4.7:1 | ✅ AA | Links, accent text (dark), in menus, popovers and dialogs |
 | Navy 300 `#4A6491` | White `#FFFFFF` | 6.0:1 | ✅ AA | Brand link hover (light) |
 | Red 900 `#9A0C24` | White `#FFFFFF` | 8.6:1 | ✅ AAA | Accent link hover (light) |
 | Navy 100 `#C5D0E0` | Navy 700 `#1B2A4A` | 9.1:1 | ✅ AAA | Brand link hover (dark), on cards |
@@ -467,6 +470,7 @@ Computed with the WCAG 2.x relative-luminance formula. `npm run check` recompute
 | Gray 400 `#9CA3AF` | Navy 700 `#1B2A4A` | 5.6:1 | ✅ AA | Secondary and tertiary text (dark), on cards |
 | Gray 400 `#9CA3AF` | Navy 900 `#0F1A30` | 6.8:1 | ✅ AA | Secondary and tertiary text (dark), on the page |
 | Gray 300 `#D1D5DB` | Navy 500 `#2A3F6A` | 7.1:1 | ✅ AAA | Secondary text on elevated surfaces (dark), `--text-secondary-elevated` |
+| Red 200 `#F6A8B2` | Navy 500 `#2A3F6A` | 5.5:1 | ✅ AA | Links on elevated surfaces (dark), `--text-accent-elevated`; 4.6:1 on a highlighted menu item |
 | Success dark `#047857` | Success bg `#ECFDF5` | 5.2:1 | ✅ AA | Status text (light) |
 | Warning dark `#B45309` | Warning bg `#FFFBEB` | 4.8:1 | ✅ AA | Status text (light) |
 | Danger dark `#B91C1C` | Danger bg `#FEF2F2` | 5.9:1 | ✅ AA | Status text (light) |
@@ -540,7 +544,7 @@ Dark-mode status text on its surface (all ≥ 4.5:1), text on a dark hovered row
 | Nav item | 44px tall, padding 0 `--space-4` (centered when collapsed), `--text-sm` Barlow 500, white at 70% |
 | Nav icon | 20px, white at 70% |
 | Hover | White at 10% background |
-| Active | White text at 100%, weight 600, 3px `--red-300` left border (4.5:1 on the active row; Red 700 is 1.8:1), white at 10% background |
+| Active | White text at 100%, weight 600, 3px `--red-300` left border (4.7:1 on the active row; Red 700 is 1.8:1), white at 10% background |
 | Focus | Put `on-navy` on the sidebar (and on any navy bar): the light focus ring is 1.4:1 on Navy 700 (§9.5) |
 | Collapsed | Each icon keeps its label as `aria-label`, and shows it in a tooltip on hover and focus |
 | Section divider | 1px white at 10% |
@@ -820,7 +824,8 @@ Set it before first paint (an inline script in `<head>` or server-rendered) so t
 | Secondary text on elevated surfaces | `--text-secondary-elevated` | `#646C79` | `#D1D5DB` Gray 300 |
 | Secondary text on status surfaces | `--text-secondary-on-status` | `#4B5563` Gray 650 | `#D1D5DB` Gray 300 |
 | Tertiary text | `--text-tertiary` | `#7D8696` Gray 550 | `#9CA3AF` |
-| Link / accent text | `--text-accent` | `#C8102E` Red 700 | `#F28C9A` Red 300 |
+| Link / accent text | `--text-accent` | `#C8102E` Red 700 | `#F3929F` Red 300 |
+| Links on elevated surfaces | `--text-accent-elevated` | `#C8102E` Red 700 | `#F6A8B2` Red 200 |
 | Link hover | `--text-brand-hover` / `--text-accent-hover` | `#4A6491` Navy 300 / `#9A0C24` Red 900 | `#C5D0E0` Navy 100 / `#FCE4E8` Red 100 |
 | Borders | `--border` | `#E5E7EB` | `rgba(255,255,255,0.10)` |
 | Input border | `--border-input` | `#7D8696` Gray 550 | `#8B95A5` Gray 500 |
@@ -847,7 +852,7 @@ Set it before first paint (an inline script in `<head>` or server-rendered) so t
 **Rules**
 - Never invert brand colors: navy stays navy and red stays red. Only lightness shifts.
 - **Red text lifts; red fills don't.** Links and accent text lift to Red 300, and their hover to Red 100; the primary button stays Red 700 so its white label passes. Red 500 is decorative only.
-- On elevated surfaces, secondary text is `--text-secondary-elevated`, never `--text-secondary` (4.1:1 on Navy 500).
+- On elevated surfaces, secondary text is `--text-secondary-elevated`, never `--text-secondary` (4.1:1 on Navy 500), and links are `--text-accent-elevated` (Red 300 is 3.9:1 on a highlighted menu item).
 - On status surfaces, secondary text is `--text-secondary-on-status`, never `--text-secondary` (4.2:1 on a warning tint over a card).
 - Draw navy marks with `--navy-mark`, never Navy 700 or `--text-brand`: Navy 700 vanishes on dark cards, and `--text-brand` is white in dark.
 - A secondary button's Navy 500 fill disappears on Navy 500 elevated surfaces (modals, menus, toasts), so in dark it carries a Gray 500 border (`--border-secondary`). Build secondary buttons with `btn-secondary`, or give them that border.

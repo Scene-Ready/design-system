@@ -342,7 +342,7 @@ describe("component classes", () => {
   });
 
   it("gives names shared by several properties the token for each property", async () => {
-    const all = rules(await build(["border-input", "border-secondary", "bg-secondary", "bg-brand", "bg-accent", "text-disabled", "text-accent", "text-secondary"]));
+    const all = rules(await build(["border-input", "border-secondary", "bg-secondary", "bg-brand", "bg-accent", "text-disabled", "text-accent", "text-accent-elevated", "text-secondary"]));
     const value = (cls) => all.find((r) => r.selector.split(",").some((x) => x.trim() === `.${cls}`))?.decls[0].value;
     expect(value("border-input")).toBe("var(--border-input)");
     expect(value("border-secondary")).toBe("var(--border-secondary)");
@@ -351,6 +351,7 @@ describe("component classes", () => {
     expect(value("bg-accent")).toBe("var(--accent)");
     expect(value("text-disabled")).toBe("var(--text-disabled)");
     expect(value("text-accent")).toBe("var(--text-accent)");
+    expect(value("text-accent-elevated")).toBe("var(--text-accent-elevated)");
     expect(value("text-secondary")).toBe("var(--text-secondary)");
   });
 
