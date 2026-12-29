@@ -36,7 +36,8 @@
   --red-700:  #C8102E;
   --red-500:  #E8334E;
   --red-400:  #F0596F;   /* dark-mode border of the primary button: 3.2:1 on Navy 500 */
-  --red-300:  #F28C9A;
+  --red-300:  #F3929F;   /* 4.7:1 on Navy 500, for links in menus (design-system#67) */
+  --red-200:  #F6A8B2;   /* dark-mode links on elevated surfaces: 4.6:1 on a hovered menu item */
   --red-100:  #FCE4E8;
   --red-50:   #FFF1F3;
 
@@ -202,6 +203,7 @@
   --text-accent:    var(--red-700);
   --text-brand-hover:  var(--navy-300);   /* text-link hover: navy lightens (Navy 900 is only 1.2:1 from Navy 700) */
   --text-accent-hover: var(--red-900);    /* red darkens */
+  --text-accent-elevated: var(--red-700);   /* links on --bg-elevated (menus, popovers, modals, toasts) */
 
   /* Borders */
   --border:       var(--gray-200);
@@ -302,6 +304,7 @@
   --text-accent:    var(--red-300);   /* red text lifts to 300: Red 500 is 3.4:1 on cards */
   --text-brand-hover:  var(--navy-100);   /* text-link hover: white dims, red lightens */
   --text-accent-hover: var(--red-100);
+  --text-accent-elevated: var(--red-200);   /* Red 300 is 3.9:1 on a hovered menu item */
 
   /* Borders use opacity for layered depth */
   --border:       rgba(255, 255, 255, 0.10);
@@ -389,6 +392,7 @@
     --text-accent:    var(--red-300);   /* red text lifts to 300: Red 500 is 3.4:1 on cards */
     --text-brand-hover:  var(--navy-100);   /* text-link hover: white dims, red lightens */
     --text-accent-hover: var(--red-100);
+    --text-accent-elevated: var(--red-200);   /* Red 300 is 3.9:1 on a hovered menu item */
 
     /* Borders use opacity for layered depth */
     --border:       rgba(255, 255, 255, 0.10);

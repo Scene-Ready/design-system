@@ -79,20 +79,24 @@ const STATUSES = ["success", "warning", "danger", "info", "neutral"];
 // Exempt by decision (design-system#10), so not listed:
 // - --text-secondary on --bg-elevated: secondary text there is
 //   --text-secondary-elevated (design-system#42).
+// - --text-accent on a hovered menu item (3.9:1 in dark mode): links on elevated surfaces
+//   are --text-accent-elevated (design-system#67).
 // --text-tertiary is held to 3:1, not 4.5:1: it is for decorative text only. Placeholders
 // and empty-value markers are --text-secondary.
 const RULES = [
   [["light", "dark"], "--text-primary", [...surfaces, "--bg-elevated"], TEXT],
   [["light", "dark"], "--text-secondary", surfaces, TEXT],
   [["light", "dark"], "--text-secondary-elevated", ["--bg-elevated"], TEXT],
+  [["light", "dark"], "--text-accent-elevated", ["--bg-elevated"], TEXT],
   [["dark"], "--text-tertiary", surfaces, TEXT],
   // Placeholders sit on the input fill.
   [["light", "dark"], "--text-secondary", ["--bg-input"], TEXT],
   [["light", "dark"], "--text-tertiary", [...surfaces, "--bg-elevated", "--bg-input"], UI],
   [["light", "dark"], "--text-brand", surfaces, TEXT],
-  [["light", "dark"], "--text-accent", surfaces, TEXT],
+  // Accent links also sit in menus, popovers and dialogs (design-system#67).
+  [["light", "dark"], "--text-accent", [...surfaces, "--bg-elevated"], TEXT],
   [["light", "dark"], "--text-brand-hover", surfaces, TEXT],
-  [["light", "dark"], "--text-accent-hover", surfaces, TEXT],
+  [["light", "dark"], "--text-accent-hover", [...surfaces, "--bg-elevated"], TEXT],
   [["light", "dark"], "--text-inverse", ["--accent", "--accent-hover", "--bg-secondary", "--bg-secondary-hover", "--danger", "--danger-hover", "--bg-sidebar"], TEXT],
   // Status text on its tint (badges, banners, count pills), composited over every surface
   // the tint sits on, plain or hovered (dark tints are translucent), and on the bare
@@ -126,9 +130,11 @@ const RULES = [
   [["light", "dark"], "--text-primary", hovered(...surfaces, "--bg-elevated"), TEXT],
   [["light", "dark"], "--text-secondary", hovered(...surfaces), TEXT],
   [["light", "dark"], "--text-secondary-elevated", hovered("--bg-elevated"), TEXT],
+  [["light", "dark"], "--text-accent-elevated", hovered("--bg-elevated"), TEXT],
   [["dark"], "--text-tertiary", hovered(...surfaces), TEXT],
   [["light", "dark"], "--text-brand", hovered(...surfaces, "--bg-elevated"), TEXT],
   [["light", "dark"], "--text-accent", hovered(...surfaces), TEXT],
+  [["light", "dark"], "--text-accent-hover", hovered(...surfaces, "--bg-elevated"), TEXT],
   ...["success", "warning", "danger", "info", "neutral"].map((s) => [["light", "dark"], `--${s}-fg`, hovered(...surfaces), TEXT]),
   // Segmented control (§9.2): items sit on the group's --bg-input, plain or hovered;
   // a selected item's text is --text-inverse on the secondary fill (checked above).

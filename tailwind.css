@@ -62,6 +62,7 @@
   --color-red-500: var(--red-500);
   --color-red-400: var(--red-400);
   --color-red-300: var(--red-300);
+  --color-red-200: var(--red-200);
   --color-red-100: var(--red-100);
   --color-red-50: var(--red-50);
 
@@ -187,6 +188,7 @@
   --text-color-disabled: var(--text-disabled);
   --text-color-accent: var(--text-accent);
   --text-color-accent-hover: var(--text-accent-hover);
+  --text-color-accent-elevated: var(--text-accent-elevated);   /* links on bg-elevated */
   --border-color-input: var(--border-input);
   --border-color-secondary: var(--border-secondary);
 }
