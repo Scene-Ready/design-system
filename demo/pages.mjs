@@ -13,10 +13,10 @@ const each = (list, render) => list.map(render).join("\n");
 
 const LINKS = [
   ["index.html", "Components"],
-  ["board.html", "App screen"],
-  ["email-incident.html", "Incident email"],
-  ["email-digest.html", "Digest email"],
-  ["email-simple.html", "Simple email"],
+  ["board.html", "App Screen"],
+  ["email-incident.html", "Incident Email"],
+  ["email-digest.html", "Digest Email"],
+  ["email-simple.html", "Simple Email"],
 ];
 
 // The theme is a query parameter, so a link can point at one mode. Without it, the OS decides.
@@ -84,7 +84,7 @@ const page = (file, title, body) => `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title} · Scene Ready design system</title>
+<title>${title} · Scene Ready Design System</title>
 <link rel="icon" href="assets/scene-ready-favicon.svg">
 <script>${HEAD_SCRIPT}</script>
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -164,13 +164,13 @@ const longDialog = (id, size, toasts = true) =>
 const components = page("index.html", "Components", `<main class="mx-auto grid max-w-(--content-max-width) grid-cols-[minmax(0,1fr)] gap-6 p-4 sm:p-6">
 <h1 class="text-4xl font-bold text-brand">Components</h1>
 ${each(SIZES, (size) => section(`Buttons: ${size}`, each(BUTTONS, ([cls, label, svg]) => `<button class="${cls} ${size}">${svg}${label}</button>`) + `<button class="btn-primary ${size}" disabled>Disabled</button>`))}
-${section("Busy buttons and loading", `<button class="btn-primary" data-busy="Saving…">${plus}<span data-label>Press to Save</span></button>
+${section("Busy Buttons and Loading", `<button class="btn-primary" data-busy="Saving…">${plus}<span data-label>Press to Save</span></button>
 ${each(BUTTONS, ([cls, , svg]) => `<button class="${cls}" aria-busy="true">${svg}Saving…</button>`)}
 <span class="inline-flex items-center gap-2 text-secondary" role="status"><span class="spinner" aria-hidden="true"></span>Loading crew…</span>
 <div class="grid w-full max-w-64 gap-2" aria-hidden="true"><div class="skeleton h-4"></div><div class="skeleton h-4 w-2/3"></div></div>`)}
-${section("Status badges", each(STATUSES, (status) => badge(...status)))}
-${section("Status badges: status-lg", each(STATUSES, ([tone, label]) => badge(`${tone} status-lg`, label)))}
-${section("On navy", `<div class="on-navy flex w-full flex-wrap items-center gap-4 rounded-lg bg-navy-700 p-4">${each(BUTTONS, ([cls, label, svg]) => `<button class="${cls}">${svg}${label}</button>`)}<button class="btn-ghost" disabled>Disabled</button><label class="field-choice"><input type="checkbox" class="field-check" checked>Notify the crew</label>${badge("brand", "On Scene")}<div class="rounded-lg bg-elevated p-2"><button class="btn-ghost">Menu item</button></div></div>`)}
+${section("Status Badges", each(STATUSES, (status) => badge(...status)))}
+${section("Status Badges: status-lg", each(STATUSES, ([tone, label]) => badge(`${tone} status-lg`, label)))}
+${section("On Navy", `<div class="on-navy flex w-full flex-wrap items-center gap-4 rounded-lg bg-navy-700 p-4">${each(BUTTONS, ([cls, label, svg]) => `<button class="${cls}">${svg}${label}</button>`)}<button class="btn-ghost" disabled>Disabled</button><label class="field-choice"><input type="checkbox" class="field-check" checked>Notify the crew</label>${badge("brand", "On Scene")}<div class="rounded-lg bg-elevated p-2"><button class="btn-ghost">Menu Item</button></div></div>`)}
 ${section("Fields", `<div class="grid w-full grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-3">
 ${field("station", "Station", '<input id="station" class="field-input" placeholder="Station 3" aria-describedby="station-help">', '<p id="station-help" class="field-help">Shown on the crew board and in exports.</p>')}
 ${field("shift-end", "Shift end", '<input id="shift-end" class="field-input" aria-invalid="true" aria-describedby="shift-end-error" value="06:00">', `<p id="shift-end-error" class="field-error">${alert}Shift end time must be after start time.</p>`)}
@@ -181,8 +181,8 @@ ${field("small", "Small input", '<input id="small" class="field-input field-sm" 
 ${field("certificate", "Certificate", '<input id="certificate" type="file" class="field-file">')}
 ${field("notes", "Notes", '<textarea id="notes" class="field-input" placeholder="Hydrant locations, access, hazards"></textarea>')}
 </div>`)}
-${section("Checkboxes and radio buttons", each(CHECKS, ([label, attrs]) => `<label class="field-choice"><input class="field-check" ${attrs}>${label}</label>`))}
-${section("Segmented controls and switches", `${segmented("View", ["Day", "Week", "Month"], 0)}
+${section("Checkboxes and Radio Buttons", each(CHECKS, ([label, attrs]) => `<label class="field-choice"><input class="field-check" ${attrs}>${label}</label>`))}
+${section("Segmented Controls and Switches", `${segmented("View", ["Day", "Week", "Month"], 0)}
 ${segmented("Day of the week", ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], 1, " segmented-grid grid-cols-4 sm:grid-cols-7")}
 ${segmented("Incident type", ["Structure Fire", "Medical", "MVA", "Rescue", "Hazmat", "Wildland"], 0, " segmented-grid grid-cols-2 sm:grid-cols-3")}
 ${toggle("push", "Push alerts", 'aria-checked="true"')}
@@ -191,12 +191,12 @@ ${toggle("digest", "Email digest", 'aria-checked="false" disabled')}`)}
 ${section("Counts", `<span class="count">4</span><span class="count-info">12</span><span class="count-warning">7</span><span class="count-danger">99+</span>
 <button class="btn-outline">Alerts <span class="count-danger">3</span></button><button class="btn-ghost">Messages <span class="count-info">8</span></button>`)}
 ${section("Banners", each(BANNERS, ([tone, title, detail]) => `<div class="banner-${tone} w-full">${alert}<div><p class="font-semibold">${title}</p><p class="text-secondary-on-status">${detail}</p></div></div>`))}
-${section("Toasts", each(TOASTS, ([tone]) => `<button class="btn-outline" data-toast-from="toast-${tone}">Show ${tone} toast</button>`))}
+${section("Toasts", each(TOASTS, ([tone]) => `<button class="btn-outline" data-toast-from="toast-${tone}">Show ${tone[0].toUpperCase() + tone.slice(1)} Toast</button>`))}
 ${section("Modals", `<button class="btn-danger" data-dialog="remove">Remove Tanker 4</button>
-<button class="btn-outline" data-dialog="long-md">Long form, modal-md</button><button class="btn-outline" data-dialog="long-lg">Long form, modal-lg</button>`)}
-<a href="#" class="card-interactive"><p class="text-lg font-semibold text-brand">Interactive card</p><p class="text-secondary">Engine 3, Station 3</p></a>
-<section class="card"><h2 class="card-header">Card with a footer</h2><p>Next pump test: 28 Dec 2026.</p><div class="card-footer"><button class="btn-outline">Reschedule</button></div></section>
-${section("Type scale", `<div class="grid grid-cols-[minmax(0,1fr)] gap-2">
+<button class="btn-outline" data-dialog="long-md">Long Form, modal-md</button><button class="btn-outline" data-dialog="long-lg">Long Form, modal-lg</button>`)}
+<a href="#" class="card-interactive"><p class="text-lg font-semibold text-brand">Interactive Card</p><p class="text-secondary">Engine 3, Station 3</p></a>
+<section class="card"><h2 class="card-header">Card with a Footer</h2><p>Next pump test: 28 Dec 2026.</p><div class="card-footer"><button class="btn-outline">Reschedule</button></div></section>
+${section("Type Scale", `<div class="grid grid-cols-[minmax(0,1fr)] gap-2">
 ${each(TYPE, (size) => `<p class="text-${size}${["base", "sm", "xs"].includes(size) ? "" : " font-bold text-brand"}">text-${size}: Engine 3 is on scene</p>`)}
 <p>Body with a <a href="#" class="text-accent-fg underline hover:text-accent-fg-hover">link to the preplan</a>. <span class="text-secondary">Secondary, 14:32.</span> <span class="text-tertiary">Decorative.</span></p></div>`)}
 </main>
@@ -216,7 +216,7 @@ const UNITS = [
 ];
 const NAV = ["Apparatus", "Crew", "Preplans", "Incidents", "Gear"];
 
-const board = page("board.html", "App screen", `<div class="env-strip" aria-hidden="true"></div>
+const board = page("board.html", "App Screen", `<div class="env-strip" aria-hidden="true"></div>
 <div class="flex min-h-screen">
 <aside class="on-navy hidden w-(--sidebar-width) shrink-0 bg-sidebar text-white lg:block">
 <div class="flex h-(--topbar-height) items-center gap-2 px-4"><img src="assets/scene-ready-icon-reversed.svg" class="size-8" alt=""><span class="font-condensed text-lg font-bold uppercase tracking-eyebrow">Scene Ready</span><span class="env-chip">Dev</span></div>

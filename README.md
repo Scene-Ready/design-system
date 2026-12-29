@@ -20,7 +20,7 @@ Pin a release tag through GitHub's tarball URL. It needs no git, SSH key or `ins
 ```json
 {
   "dependencies": {
-    "@scene-ready/design-system": "https://codeload.github.com/Scene-Ready/design-system/tar.gz/refs/tags/v0.33.0"
+    "@scene-ready/design-system": "https://codeload.github.com/Scene-Ready/design-system/tar.gz/refs/tags/v0.34.0"
   }
 }
 ```
@@ -312,11 +312,12 @@ const html = wrapSimpleMessage({
 
 Three wrappers are available — `wrapSimpleMessage`, `wrapIncidentAlert`, `wrapDigest` — each returning a complete HTML document string. Light + dark themes activate automatically via `prefers-color-scheme`. Pass plain text: the wrappers escape it and validate URLs. See [`emails/README.md`](./emails/README.md) for full API and dark-mode client matrix.
 
-## Unreleased
+## Upgrading to 0.34.0
 
 - **Links in menus, popovers, dropdowns, modals and toasts**: use `--text-accent-elevated` (`text-accent-elevated`), not `--text-accent`. Red 300 fails AA on a highlighted dark menu item.
 - Red 300 is a shade lighter (`#F3929F`), so dark-mode accent links pass 4.5:1 on elevated surfaces at rest. Nothing to change unless an app hardcodes `#F28C9A`.
 - The email footer's support link defaults to `support@sceneready.app`.
+- BRANDING.md now says which titles take Title Case, which small words stay lowercase, and what stays in sentence case (Voice, Mechanics). Labels in apps don't change with the release; bring them in line as you touch them.
 
 ## Upgrading to 0.33.0
 
