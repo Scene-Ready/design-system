@@ -952,7 +952,8 @@ Gray 50 page background, 600px column
 │       tone), and a facts table below the button
 │     Digest items with a URL: the title is an underlined Red 700 link
 └─ Footer — Gray 50, centered 12px secondary text:
-      "Scene Ready · sceneready.tech", why-you-got-this line, support address;
+      "Scene Ready · sceneready.tech", why-you-got-this line, support address
+      (default support@sceneready.app);
       an email to people who may have no account says why they got it instead;
       Policy email gives its own reason and adds "Unsubscribe · Manage
       notifications" links above the support address
